@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+data/raw/
+output/
+*.log
+.env
+*apikey*
+*api_key*
