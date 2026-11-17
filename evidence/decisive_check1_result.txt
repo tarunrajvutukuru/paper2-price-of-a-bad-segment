@@ -1,0 +1,1 @@
+2026-11-16 decisive check 1: 35 of 36 CMS2FHIR official test cases MATCH (fqm-execution 1.8.6, local value sets). Open: NUMERPass-12yoPosAdolDepScreenandFollowUpProcedure numerator exp 1 got 0.
