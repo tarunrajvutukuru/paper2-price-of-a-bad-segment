@@ -6,3 +6,7 @@ output/
 .env
 *apikey*
 *api_key*
+__pycache__/
+*.pyc
+.venv/
+venv/
