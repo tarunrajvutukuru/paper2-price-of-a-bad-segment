@@ -1,0 +1,15 @@
+Item 2.1: diagnosis of the 1-of-36 CMS2FHIR test mismatch. Observed 2026-12-06 on the laptop (blocks 4 to 7, read-only).
+
+Failing test: CMS2FHIR-v1.0.000-NUMERPass-12yoPosAdolDepScreenandFollowUpProcedure. Patient born 2014-01-01; Encounter 2026-06-21 SNOMED 10197000; Observation LOINC 73831-0 with value SNOMED 428181000124104 (positive); Procedure SNOMED 108313002 (family psychotherapy) 2026-06-21; measurement period 2026-01-01 to 2026-12-31. Expected IPP 1, denominator 1, numerator 1. Engine (fqm-execution 1.8.6) returned numerator 0 on 2026-11-16.
+
+Verified:
+- 73831-0 and 428181000124104 are direct-reference code declarations in CMS2FHIRPCSDepScreenAndFollowUp-1.0.000.cql; their absence from value sets is by design.
+- Encounter code 10197000 is in the downloaded expansion of 2.16.840.1.113883.3.600.1916 (v20210220), consistent with the denominator passing.
+- Numerator requires 108313002 in 2.16.840.1.113883.3.526.3.1569 (Follow Up for Adolescent Depression). Downloaded default expansion (v20210220, 43 codes) does not contain it; includeDraft=true changes nothing.
+- VSAC holds two versions of 1569: 20210220 active, 20200307 retired.
+- Expansion of 1569 under VSAC manifests: ecqm-fhir-update-2025 -> 40 codes, contains 108313002; ecqm-update-2025-05-08 -> 40 codes, contains it; ecqm-update-2026-05-14 -> 44 codes, contains it. All report version 20210220.
+- The measure package (Measure, Library, bundle JSON) names no value-set release, manifest or version; references are bare canonical URLs.
+
+Conclusion: engine not at fault. The default $expand returns a current-code-system-edition view that omits 108313002; CMS test cases were authored against a manifest-pinned release that includes it. Cause of the omission in the default view is inferred (code likely inactive in the current SNOMED CT US edition) and not yet verified.
+
+Consequence: value sets must be expanded under a pinned VSAC manifest for both measures; the manifest id is a protocol pin; the 35 earlier passes are provisional until re-run under the pinned manifest. Manifest choice is open (candidate: ecqm-fhir-update-2025), decided by the first manifest under which all 36 tests pass, with any other passing manifests recorded.
