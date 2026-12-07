@@ -1,0 +1,7 @@
+Observed 2026-12-06 from pkgs/CMS2FHIR-v1.0.000-FHIR.zip and pkgs/CMS165FHIR-v1.0.000-FHIR.zip (unzip -p, grep).
+Both measures: using FHIR version '4.0.1'; using QICore version '6.0.0'; shared library https://madie.cms.gov/Library/QICoreCommon|4.0.000.
+CMS2FHIR libraries: CMS2FHIRPCSDepScreenAndFollowUp 1.0.000, FHIRHelpers 4.4.000, QICoreCommon 4.0.000, SupplementalDataElements 5.1.000, CumulativeMedicationDuration 6.0.000.
+CMS165FHIR libraries: CMS165FHIRControllingHighBP 1.0.000, FHIRHelpers 4.4.000, QICoreCommon 4.0.000, SupplementalDataElements 5.1.000, CumulativeMedicationDuration 6.0.000, AdultOutpatientEncounters 4.19.000, Hospice 6.18.000, PalliativeCare 1.18.000, AdvancedIllnessandFrailty 1.27.000, Status 1.15.000.
+QI-Core profiles referenced: encounter, patient, observation-screening-assessment, procedure, medicationrequest, servicerequest, medication, observationcancelled (CMS2); encounter, condition-problems-health-concerns, condition-encounter-diagnosis, procedure, observation-screening-assessment, medicationrequest, patient, devicerequest (CMS165).
+Generator and injector status same date: no source files exist anywhere under the repo (git ls-files, find). Both are unbuilt.
+US Core version implied by QI-Core 6.0.0: NOT yet verified; read from the QI-Core 6.0.0 IG dependencies and stamp before use.
