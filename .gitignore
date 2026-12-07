@@ -11,3 +11,8 @@ __pycache__/
 .venv/
 venv/
 pkgs/
+
+# results: raw outputs stay local; summaries and the keep file are tracked
+results/*
+!results/.gitkeep
+!results/*.md
