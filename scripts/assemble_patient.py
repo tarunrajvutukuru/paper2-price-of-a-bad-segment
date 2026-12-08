@@ -11,7 +11,7 @@ PV1-4.3 identifier (SCT -> http://snomed.info/sct, CPT -> http://www.ama-assn.or
 Stage 4c: profile tagging (tag_profiles).
 Usage: python3 scripts/assemble_patient.py MSG_DIR CONVERTED_DIR OUT_BUNDLE.json  -> prints one diagnostic line (JSON)
 """
-import json, os, sys, glob
+import json, os, sys, glob, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from normalize_bp import LOINC  # noqa
 import normalize_bp, tag_profiles
@@ -21,7 +21,7 @@ def pv14_systems(msg_dir):
     """visit number -> (code, system url) from PV1-19 and PV1-4 of the source messages."""
     m = {}
     for f in glob.glob(os.path.join(msg_dir, "*.hl7")):
-        for line in open(f, encoding="utf-8").read().split("\r"):
+        for line in re.split(r"\r\n|\r|\n", open(f, encoding="utf-8", newline="").read()):
             if line.startswith("PV1|"):
                 fl = line.split("|")
                 pv4 = fl[4] if len(fl) > 4 else ""; pv19 = fl[19] if len(fl) > 19 else ""
