@@ -85,3 +85,7 @@
 - C probe, reading half (evidence/converter_c_probe_reading_2026-12-08.md): the second converter maps PR1-3/5 and FT1-25 to Procedure, maps
   PV1-4 as a full CWE, and recognises C4/RXNORM where ours recognises CPTM/v3-rxNorm; I10 goes to plain ICD-10. Second converter arm moves up
   the cut order (pre-logged rule applied). Run half and the A/D decision: session 8.
+- ESRD exclusion path (evidence/esrd_exclusion_path_2026-12-08.md): all 121 match SNOMED 265764009 (and 33 also 70536003); the measure needs
+  Procedure.status completed; the IG leaves status to the implementer (unknown if unclear); both converters write unknown. Rule 3 would need a
+  declared status policy beyond the IG's own mapping. A vs D decided at session 8 open, with the reviewer's bright line and the IG's text both
+  on the table. Prespecified structural-loss row extended to procedure status.
