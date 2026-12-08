@@ -30,7 +30,7 @@ def pv14_systems(msg_dir):
                     if len(c) >= 3 and c[2] in SYS: m[visit] = (c[0], SYS[c[2]])
     return m
 
-def main(msg_dir, conv_dir, out):
+def main(msg_dir, conv_dir, out, stage0_out=None):
     mrn = os.path.basename(os.path.normpath(msg_dir))
     diag = {"mrn": mrn, "messages": 0, "converted": 0, "convert_errors": 0, "dropped_identity": 0, "encounters_in": 0, "encounters_merged": 0,
             "bp_panels": 0, "bp_unpaired": 0, "enc_type_repaired": 0}
@@ -68,6 +68,8 @@ def main(msg_dir, conv_dir, out):
     s = json.dumps(kept)
     for old, new in enc_map.items(): s = s.replace(f'"Encounter/{old}"', f'"Encounter/{new}"')
     kept = json.loads(s)
+    if stage0_out:  # stage 0 only (identity, dedupe); before rules 1, 2 and 4c; target of scripts/invert_normalization.py
+        json.dump({"resourceType": "Bundle", "type": "collection", "entry": [{"fullUrl": "urn:uuid:" + patient["id"], "resource": patient}] + json.loads(json.dumps(kept))}, open(stage0_out, "w"))
     # rule 2: encounter type system repair from source PV1-4.3
     pv = pv14_systems(msg_dir)
     for e in kept:
@@ -95,4 +97,4 @@ def main(msg_dir, conv_dir, out):
     import collections
     b = json.load(open(out)); tag_profiles.tag_bundle(b, collections.Counter()); json.dump(b, open(out, "w"))
     print(json.dumps(diag))
-if __name__ == "__main__": main(sys.argv[1], sys.argv[2], sys.argv[3])
+if __name__ == "__main__": main(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)

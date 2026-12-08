@@ -1,0 +1,5 @@
+patients 22481; deceased 2493; died before 2026-01-01: 2397; died on/after: 96
+direct_cms165_all: IPP among pre-period deaths = 0 (expected 0); IPP among in-period deaths = 21; patients absent from scoring = 0
+rt_full2_A: IPP among pre-period deaths = 0 (expected 0); IPP among in-period deaths = 21; patients absent from scoring = 0
+rt_full2_B: IPP among pre-period deaths = 0 (expected 0); IPP among in-period deaths = 0; patients absent from scoring = 0
+RESULT: PASS

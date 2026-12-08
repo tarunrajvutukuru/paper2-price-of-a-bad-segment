@@ -33,3 +33,15 @@
 - Apparatus fact recorded: fqm-execution evaluates the measurement period in UTC. Same in both arms, so differences are unaffected; absolute
   counts depend on it. Added to the acceptance checklist zone/DST item.
 - Candidate defect noted, not added to scope: precision truncation of onset dates.
+
+## 2026-12-08 (session 4 part 2(b), acceptance checklist)
+- Item 3 closed at full scale (evidence/roundtrip_full_2026-12-08.txt). Item 8 closed (evidence/deceased_check_2026-12-08.txt: 2,397 pre-period deaths, none in IPP in any arm).
+- Item 4 design change (option A, author decision): stage 4b rule 1 no longer replaces the two component BP Observations; it retains them and adds the
+  panel with hasMember references. Reason: as built, the panel carried neither the original ids nor the converter identifiers, so no inverse existed
+  and item 4 would have failed at the freeze. The inverse is now "delete what rule 1 created, drop 4c tags, drop rule 2 systems" (scripts/invert_normalization.py),
+  checked against a stage-0 bundle written by assemble_patient.py. Expectation before the rescoring: per-patient CMS165 membership identical to full2 arm A
+  for all 22,481 patients (a retained component is tagged qicore-simple-observation, which CMS165 does not read).
+- Item 1 wording corrected before reading the result: converter output carries run-specific resource ids and a process-timestamp extension, so two runs
+  cannot be byte-identical. The identical-path control compares (a) per-patient population membership and (b) assembled bundles in a canonical form that
+  strips generated resource ids, references to them, fullUrls and the converter's process-timestamp extension. Everything else must be identical.
+- Items 2 and 9 remain open until the injector (sessions 9 to 10) and the delta machinery (session 11) exist; item 10 in session 6; items 5, 6, 7 this session.
