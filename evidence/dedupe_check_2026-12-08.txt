@@ -1,0 +1,2 @@
+patients 22481; single-encounter visits 63469; multi-member visit groups 25887; disagreeing groups 0
+RESULT: PASS

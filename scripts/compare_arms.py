@@ -12,6 +12,8 @@ ref_l, test_l = sys.argv[1], sys.argv[2]
 map_dir = sys.argv[sys.argv.index("--map-dir") + 1] if "--map-dir" in sys.argv else None
 P = ["initial-population", "denominator", "denominator-exclusion", "numerator"]
 ref = json.load(open(f"results/raw/score_{ref_l}/per_patient.json"))
+if os.path.exists(f"results/raw/idmap_{ref_l}.json"):  # reference scored before MRN keying: apply its cached map
+    _m = json.load(open(f"results/raw/idmap_{ref_l}.json")); ref = {_m.get(k, k): v for k, v in ref.items()}
 test = json.load(open(f"results/raw/score_{test_l}/per_patient.json"))
 if map_dir:
     cache = f"results/raw/idmap_{test_l}.json"
