@@ -56,4 +56,4 @@ Expectation is written before each test runs. Nothing is inferred from a sample 
 8. Deceased patients: patient-level check that the engine admits no 2026 denominator entry for patients who died before the period.
 9. Per-component delta machinery exercised on direct vs arm A as if arm A were a defect condition; only the procedure-based exclusion row may be non-zero.
 10. Second measure (CMS2) through the same chain as far as the minimal generator supports it.
-Status 2026-12-07: sample results for 3 (400 patients, 398 identical, 2 explained) and arm B baseline recorded in evidence/roundtrip_sample400_2026-12-07.txt; all ten open at full scale.
+Status 2026-12-08: items 1, 3, 4, 6, 7, 8 passed at full scale (evidence/acceptance_checklist_status_2026-12-08.txt); item 4 after a design change (rule 1 retains components, panel hasMember, exact inverse); item 6 under the stated repeated-hour rule; 2, 9 wait for the injector and delta code; 5 in progress; 10 in session 6.

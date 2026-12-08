@@ -58,17 +58,5 @@ print(f"BP panels assembled {obs_total}: match {obs_match}, in repeated fall-bac
 print("RULE: a no-offset message cannot carry which occurrence of the repeated hour it means; the converter resolves to the first (-04:00). Counted and reported, not a failure. Any other mismatch fails.")
 with open("evidence/zone_ambiguous_hour_patients.txt", "w") as f:
     for m, *_ in amb_enc + amb_obs: f.write(m + "\n")
-def fallback_hour(t):  # a no-offset wall-clock time in the fall-back hour (first Sunday of November, 01:00 to 01:59) is ambiguous by construction
-    return bool(t) and t[:10] == f"{year}-11-01" and t[11:13] == "01"
-amb, other = [], []
-for b in bad:
-    if b[0] == "period mismatch":
-        src_p, got_p = b[2], b[3]
-        diffs = [(a, g) for a, g in zip(src_p, got_p) if a != g]
-        if diffs and all(fallback_hour(a) and a[:19] == g[:19] for a, g in diffs): amb.append(b); continue
-    if b[0] == "panel time not in source" and fallback_hour(b[2]): amb.append(b); continue
-    other.append(b)
-print(f"mismatches in the fall-back ambiguous hour ({year}-11-01 01:00 to 01:59, offset only): {len(amb)}; any other mismatch: {len(other)}")
-print("affected patients:", sorted({b[1] for b in amb}))
-print("RESULT:", "PASS (no mismatch outside the fall-back hour)" if not other else f"FAIL ({len(other)} outside the fall-back hour)")
-for b in other[:10]: print("  ", b)
+print("RESULT:", "PASS" if not bad else f"FAIL ({len(bad)} mismatches outside the repeated hour)")
+for b in bad[:10]: print("  ", b)

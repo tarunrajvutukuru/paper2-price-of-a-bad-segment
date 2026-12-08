@@ -1,0 +1,21 @@
+Pre-freeze apparatus acceptance checklist, status 2026-12-08 (population 22,481 Synthea records; converter 1.0.19; engine fqm-execution 1.8.6; CMS165)
+
+1 Identical-path control: PASS. Two independent full-chain runs of arm A (full2 converter output reassembled with current code = full2r; full3 = second
+  generate+convert+assemble). Per-patient membership identical 22,481/22,481 (results/compare_rt_full2r_A_vs_rt_full3_A.md). Bundles identical in canonical
+  form 22,481/22,481 (evidence/identical_path_2026-12-08.txt; canonical form strips converter-generated ids, references to them, fullUrls, process-timestamp).
+  Totals both runs: IPP 2513 DEN 2513 DENEX 122 NUM 1557.
+2 No-change injection control: OPEN until the injector exists (sessions 9 to 10).
+3 Full-population comparison, every difference classified: PASS (evidence/roundtrip_full_2026-12-08.txt): 22,358 identical; 123 DG1 exclusion path; 0 unexplained.
+4 Invertibility of 4b/4c: PASS after design change (option A, rule 1 retains components, panel hasMember). Inverse equals stage 0 for 22,481/22,481
+  (evidence/invert_check_full2r_A.txt, 25,905 panels removed). Rule change moved no patient: full2 (old rule) vs full2r (new rule) identical 22,481/22,481
+  (results/compare_rt_full2_A_vs_rt_full2r_A.md).
+5 Generated v2 fidelity: OPEN (strict HAPI parse of all 500,961 messages; field sample vs source) - this session.
+6 Zone handling: PASS under the stated rule (evidence/zone_check_2026-12-08.txt). 89,356 encounters, 25,905 panels: all string-equal to Synthea except 22
+  encounters and 3 panels whose wall clock falls in the repeated fall-back hour (2026-11-01 01:00 to 01:59); a no-offset message cannot carry which
+  occurrence it means and the converter resolves to the first (-04:00). 0 other mismatches; spring-forward day clean. Of the 22 affected patients, 6 are
+  among the 123 measure differences; all 6 are on the DG1 exclusion path with 105 to 115 in-year encounters (population median 2): exposure, not effect.
+  Also recorded: the engine evaluates the measurement period in UTC (evidence/onset_precision_2026-12-08.txt).
+7 Encounter dedupe correctness: PASS (evidence/dedupe_check_2026-12-08.txt): 25,887 multi-member visit groups, 0 disagreements on period/class/type.
+8 Deceased patients: PASS (evidence/deceased_check_2026-12-08.txt): 2,397 pre-period deaths, 0 in IPP in any arm; 21 in-period deaths in IPP, same in direct and arm A.
+9 Per-component delta machinery: OPEN until built (session 11).
+10 CMS2 through the chain: OPEN (session 6).
