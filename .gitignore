@@ -16,3 +16,7 @@ pkgs/
 results/*
 !results/.gitkeep
 !results/*.md
+
+# Maven build output of the converter wrapper (rebuild with mvn -q package in tools/v2fhir)
+tools/v2fhir/target/
+tools/v2fhir/dependency-reduced-pom.xml

@@ -6,6 +6,22 @@ and results/score_<label>.md (summary table). Per-patient population membership 
 import argparse, glob, json, os, subprocess, time, datetime, shutil, tempfile
 from concurrent.futures import ThreadPoolExecutor
 POPS = ["initial-population","denominator","denominator-exclusion","denominator-exception","numerator"]
+
+def mrn_keys(files):
+    """Map 'Patient/<id>' -> 'Patient/<MRN>' for every bundle in files, using the Patient identifier of type MR when present
+    (round-trip bundles: converter-generated id, MRN = Synthea id). Bundles without an MR identifier keep their own id."""
+    m = {}
+    for f in files:
+        try:
+            for e in json.load(open(f)).get("entry", []):
+                r = e["resource"]
+                if r["resourceType"] == "Patient":
+                    mr = [i["value"] for i in r.get("identifier", []) if any(c.get("code") == "MR" for c in i.get("type", {}).get("coding", []))]
+                    if mr: m["Patient/" + r["id"]] = "Patient/" + mr[0]
+                    break
+        except Exception: pass
+    return m
+
 def find_mrs(o, acc):
     if isinstance(o, dict):
         if o.get("resourceType") == "MeasureReport": acc.append(o); return
@@ -38,9 +54,9 @@ def main():
                 if r1.returncode == 0 and os.path.exists(o1): find_mrs(json.load(open(o1)), mrs)
                 else: local_fail.append({"patient": os.path.basename(f), "error": (r1.stderr or r1.stdout)[-300:]})
         dt = time.time() - tb
-        pp = {}; bc = {p: 0 for p in POPS}
+        pp = {}; bc = {p: 0 for p in POPS}; keymap = mrn_keys(chunk)
         for mr in mrs:
-            pid = (mr.get("subject") or {}).get("reference", "?"); c = {}
+            pid = (mr.get("subject") or {}).get("reference", "?"); pid = keymap.get(pid, pid); c = {}
             for g in mr.get("group", []):
                 for p in g.get("population", []):
                     code = p.get("code", {}).get("coding", [{}])[0].get("code")

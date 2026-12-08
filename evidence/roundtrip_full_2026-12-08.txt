@@ -1,0 +1,17 @@
+Full-population round trip, both arms, after the onset-precision fix (generator commit 9d2274d). Population: 22,481 Synthea records (pkgs/synthea/trim_all). Label full2.
+Logs: results/raw/run_rt_full2_A.log, results/raw/run_rt_full2_B.log. Converter LinuxForHealth 1.0.19, zone America/New_York. Engine fqm-execution 1.8.6, profile trust on, stage 4c tags.
+
+Arm A (PV1-4 SNOMED type, stage 4b rule 2 repair): generate 102 s; 500,961 messages converted, 0 failed, 899 s; assemble 1113 s
+  (encounters_in 115,261, merged 25,905, bp_panels 25,905, unpaired 0, enc_type_repaired 89,356, dropped_identity 0); score 348 s.
+  IPP 2513 DEN 2513 DENEX 122 NUM 1557, rate 0.6512.
+Arm B (PV1-4 empty, no repair possible): same conversion and assembly counts (enc_type_repaired 0); score 313 s. IPP 0 DEN 0 DENEX 0 NUM 0.
+Direct (Synthea bundles, stage 4c only): IPP 2513 DEN 2513 DENEX 245 NUM 1470, rate 0.648 (results/score_direct_cms165_all.md).
+
+Patient-level comparison (scripts/compare_arms.py, classes fixed before the run; results/compare_direct_cms165_all_vs_rt_full2_*.md/.csv):
+  direct vs arm A: identical 22,358; exclusion not carried, controlled -> numerator 87; exclusion not carried, uncontrolled 36; IPP lost 0; IPP gained 0; other 0.
+    Expectation written 2026-12-08 before the run (evidence/onset_precision_2026-12-08.txt): IPP 2513, 22,358 identical, 123 DG1-path, 0 lost. Met exactly.
+    The 123: Synthea exclusions that the minimal generator does not carry (procedure-based: dialysis, ESRD, etc.; DG1 Condition carries no clinicalStatus).
+    These are a known gap of the minimal generator, closed by the full generator (session 7 to 8), not a converter or engine effect.
+  direct vs arm B: identical 19,968; IPP lost 2,513; nothing else. Structural baseline loss = 100% of the denominator.
+Round-trip scoring was keyed by converter-generated Patient ids; the join used the MR identifier (MRN = Synthea id) read from each assembled bundle
+(results/raw/idmap_rt_full2_*.json, 22,481 mapped, 0 unmapped). scripts/score_batches.py now keys by MRN at scoring time.
