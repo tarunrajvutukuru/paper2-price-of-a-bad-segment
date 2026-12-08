@@ -35,7 +35,7 @@ def curl_json(url, apikey):
 
 def expand(oid, manifest, apikey):
     """Full expansion under a manifest, following count/offset paging if VSAC pages."""
-    base = f"{VSAC}/ValueSet/{oid}/$expand?manifest={VSAC}/Library/{manifest}"
+    base = f"{VSAC}/ValueSet/{oid}/$expand?manifest=http://cts.nlm.nih.gov/fhir/Library/{manifest}"
     vs = curl_json(base, apikey)
     if vs.get("resourceType") != "ValueSet":
         sys.exit(f"{oid}: unexpected response {json.dumps(vs)[:300]}")
