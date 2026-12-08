@@ -1,0 +1,62 @@
+=== p1a_pr1_cpt_cptm.json
+  Patient extensions=
+  Encounter type=None|185349003 class=http://terminology.hl7.org/CodeSystem/v3-ActCode|AMB status=finished
+=== p1b_pr1_cpt_c4.json
+  Patient extensions=
+  Encounter type=None|185349003 class=http://terminology.hl7.org/CodeSystem/v3-ActCode|AMB status=finished
+=== p1c_pr1_sct.json
+  Patient extensions=
+  Encounter type=None|185349003 class=http://terminology.hl7.org/CodeSystem/v3-ActCode|AMB status=finished
+=== p2a_dg1_i10.json
+  Condition code=http://hl7.org/fhir/sid/icd-10-cm|N18.6 onsetDateTime=2026-10-14T09:30:00-04:00
+  Patient extensions=
+  Encounter type=None|185349003 class=http://terminology.hl7.org/CodeSystem/v3-ActCode|AMB status=finished
+=== p2b_dg1_pcs_as_i10.json
+  Condition code=http://hl7.org/fhir/sid/icd-10-cm|5A1D70Z onsetDateTime=2026-10-14T09:30:00-04:00
+  Patient extensions=
+  Encounter type=None|185349003 class=http://terminology.hl7.org/CodeSystem/v3-ActCode|AMB status=finished
+=== p3a_orm_hospice_sct_sc.json
+  ServiceRequest code=http://snomed.info/sct|385763009 status=active intent=order authoredOn=2026-10-14T09:30:00-04:00 occurrenceDateTime=2026-10-14T09:30:00-04:00
+  Patient extensions=
+  Encounter class=http://terminology.hl7.org/CodeSystem/v3-ActCode|AMB status=finished
+=== p3b_orm_hospice_sct_nostatus.json
+  ServiceRequest code=http://snomed.info/sct|385763009 status=unknown intent=order authoredOn=2026-10-14T09:30:00-04:00 occurrenceDateTime=2026-10-14T09:30:00-04:00
+  Patient extensions=
+  Encounter class=http://terminology.hl7.org/CodeSystem/v3-ActCode|AMB status=finished
+=== p3c_oru_obr_no_servicerequest.json
+  Observation code=http://loinc.org|8480-6 status=final effectiveDateTime=2026-10-14T09:30:00-04:00 value=130.0 mm[Hg]
+  DiagnosticReport code=http://snomed.info/sct|385763009 status=unknown effectiveDateTime=2026-10-14T09:30:00-04:00
+  ServiceRequest code=http://snomed.info/sct|385763009 status=unknown intent=order occurrenceDateTime=2026-10-14T09:30:00-04:00
+  Patient extensions=
+  Encounter class=http://terminology.hl7.org/CodeSystem/v3-ActCode|AMB status=finished
+=== p4a_orm_dme_hcpcs.json
+  ServiceRequest code=http://terminology.hl7.org/CodeSystem/HCPCS|E0130 status=active intent=order authoredOn=2026-10-14T09:30:00-04:00 occurrenceDateTime=2026-10-14T09:30:00-04:00
+  Patient extensions=
+  Encounter class=http://terminology.hl7.org/CodeSystem/v3-ActCode|AMB status=finished
+=== p4b_obx_equipment_used.json
+  Observation code=http://loinc.org|75297-0 status=final effectiveDateTime=2026-10-14T09:30:00-04:00 value=http://snomed.info/sct|705423001
+  DiagnosticReport code=http://loinc.org|75297-0 status=unknown effectiveDateTime=2026-10-14T09:30:00-04:00
+  ServiceRequest code=http://loinc.org|75297-0 status=unknown intent=order occurrenceDateTime=2026-10-14T09:30:00-04:00
+  Patient extensions=
+  Encounter class=http://terminology.hl7.org/CodeSystem/v3-ActCode|AMB status=finished
+=== p6a_rde_rxnorm_v3.json
+  MedicationRequest med=http://www.nlm.nih.gov/research/umls/rxnorm|314076 status=active intent=order authoredOn=2026-10-14T09:30:00-04:00 dispenseRequest={'validityPeriod': {'start': '2026-10-14T09:30:00-04:00'}}
+  Patient extensions=
+  Encounter class=http://terminology.hl7.org/CodeSystem/v3-ActCode|AMB status=finished
+=== p6b_rde_rxnorm_name.json
+  MedicationRequest med=urn:id:RXNORM|314076 status=active intent=order authoredOn=2026-10-14T09:30:00-04:00 dispenseRequest={'validityPeriod': {'start': '2026-10-14T09:30:00-04:00'}}
+  Patient extensions=
+  Encounter class=http://terminology.hl7.org/CodeSystem/v3-ActCode|AMB status=finished
+=== p7_pv1_class_r_disp50.json
+  Patient extensions=
+  Encounter type=None|185349003 class=None|R disposition=None|50 status=finished
+=== p8_pid10_pid22_in1.json
+  Patient extensions=local-race-cd
+  Encounter class=http://terminology.hl7.org/CodeSystem/v3-ActCode|AMB status=finished
+=== p9_phq_cwe_nm_tx.json
+  Observation code=http://loinc.org|73832-8 status=final effectiveDateTime=2026-10-14T09:30:00-04:00 value=http://snomed.info/sct|428181000124104
+  Observation code=http://loinc.org|44261-6 status=final effectiveDateTime=2026-10-14T09:30:00-04:00 value=14.0 {score}
+  DiagnosticReport code=http://loinc.org|73832-8 status=unknown effectiveDateTime=2026-10-14T09:30:00-04:00
+  ServiceRequest code=http://loinc.org|73832-8 status=unknown intent=order occurrenceDateTime=2026-10-14T09:30:00-04:00
+  Patient extensions=
+  Encounter class=http://terminology.hl7.org/CodeSystem/v3-ActCode|AMB status=finished

@@ -1,0 +1,6 @@
+=== in1_A04_full_structA01.json
+  Coverage status=active
+=== pr1_A04_full_structA01.json
+  Procedure status=unknown
+=== pr1_A08_full_structA01.json
+  Procedure status=unknown

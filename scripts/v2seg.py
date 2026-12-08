@@ -4,11 +4,19 @@ def seg(name, fields):
     n = max(fields) if fields else 0
     return name + "|" + "|".join(str(fields.get(i, "")) for i in range(1, n + 1))
 
+STRUCTURE = {("ADT", "A04"): "ADT_A01", ("ADT", "A08"): "ADT_A01", ("ADT", "A02"): "ADT_A02", ("ADT", "A03"): "ADT_A03",
+             ("ADT", "A28"): "ADT_A05", ("ADT", "A31"): "ADT_A05", ("ADT", "A34"): "ADT_A30", ("ADT", "A40"): "ADT_A39",
+             ("RDE", "O25"): "RDE_O11", ("PPR", "PC2"): "PPR_PC1", ("PPR", "PC3"): "PPR_PC1"}
+
 def msh(msg_type, trigger, control_id, ts, version="2.8"):
     # MSH-1 is the field separator itself; MSH-2 encoding chars; so build by hand.
     # Version 2.8 by default: in 2.5.1 PV1-4 is an IS field and the converter keeps no code system for it;
     # from 2.7 it is CWE and the SCT identifier maps to http://snomed.info/sct (probe P1, 2026-12-07).
-    return f"MSH|^~\\&|SYNTH|CLINIC|FHIR|PAPER2|{ts}||{msg_type}^{trigger}^{msg_type}_{trigger}|{control_id}|P|{version}"
+    # MSH-9.3 is the message STRUCTURE, which is not always <type>_<trigger>: A04 and A08 use ADT_A01 (HL7 v2 table 0354).
+    # Found 2026-12-08 (session 7 probes): with ADT_A04 as the structure the parser falls back to a generic parse and grouped
+    # segments (PROCEDURE/PR1, INSURANCE/IN1) are dropped; top-level segments still convert, so earlier runs were unaffected.
+    structure = STRUCTURE.get((msg_type, trigger), f"{msg_type}_{trigger}")
+    return f"MSH|^~\\&|SYNTH|CLINIC|FHIR|PAPER2|{ts}||{msg_type}^{trigger}^{structure}|{control_id}|P|{version}"
 
 def pid(mrn, family, given, dob, sex):
     return seg("PID", {1: "1", 3: f"{mrn}^^^CLINIC^MR", 5: f"{family}^{given}", 7: dob, 8: sex})

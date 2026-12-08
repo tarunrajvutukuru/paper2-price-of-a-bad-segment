@@ -72,3 +72,13 @@
   arm A; session 7 opens with that probe and a decision among: rule 3 repair from source PR1-3/5 (representation repair, receiver policy),
   declare as structural loss, or weight the second converter arm. Lead S1 (PV1-4 is admission type, never a coded visit type in practice)
   goes into Methods: arm A is a best case; arm B is the realistic baseline.
+
+## 2026-12-08 (session 7 opened: converter probes)
+- 31 probe messages run; results in evidence/converter_probes_session7_2026-12-08.md. Converter's Procedure template carries no code or date
+  (read from source at the pinned commit). ORU produces a ServiceRequest per OBR (converter effect, recorded). Code-system naming: CPTM and
+  v3-rxNorm map, C4 and RXNORM become urn:id (clean arm uses the mapped names; the usual names become a code-system-swap sub-condition).
+- Generator conformance error found and fixed: MSH-9.3 must be the message structure (A04 and A08 use ADT_A01); scripts/v2seg.py STRUCTURE map.
+  Earlier runs unaffected in content (no grouped segments sent); confirmation rerun full4 launched with the expectation "identical to full2r".
+- Independent review on the PR1 loss (context-free chat): A defensible under a bright line (IG-mapped elements only), after the C probe; add a
+  rule-2-only clean arm; prespecify a structural-loss result row; consider option D (clean side channel for exclusion resources). Accepted as
+  recorded in the evidence file. A vs D decided after the C probe (item 4.2, one hour, before anything else in 4.3).
