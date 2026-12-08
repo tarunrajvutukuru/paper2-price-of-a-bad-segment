@@ -2,7 +2,6 @@ package paper2;
 
 import io.github.linuxforhealth.hl7.ConverterOptions;
 import io.github.linuxforhealth.hl7.HL7ToFHIRConverter;
-import org.hl7.fhir.r4.model.Bundle.BundleType;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -25,7 +24,6 @@ public class Convert {
     String zone = args.length > 2 ? args[2] : "America/New_York";
     Files.createDirectories(out);
     ConverterOptions options = new ConverterOptions.Builder()
-        .withBundleType(BundleType.COLLECTION)
         .withZoneIdText(zone)
         .withPrettyPrint()
         .build();
