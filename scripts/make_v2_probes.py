@@ -24,4 +24,8 @@ write("oru_bp_no_tz.hl7", [
     obr(1, "85354-9", "Blood pressure panel", "LN", "20260510090000"),
     obx(1, "8480-6", "Systolic blood pressure", "LN", 128, "mm[Hg]", "20260510090000"),
     obx(2, "8462-4", "Diastolic blood pressure", "LN", 78, "mm[Hg]", "20260510090000")])
+write("ppr_pc1_prb_htn.hl7", [
+    msh("PPR", "PC1", "MSG0004", "20260310090000-0500"), pid(**P),
+    pv1("V0001", "20260310090000-0500", "20260310091500-0500", "O", "185349003^Encounter for check up^SCT"),
+    prb(1, "1201005", "Benign essential hypertension", "SCT", "20240101", "PRB0001")])
 print("wrote", sorted(os.listdir(OUT)))
