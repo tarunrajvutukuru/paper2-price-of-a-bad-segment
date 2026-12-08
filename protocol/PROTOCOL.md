@@ -14,7 +14,7 @@ Git conventions: one commit per step; no amend; no force-push; tags are never mo
 ## Pins (status as of 2026-12-06)
 | Component | Pin | Status |
 | --- | --- | --- |
-| HL7 v2 to FHIR converter | LinuxForHealth hl7v2-fhir-converter 1.0.19; ZoneId set explicitly | Pinned |
+| HL7 v2 to FHIR converter | LinuxForHealth hl7v2-fhir-converter 1.0.19 (bundles HAPI 2.3: hapi-base, hapi-structures-v26, read from the jar 2026-12-08; parses every message with the 2.6 canonical model); ZoneId set explicitly America/New_York | Pinned |
 | FHIR version | 4.0.1 (declared by both dQM packages) | Pinned, evidence/profile_versions_2026-12-06.txt |
 | QI-Core | 6.0.0 (declared by both dQM packages); QICoreCommon 4.0.000 | Pinned, same evidence |
 | US Core | version QI-Core 6.0.0 depends on | OPEN: read from the QI-Core 6.0.0 IG and stamp |
