@@ -29,6 +29,8 @@ def obx(set_id, code, text, system, value, unit, ts, sub_id="", status="F"):
     return seg("OBX", {1: str(set_id), 2: "NM", 3: f"{code}^{text}^{system}", 4: sub_id, 5: str(value),
                        6: f"{unit}^{unit}^UCUM", 11: status, 14: ts})
 
-def prb(set_id, code, text, system, onset, instance_id, status="active", verification="confirmed", action="AD", date="20240101"):
-    """PRB for a problem-list entry. PRB-14 -> Condition.clinicalStatus; PRB-13 -> verificationStatus; PRB-16 -> onset (converter template)."""
-    return seg("PRB", {1: action, 2: date, 3: f"{code}^{text}^{system}", 4: instance_id, 13: verification, 14: status, 16: onset})
+def prb(set_id, code, text, system, onset, instance_id, status="active", verification="confirmed", action="AD", date="20240101", abatement=None):
+    """PRB for a problem-list entry. PRB-14 -> Condition.clinicalStatus; PRB-13 -> verificationStatus; PRB-16 -> onset; PRB-9 -> abatement (converter template)."""
+    f = {1: action, 2: date, 3: f"{code}^{text}^{system}", 4: instance_id, 13: verification, 14: status, 16: onset}
+    if abatement: f[9] = abatement
+    return seg("PRB", f)

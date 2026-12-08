@@ -34,11 +34,14 @@ public class Convert {
     }
     int ok = 0, fail = 0;
     for (Path f : files) {
-      String stem = f.getFileName().toString().replaceFirst("\\.hl7$", "");
+      Path rel = in.relativize(f);
+      String stem = rel.toString().replaceFirst("\\.hl7$", "");
+      Path target = out.resolve(stem + ".json");
+      Files.createDirectories(target.getParent());
       try {
         String msg = new String(Files.readAllBytes(f), StandardCharsets.UTF_8).replace("\n", "\r");
         String json = converter.convert(msg, options);
-        Files.write(out.resolve(stem + ".json"), json.getBytes(StandardCharsets.UTF_8));
+        Files.write(target, json.getBytes(StandardCharsets.UTF_8));
         ok++;
       } catch (Exception e) {
         fail++;
