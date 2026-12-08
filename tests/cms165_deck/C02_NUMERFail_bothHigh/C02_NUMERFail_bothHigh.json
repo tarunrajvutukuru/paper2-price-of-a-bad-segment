@@ -1,0 +1,313 @@
+{
+ "resourceType": "Bundle",
+ "id": "31bae7f3-e99d-4683-a461-cb98b156aee9",
+ "type": "collection",
+ "entry": [
+  {
+   "fullUrl": "urn:uuid:45da2aaa-c7c2-502b-9ae0-3544faf711b5",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "45da2aaa-c7c2-502b-9ae0-3544faf711b5",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/qicore/StructureDefinition/qicore-patient"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race",
+      "extension": [
+       {
+        "url": "ombCategory",
+        "valueCoding": {
+         "system": "urn:oid:2.16.840.1.113883.6.238",
+         "code": "2106-3",
+         "display": "White"
+        }
+       },
+       {
+        "url": "text",
+        "valueString": "White"
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity",
+      "extension": [
+       {
+        "url": "ombCategory",
+        "valueCoding": {
+         "system": "urn:oid:2.16.840.1.113883.6.238",
+         "code": "2186-5",
+         "display": "Not Hispanic or Latino"
+        }
+       },
+       {
+        "url": "text",
+        "valueString": "Not Hispanic or Latino"
+       }
+      ]
+     }
+    ],
+    "identifier": [
+     {
+      "system": "urn:author-deck",
+      "value": "45da2aaa-c7c2-502b-9ae0-3544faf711b5"
+     }
+    ],
+    "name": [
+     {
+      "family": "Deck",
+      "given": [
+       "45da2aaa"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1976-03-01"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:f6245c1d-4c00-4c03-a9c3-7e28f6ce361b",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "f6245c1d-4c00-4c03-a9c3-7e28f6ce361b",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/qicore/StructureDefinition/qicore-condition-problems-health-concerns"
+     ]
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+       "code": "confirmed"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "1201005",
+       "display": "Benign essential hypertension (disorder)"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/45da2aaa-c7c2-502b-9ae0-3544faf711b5"
+    },
+    "onsetDateTime": "2024-01-01"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:09b0db9f-00cb-4541-be3d-2e49f699fbaf",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "09b0db9f-00cb-4541-be3d-2e49f699fbaf",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/qicore/StructureDefinition/qicore-encounter"
+     ]
+    },
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003",
+        "display": "Encounter for check up (procedure)"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/45da2aaa-c7c2-502b-9ae0-3544faf711b5"
+    },
+    "period": {
+     "start": "2026-03-10T09:00:00.000Z",
+     "end": "2026-03-10T09:15:00.000Z"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:af0118c1-7510-4d20-8c15-54d5797640fe",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "af0118c1-7510-4d20-8c15-54d5797640fe",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-blood-pressure"
+     ]
+    },
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/45da2aaa-c7c2-502b-9ae0-3544faf711b5"
+    },
+    "effectiveDateTime": "2026-05-10T09:00:00.000Z",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 150,
+       "unit": "mm[Hg]",
+       "system": "http://unitsofmeasure.org",
+       "code": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 95,
+       "unit": "mm[Hg]",
+       "system": "http://unitsofmeasure.org",
+       "code": "mm[Hg]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:112ee891-ac52-4cd4-853b-ef115e5128dd",
+   "resource": {
+    "resourceType": "MeasureReport",
+    "id": "112ee891-ac52-4cd4-853b-ef115e5128dd",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "As C01 but BP 150/95"
+     }
+    ],
+    "modifierExtension": [
+     {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+     }
+    ],
+    "status": "complete",
+    "type": "individual",
+    "measure": "https://madie.cms.gov/Measure/CMS165FHIRControllingHighBP",
+    "subject": {
+     "reference": "Patient/45da2aaa-c7c2-502b-9ae0-3544faf711b5"
+    },
+    "period": {
+     "start": "2026-01-01",
+     "end": "2026-12-31"
+    },
+    "group": [
+     {
+      "population": [
+       {
+        "code": {
+         "coding": [
+          {
+           "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+           "code": "initial-population"
+          }
+         ]
+        },
+        "count": 1
+       },
+       {
+        "code": {
+         "coding": [
+          {
+           "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+           "code": "denominator"
+          }
+         ]
+        },
+        "count": 1
+       },
+       {
+        "code": {
+         "coding": [
+          {
+           "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+           "code": "denominator-exclusion"
+          }
+         ]
+        },
+        "count": 0
+       },
+       {
+        "code": {
+         "coding": [
+          {
+           "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+           "code": "numerator"
+          }
+         ]
+        },
+        "count": 0
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

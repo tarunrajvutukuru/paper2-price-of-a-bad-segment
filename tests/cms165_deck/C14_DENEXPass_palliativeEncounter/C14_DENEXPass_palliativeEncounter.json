@@ -1,0 +1,348 @@
+{
+ "resourceType": "Bundle",
+ "id": "6fcbc0e8-5a71-4978-b550-6c09807e31fc",
+ "type": "collection",
+ "entry": [
+  {
+   "fullUrl": "urn:uuid:da6a61d2-c5fb-5896-9a14-ab78056dc695",
+   "resource": {
+    "resourceType": "Patient",
+    "id": "da6a61d2-c5fb-5896-9a14-ab78056dc695",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/qicore/StructureDefinition/qicore-patient"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-race",
+      "extension": [
+       {
+        "url": "ombCategory",
+        "valueCoding": {
+         "system": "urn:oid:2.16.840.1.113883.6.238",
+         "code": "2106-3",
+         "display": "White"
+        }
+       },
+       {
+        "url": "text",
+        "valueString": "White"
+       }
+      ]
+     },
+     {
+      "url": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity",
+      "extension": [
+       {
+        "url": "ombCategory",
+        "valueCoding": {
+         "system": "urn:oid:2.16.840.1.113883.6.238",
+         "code": "2186-5",
+         "display": "Not Hispanic or Latino"
+        }
+       },
+       {
+        "url": "text",
+        "valueString": "Not Hispanic or Latino"
+       }
+      ]
+     }
+    ],
+    "identifier": [
+     {
+      "system": "urn:author-deck",
+      "value": "da6a61d2-c5fb-5896-9a14-ab78056dc695"
+     }
+    ],
+    "name": [
+     {
+      "family": "Deck",
+      "given": [
+       "da6a61d2"
+      ]
+     }
+    ],
+    "gender": "female",
+    "birthDate": "1976-03-01"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:ed6f48de-50b8-406a-a7de-f708093e2dc3",
+   "resource": {
+    "resourceType": "Condition",
+    "id": "ed6f48de-50b8-406a-a7de-f708093e2dc3",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/qicore/StructureDefinition/qicore-condition-problems-health-concerns"
+     ]
+    },
+    "clinicalStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+       "code": "active"
+      }
+     ]
+    },
+    "verificationStatus": {
+     "coding": [
+      {
+       "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+       "code": "confirmed"
+      }
+     ]
+    },
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+        "code": "problem-list-item"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://snomed.info/sct",
+       "code": "1201005",
+       "display": "Benign essential hypertension (disorder)"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/da6a61d2-c5fb-5896-9a14-ab78056dc695"
+    },
+    "onsetDateTime": "2024-01-01"
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:a65f21b7-748d-4687-b0ac-a7b5c77fddc3",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "a65f21b7-748d-4687-b0ac-a7b5c77fddc3",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/qicore/StructureDefinition/qicore-encounter"
+     ]
+    },
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "185349003",
+        "display": "Encounter for check up (procedure)"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/da6a61d2-c5fb-5896-9a14-ab78056dc695"
+    },
+    "period": {
+     "start": "2026-03-10T09:00:00.000Z",
+     "end": "2026-03-10T09:15:00.000Z"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:1308551f-8716-464d-af32-cd6658420f9b",
+   "resource": {
+    "resourceType": "Encounter",
+    "id": "1308551f-8716-464d-af32-cd6658420f9b",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/qicore/StructureDefinition/qicore-encounter"
+     ]
+    },
+    "status": "finished",
+    "class": {
+     "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+     "code": "AMB"
+    },
+    "type": [
+     {
+      "coding": [
+       {
+        "system": "http://snomed.info/sct",
+        "code": "441874000",
+        "display": "Seen by palliative care service (finding)"
+       }
+      ]
+     }
+    ],
+    "subject": {
+     "reference": "Patient/da6a61d2-c5fb-5896-9a14-ab78056dc695"
+    },
+    "period": {
+     "start": "2026-06-01T09:00:00.000Z",
+     "end": "2026-06-01T09:15:00.000Z"
+    }
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:b25472e4-d1ef-46e8-9586-837cc35bec80",
+   "resource": {
+    "resourceType": "Observation",
+    "id": "b25472e4-d1ef-46e8-9586-837cc35bec80",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-blood-pressure"
+     ]
+    },
+    "status": "final",
+    "category": [
+     {
+      "coding": [
+       {
+        "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+        "code": "vital-signs"
+       }
+      ]
+     }
+    ],
+    "code": {
+     "coding": [
+      {
+       "system": "http://loinc.org",
+       "code": "85354-9",
+       "display": "Blood pressure panel with all children optional"
+      }
+     ]
+    },
+    "subject": {
+     "reference": "Patient/da6a61d2-c5fb-5896-9a14-ab78056dc695"
+    },
+    "effectiveDateTime": "2026-05-10T09:00:00.000Z",
+    "component": [
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8480-6",
+         "display": "Systolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 128,
+       "unit": "mm[Hg]",
+       "system": "http://unitsofmeasure.org",
+       "code": "mm[Hg]"
+      }
+     },
+     {
+      "code": {
+       "coding": [
+        {
+         "system": "http://loinc.org",
+         "code": "8462-4",
+         "display": "Diastolic blood pressure"
+        }
+       ]
+      },
+      "valueQuantity": {
+       "value": 78,
+       "unit": "mm[Hg]",
+       "system": "http://unitsofmeasure.org",
+       "code": "mm[Hg]"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "fullUrl": "urn:uuid:e82c00ca-fa95-4dbd-9af4-836cbbf0e53c",
+   "resource": {
+    "resourceType": "MeasureReport",
+    "id": "e82c00ca-fa95-4dbd-9af4-836cbbf0e53c",
+    "meta": {
+     "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+     ]
+    },
+    "extension": [
+     {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Palliative care encounter overlapping the period"
+     }
+    ],
+    "modifierExtension": [
+     {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+     }
+    ],
+    "status": "complete",
+    "type": "individual",
+    "measure": "https://madie.cms.gov/Measure/CMS165FHIRControllingHighBP",
+    "subject": {
+     "reference": "Patient/da6a61d2-c5fb-5896-9a14-ab78056dc695"
+    },
+    "period": {
+     "start": "2026-01-01",
+     "end": "2026-12-31"
+    },
+    "group": [
+     {
+      "population": [
+       {
+        "code": {
+         "coding": [
+          {
+           "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+           "code": "initial-population"
+          }
+         ]
+        },
+        "count": 1
+       },
+       {
+        "code": {
+         "coding": [
+          {
+           "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+           "code": "denominator"
+          }
+         ]
+        },
+        "count": 1
+       },
+       {
+        "code": {
+         "coding": [
+          {
+           "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+           "code": "denominator-exclusion"
+          }
+         ]
+        },
+        "count": 1
+       },
+       {
+        "code": {
+         "coding": [
+          {
+           "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+           "code": "numerator"
+          }
+         ]
+        },
+        "count": 0
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
