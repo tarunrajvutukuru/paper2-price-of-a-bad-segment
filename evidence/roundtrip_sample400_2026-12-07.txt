@@ -1,0 +1,8 @@
+Round-trip versus Synthea-direct, first 400 trimmed bundles of pop20000_s20261207, CMS165FHIR-v1.0.000, period 2026, fqm-execution 1.8.6 (profile trust on, stage 4c tags), manifest ecqm-fhir-update-2025. Observed 2026-12-07.
+
+Direct (scripts/run_direct chain on the sample): IPP 51, DEN 51, DENEX 4, NUM 29, rate 0.617 (results/score_direct_sample400.md)
+Round trip arm A (scripts/run_roundtrip.sh A, generator per protocol conventions, converter 1.0.19 zone America/New_York, stage 0 identity + encounter dedupe, 4b rules 1 and 2, 4c tags):
+  messages 9052 (1659 ADT^A04/A01, 6891 PPR^PC1, 502 ORU^R01), converted 9052, convert errors 0, identity drops 0, encounters in 2161 merged 502, BP panels 502 unpaired 0, encounter types repaired 1659.
+  IPP 51, DEN 51, DENEX 2, NUM 31, rate 0.633 (results/score_rt_s400_A.md)
+Patient-level: 398 of 400 identical membership (IPP, DEN, DENEX, NUM). The 2 differing patients (06506e08..., 165330cd...) are excluded in direct and not in round trip; both are dialysis patients (Procedure 265764009 repeated; one with kidney transplant 70536003 and hospice care 385763009). Procedure-based exclusions are not carried by the minimal generator (no PR1); the full generator will emit them. No denominator loss; no numerator verdict changed for a blood-pressure reason.
+Timing: conversion 2.4 ms/message warm; scoring 22 s / 400 patients (0.055 s/patient); full population estimated ~20 min each sequential, ~5-6 min with 4 workers. Timing gate (clean run over 20k under ~15 min) provisionally passed.
