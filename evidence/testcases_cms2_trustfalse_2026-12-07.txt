@@ -1,0 +1,2 @@
+2026-12-07 cms2_trustfalse: 36 of 36 test cases MATCH (bundle pkgs/cms2_ecqm-fhir-update-2025.json; engine cmd: fqm-execution)
+no diffs
