@@ -10,3 +10,7 @@
 - Item 2.1 closed: 1-of-36 mismatch is unpinned value-set expansion, not the engine (evidence/diff_diagnosis_2026-12-06.txt). Value sets will be expanded under a pinned VSAC manifest; earlier 35 passes are provisional until re-run.
 - Repository restructured into docs/ protocol/ scripts/ evidence/ results/; history preserved; tagged prefreeze-baseline-2026-12-06. No amend, no force-push, tags never moved.
 - Independent timestamping (OSF registration, Zenodo deposit, public hash anchor) scheduled for the freeze tag, item 4.9.
+
+## 2026-12-07
+- Item 2.1 closed in full: CMS2FHIR 36/36 official test cases match under VSAC manifest ecqm-fhir-update-2025 (also 36/36 under ecqm-update-2025-05-08 and ecqm-update-2026-05-14). Pin = ecqm-fhir-update-2025, the FHIR dQM program's release. Bundle built by scripts/build_bundle.py (15 value sets: 12 population logic + 3 supplemental data elements); runner scripts/run_testcases.py. The 2026-11-16 result of 35/36 with default expansions is superseded.
+- Observation: default $expand and manifest $expand differed in 8 of 12 population value sets; expansions must always be manifest-pinned.

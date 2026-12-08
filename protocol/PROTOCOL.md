@@ -19,7 +19,7 @@ Git conventions: one commit per step; no amend; no force-push; tags are never mo
 | QI-Core | 6.0.0 (declared by both dQM packages); QICoreCommon 4.0.000 | Pinned, same evidence |
 | US Core | version QI-Core 6.0.0 depends on | OPEN: read from the QI-Core 6.0.0 IG and stamp |
 | Measure packages | CMS2FHIR-v1.0.000, CMS165FHIR-v1.0.000 (ONC CQM-8399 draft) | Pinned |
-| VSAC value-set release | manifest id, applied to every $expand for both measures | OPEN: candidate ecqm-fhir-update-2025; decided by the 36/36 re-run (evidence/diff_diagnosis_2026-12-06.txt) |
+| VSAC value-set release | manifest ecqm-fhir-update-2025 (canonical http://cts.nlm.nih.gov/fhir/Library/ecqm-fhir-update-2025), applied to every $expand for both measures by scripts/build_bundle.py | Pinned 2026-12-07: CMS2 36/36 under it; ecqm-update-2025-05-08 and ecqm-update-2026-05-14 also 36/36 (evidence/testcases_cms2_*_2026-12-07.txt) |
 | fqm-execution | 1.8.6 (laptop) vs 1.4.1 (sandbox) | OPEN: item 2.3 |
 | Synthea | release version and jar SHA-256 | OPEN: before item 2.4 |
 | HL7 FHIR validator | version and IG packages for base R4, US Core, QI-Core 6.0.0 | OPEN: item 4.5 |
