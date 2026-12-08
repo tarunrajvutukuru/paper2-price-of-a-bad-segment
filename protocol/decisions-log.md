@@ -106,3 +106,20 @@
 - Item 4.3 scope now: hospice and palliative encounters (travel as PV1), PID-10/22, IN1 where the trigger allows, CMS2 screening observations
   (OBX CWE), other vitals; stage 4d for Procedure, MedicationRequest, ServiceRequest, DeviceRequest and the assessment Observations the
   exclusions read. Side-channel resources are tagged by stage 4c like everything else.
+
+## 2026-12-08 18:04 ET: option D chosen (author decision, "no doubt")
+- Procedure-based exclusion data (procedures, medications, hospice and palliative records) will NOT be transported through the v2 route.
+  They reach every arm through a declared clean side channel: the Synthea FHIR resources merged into each patient's bundle after conversion,
+  identical in every arm, counted, prespecified, modelling the claims/CCD route by which real receivers obtain this data.
+  Reasoning (independent review, 2026-12-08): writing Procedure.status "completed" would assert a fact the message does not carry; the IG
+  delegates status to the implementer and both real converters examined decline to assert it; the study's rule is "repair representation,
+  never infer a fact". Option A (stage 4b rule 3) rejected on that ground; option B rejected earlier.
+- Consequences: H1's exclusion component is tested only through the identity classes (missing DOB, duplicate merge/split), which break the
+  patient's link to side-channel resources; prespecified restriction. No PR1 or RXE defect can be priced; none was planned. The full generator
+  (4.3) drops PR1 and RXE from scope and keeps hospice encounters, PID-10/22, PHQ screening observations and the CMS2 paths.
+  Structural-loss result row, prespecified, now three entries: encounter-type code system (PV1-4), procedure code and date, procedure status.
+  Gate 1 unchanged in form: the rerun must show the 123 closed through the side channel and every remaining difference named.
+- To specify before build: which resource types the side channel carries (Procedure, MedicationRequest, ServiceRequest, DeviceRequest,
+  the hospice/frailty/palliative Observations, Coverage for SDE), the rule that it is the same list in every arm, and how identity defects
+  interact with it (side-channel resources are attached by the Synthea patient id; a merged or DOB-defective patient loses or gains them exactly
+  as a real receiver's patient-matching would). Written into Proposal v1.9 and the condition-and-outcome registry.
