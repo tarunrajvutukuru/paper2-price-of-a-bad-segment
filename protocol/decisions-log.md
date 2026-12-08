@@ -65,3 +65,4 @@
 - Item 4.1 (power): population confirmed at 22,481 (no resize). The 1% arm supports sign and existence claims only (all three seeds exclude zero;
   between-seed spread about 45% of the mean); reported as three-seed mean with range; magnitude and pricing on 5% and 20%; H1 at 20% as written.
   Wording goes into Proposal v1.8 section 4.
+- Proposal v1.8 draft written 2026-12-08 in the Claude Doc (rev 30): status, change log, 1% wording, stage table, population, step 3 decision, evidence rows, trigger note, new section 15 (normalization rules, checklist results, five gates, 4.3 additions, candidate defects, pins). PDF snapshot docs/Paper2_Proposal_v1.8_draft_2026-12-08.pdf (27 pages). v1.5 remains authoritative until the author accepts v1.8.
