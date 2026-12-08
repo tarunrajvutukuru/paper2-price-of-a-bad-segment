@@ -8,8 +8,10 @@ emitted (coverage matrix records them as uncovered until the full generator).
 Messages per patient:
   ADT^A04 per ambulatory/emergency encounter, ADT^A01 per inpatient encounter: PID, PV1 (class from Encounter.class;
       PV1-4 = Synthea Encounter.type code^display^SCT in arm A, empty in arm B; PV1-19 visit number = Encounter.id;
-      PV1-44/45 from period), DG1 per Condition that references this encounter (SNOMED, DG1-5 onset, DG1-6 F).
-  PPR^PC1 per Condition: PRB with onset (PRB-16), verification (PRB-13), status (PRB-14 active|resolved), PRB-9 abatement.
+      PV1-44/45 from period), DG1 per Condition that references this encounter (SNOMED, DG1-5 onset as full DTM, DG1-6 F).
+  PPR^PC1 per Condition: PRB with onset (PRB-16, full DTM to seconds), verification (PRB-13), status (PRB-14 active|resolved), PRB-9 abatement (full DTM).
+  Onset/abatement carry the source precision (seconds); a date-only onset on a window boundary day is dropped by the
+  engine (uncertain comparison), verified 2026-12-08 on patient 2a45d8a0 (results/raw/diag_2a45).
   ORU^R01 per BP panel 85354-9: PID, PV1 of the observation's encounter, OBR 85354-9, two OBX (8480-6, 8462-4), OBX-14 time.
 All timestamps are local wall-clock with NO UTC offset (clean-arm convention); the receiver zone is pinned in the converter.
 Deterministic: message control ids derive from resource ids. Output: OUT/<arm>/<patientId>/NNN_<kind>.hl7 and a manifest CSV.
@@ -62,18 +64,18 @@ def gen_patient(bundle, arm, year):
         for c in conds:
             if ref_id(c.get("encounter")) == eid:
                 code = (c.get("code", {}).get("coding") or [{}])[0]
-                n += 1; lines.append(dg1(n, code.get("code"), code.get("display", ""), "SCT", local_ts(c.get("onsetDateTime"), True)))
+                n += 1; lines.append(dg1(n, code.get("code"), code.get("display", ""), "SCT", local_ts(c.get("onsetDateTime"))))
         msgs.append((f"adt_{trig}", lines))
     # PPR per condition (all dates)
     for c in sorted(conds, key=lambda r: r.get("onsetDateTime", "")):
         code = (c.get("code", {}).get("coding") or [{}])[0]
         clin = (c.get("clinicalStatus", {}).get("coding") or [{}])[0].get("code", "active")
         ver = (c.get("verificationStatus", {}).get("coding") or [{}])[0].get("code", "confirmed")
-        onset = local_ts(c.get("onsetDateTime"), True)
+        onset = local_ts(c.get("onsetDateTime"))
         status = "active" if clin in ("active", "recurrence", "relapse") else "resolved"
-        abate = local_ts(c.get("abatementDateTime"), True) if status == "resolved" else None
+        abate = local_ts(c.get("abatementDateTime")) if status == "resolved" else None
         p = prb(1, code.get("code"), code.get("display", ""), "SCT", onset, c["id"], status=status, verification=ver, date=onset or "19000101", abatement=abate)
-        lines = [msh("PPR", "PC1", f"PPR-{c['id'][:8]}", onset + "000000" if onset else "19000101000000"), pid(**P), p]
+        lines = [msh("PPR", "PC1", f"PPR-{c['id'][:8]}", onset if onset else "19000101000000"), pid(**P), p]
         msgs.append(("ppr_PC1", lines))
     # ORU per in-year BP panel
     for o in sorted(bps, key=lambda r: r.get("effectiveDateTime", "")):

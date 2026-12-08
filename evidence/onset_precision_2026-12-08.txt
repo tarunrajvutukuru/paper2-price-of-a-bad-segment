@@ -1,0 +1,29 @@
+Onset precision at a window boundary: the one unexplained patient of the full round trip (arm A), 2026-12-08
+
+Patient (Synthea, synthetic): 2a45d8a0-a667-4dda-4198-2ea92d0eb02b. Direct CMS165 IPP 1; round trip arm A IPP 0 (results/score_direct_cms165_all, results/score_rt_full_A).
+Synthea Condition 59621000 onsetDateTime 2026-06-30T01:22:46-04:00. Generated PRB-16 carried 20260630 (date only, gen_v2.py local_ts(..., True)).
+
+Engine test, fqm-execution 1.8.6 detailed mode, measurement period 2026-01-01..2026-12-31, same bundle with only the PRB-derived Condition onset changed
+(results/raw/diag_2a45/det_*.json; read with scripts/inspect_detailed.py):
+  direct (Synthea bundle, onset 2026-06-30T01:22:46-04:00)   Essential Hypertension Diagnosis list[1]  IPP 1
+  v0 as produced   onset 2026-06-30                           list[0]  IPP 0
+  v1 time carried  onset 2026-06-30T01:22:46-04:00            list[1]  IPP 1
+  v2 date only     onset 2026-06-29                           list[1]  IPP 1
+  v3 midnight      onset 2026-06-30T00:00:00-04:00            list[1]  IPP 1
+  v4 evening       onset 2026-06-30T19:00:00-04:00            list[1]  IPP 1
+  v5 late          onset 2026-06-30T23:00:00-04:00            list[0]  IPP 0
+Qualifying Encounters list[1] in every variant.
+Engine measurement period as recorded in det_direct.json: 2026-01-01T00:00:00.000+00:00 .. (first half ends) 2026-07-01T00:00:00.000+00:00, i.e. evaluated in UTC;
+the first-half window closes at 20:00 America/New_York on 2026-06-30.
+Reading: a date-only onset on 2026-06-30 spans the UTC window end, the overlap comparison is uncertain, the Condition is dropped from
+"Essential Hypertension Diagnosis". A timed onset before 20:00 local is inside; after 20:00 local is outside (in both arms alike).
+Count of arm A patients with a hypertension PRB-16 on 20260630: 1 (results/raw/diag_2a45/onset_20260630_patients.txt). The single loss is fully accounted for.
+
+Fix (generator, clean arm must carry source precision): scripts/gen_v2.py now writes DG1-5, PRB-16 and PRB-9 as full DTM (seconds), not date only.
+Proof on the same patient (BLOCK 44): regenerated, converted (27 messages, 0 failed), assembled; both Conditions 59621000 carry
+2026-06-30T01:22:46-04:00; CMS165 round trip IPP 1 DEN 1 (results/score_rt_p2a45_A.md), matching direct.
+
+Expectation for the full arm A rerun (written before running): IPP 2513 DEN 2513, 22,358 of 22,481 identical to direct, remaining 123 all on the
+DG1 exclusion path (87 controlled to numerator, 36 uncontrolled); 0 "IPP lost".
+Noted for later (not in scope now): date-only onset is a realistic defect class ("precision truncation") for the injector candidate list;
+measurement period zone (UTC in fqm-execution by default) goes on the acceptance checklist zone/DST item: check whether the engine accepts a zoned period.
