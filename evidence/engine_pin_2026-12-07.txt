@@ -1,0 +1,6 @@
+Engine pin observed 2026-12-07
+fqm-execution: fqm-execution@1.8.6
+node: v26.13.1
+path: /opt/homebrew/bin/fqm-execution
+CMS2FHIR-v1.0.000: 36/36 official test cases under manifest ecqm-fhir-update-2025 at this pin (results/testcases_cms2_ecqm-fhir-update-2025.md)
+CMS165FHIR-v1.0.000: executes without error at this pin with 33 value sets under the same manifest; no official test deck exists (ONC CQM-8399 posted decks for CMS2, CMS506, CMS986, CMS996 only); author-authored verification deck is item 2.2b
