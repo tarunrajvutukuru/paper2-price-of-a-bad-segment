@@ -82,3 +82,6 @@
 - Independent review on the PR1 loss (context-free chat): A defensible under a bright line (IG-mapped elements only), after the C probe; add a
   rule-2-only clean arm; prespecify a structural-loss result row; consider option D (clean side channel for exclusion resources). Accepted as
   recorded in the evidence file. A vs D decided after the C probe (item 4.2, one hour, before anything else in 4.3).
+- C probe, reading half (evidence/converter_c_probe_reading_2026-12-08.md): the second converter maps PR1-3/5 and FT1-25 to Procedure, maps
+  PV1-4 as a full CWE, and recognises C4/RXNORM where ours recognises CPTM/v3-rxNorm; I10 goes to plain ICD-10. Second converter arm moves up
+  the cut order (pre-logged rule applied). Run half and the A/D decision: session 8.
