@@ -1,0 +1,5 @@
+encounters assembled 89356: match 89334, id not in source 0, in repeated fall-back hour (converter -04:00, source -05:00) 22, other mismatch 0
+DST-day encounters 525: match 509
+BP panels assembled 25905: match 25902, in repeated fall-back hour 3, not in source 0
+RULE: a no-offset message cannot carry which occurrence of the repeated hour it means; the converter resolves to the first (-04:00). Counted and reported, not a failure. Any other mismatch fails.
+RESULT: PASS

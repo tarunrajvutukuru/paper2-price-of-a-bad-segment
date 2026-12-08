@@ -45,3 +45,7 @@
   cannot be byte-identical. The identical-path control compares (a) per-patient population membership and (b) assembled bundles in a canonical form that
   strips generated resource ids, references to them, fullUrls and the converter's process-timestamp extension. Everything else must be identical.
 - Items 2 and 9 remain open until the injector (sessions 9 to 10) and the delta machinery (session 11) exist; item 10 in session 6; items 5, 6, 7 this session.
+- Item 5 closed (strict parse 500,961/0; field fidelity all rows 0 mismatches). Boundary recorded: HAPI default validation checks structure and data-type
+  syntax only. Candidate defect noted, not in scope: "structurally valid, calendar-invalid date" (20261399 passes the parser). Item 6 repeated-hour rule
+  recorded; the converter resolves a no-offset wall clock in the fall-back hour to the first occurrence.
+- Session 4 part 2(b) closed: checklist 1, 3, 4, 5, 6, 7, 8 passed at full scale; 2, 9, 10 open with stated reasons. Next: session 5, step 3 (GO or stop).

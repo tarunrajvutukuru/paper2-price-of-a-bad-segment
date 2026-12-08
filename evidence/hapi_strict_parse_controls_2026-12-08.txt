@@ -1,0 +1,3 @@
+02_bad_ts_obx14.hl7	DataTypeException: ca.uhn.hl7v2.validation.ValidationException: Validation failed: Primitive value '2026-06-30' requires to be empty or a HL7 datetime string at OBX-14(0)
+03_no_msh.hl7	EncodingNotSupportedException: Determine encoding for message. The following is the first 50 chars of the message for reference, although this may not be where the issue is: PID|1||2a45d8a0-a667-4dda-4198-2ea92d0eb02b^^^CLIN
+# parsed 3 ok, 2 failed, validation=default, model=2.6 canonical

@@ -18,6 +18,17 @@
       <artifactId>hl7v2-fhir-converter</artifactId>
       <version>1.0.19</version>
     </dependency>
+    <!-- HAPI at the version the converter bundles (read from its jar: hapi-base 2.3, hapi-structures-v26 2.3); declared so paper2.Validate compiles -->
+    <dependency>
+      <groupId>ca.uhn.hapi</groupId>
+      <artifactId>hapi-base</artifactId>
+      <version>2.3</version>
+    </dependency>
+    <dependency>
+      <groupId>ca.uhn.hapi</groupId>
+      <artifactId>hapi-structures-v26</artifactId>
+      <version>2.3</version>
+    </dependency>
   </dependencies>
   <build>
     <plugins>

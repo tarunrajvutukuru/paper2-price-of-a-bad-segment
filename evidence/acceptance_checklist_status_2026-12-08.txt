@@ -9,7 +9,12 @@ Pre-freeze apparatus acceptance checklist, status 2026-12-08 (population 22,481 
 4 Invertibility of 4b/4c: PASS after design change (option A, rule 1 retains components, panel hasMember). Inverse equals stage 0 for 22,481/22,481
   (evidence/invert_check_full2r_A.txt, 25,905 panels removed). Rule change moved no patient: full2 (old rule) vs full2r (new rule) identical 22,481/22,481
   (results/compare_rt_full2_A_vs_rt_full2r_A.md).
-5 Generated v2 fidelity: OPEN (strict HAPI parse of all 500,961 messages; field sample vs source) - this session.
+5 Generated v2 fidelity: PASS. (a) Strict parse: all 500,961 messages of full2 arm A parse under HAPI 2.3 default validation, 2.6 canonical model,
+  0 failed (evidence/hapi_strict_parse_full2_A_2026-12-08.txt; tools/v2fhir Validate.java). Positive controls (tests/v2_badparse,
+  evidence/hapi_strict_parse_controls_2026-12-08.txt): bad datetime syntax and missing MSH are rejected, proving validation was on; a calendar-invalid
+  date of correct shape (20261399) and an out-of-table PV1-2 value are accepted, so "strict" means structure and data-type syntax, not calendar
+  validity or table membership. (b) Field fidelity, every patient, no sampling (evidence/field_check_full2_A_2026-12-08.txt): PID-7/8 500,961/0 mismatches;
+  ADT PV1-44/45 and DG1 set 89,356/0; PPR PRB-3/16 385,700/0; ORU OBX-5 both values 25,905/0.
 6 Zone handling: PASS under the stated rule (evidence/zone_check_2026-12-08.txt). 89,356 encounters, 25,905 panels: all string-equal to Synthea except 22
   encounters and 3 panels whose wall clock falls in the repeated fall-back hour (2026-11-01 01:00 to 01:59); a no-offset message cannot carry which
   occurrence it means and the converter resolves to the first (-04:00). 0 other mismatches; spring-forward day clean. Of the 22 affected patients, 6 are
