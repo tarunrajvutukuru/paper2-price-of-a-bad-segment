@@ -1,0 +1,15 @@
+Converter structure findings, 2026-12-07. Observed on the laptop with LinuxForHealth hl7v2-fhir-converter 1.0.19 via tools/v2fhir, zone America/New_York; source facts verified in a shallow clone of tag 1.0.19 (commit 4e104e5).
+
+Probe messages: tests/v2_samples/*.hl7 (field-safe builder scripts/v2seg.py). Outputs: results/raw/v2probe (local).
+
+1. Blood pressure. Two OBX (8480-6, 8462-4) convert to two separate Observations with no panel, no components, no profile, with or without matching OBX-4 sub-IDs. CMS165 reads only the US Core BP panel form (CQL: [USCoreBloodPressureProfile]). Stage 4b scripts/normalize_bp.py assembles the panel from a pair sharing subject, effectiveDateTime and encounter. Engine then evaluates Qualifying Blood Pressure Reading = 1 and Numerator raw = True for the probe patient.
+
+2. Condition status. Condition.yml maps clinicalStatus only from PRB-14 (PRB-9 forces resolved); DG1 yields a Condition with code, onset (DG1-5), category encounter-diagnosis and NO clinicalStatus. Engine: Essential Hypertension Diagnosis = [] for the DG1 assembly and = [1] for the PRB assembly (PPR^PC1, PRB-13 confirmed, PRB-14 active, PRB-16 onset). Decision: chronic problems are generated as PPR^PC1/PRB.
+
+3. Encounter type. Encounter.yml sources type only from PV1.4. HL7HapiParser.java parses all messages with CanonicalModelClassFactory("2.6") regardless of MSH-12; in the 2.6 model PV1-4 is an IS field; SimpleDataValueResolver.CODING_SYSTEM_V2_IS_USER_DEFINED_TABLE returns the code with a null system when the value is not in table 0007 ("return the code without a system", by design). Observed: Encounter.type coding (system None, code 185349003) at declared v2.5.1 and v2.8. No PV1-4 spelling can supply a system. Engine: Qualifying Encounters = [] and Initial Population = False.
+   Standards context: HL7 V2-to-FHIR IG maps PV1-4 (admission type, table 0007) to Encounter.type and PV1-10 to serviceType; neither carries a SNOMED/CPT visit concept. CMS165 is an ambulatory measure; the visit-type concept it keys on is not a fact standard ADT/ORU messaging carries.
+   Decision: stage 4b rule (ii), code-system repair: an Encounter.type coding with a code and no system, where the source PV1-4 carried an SCT or CPT identifier, gets that system re-attached; counted per condition. No inference of encounter type from patient class or service (authorship, not repair). Two arms reported: A (repair applied; instrument) and B (realistic table-0007 PV1-4; expected denominator 0; structural baseline-loss finding).
+
+4. Engine profile tagging. Converter output carries no meta.profile; fqm-execution by default requires QI-Core profile tags (error: "Patient record with meta.profile matching ... was not found"). Run with --trust-meta-profile false (classification by content). Pin pending re-run of both decks under the flag.
+
+5. Time zone. With withZoneIdText("America/New_York") the timezone-less probe received -04:00 (May); the KT2 silent +08:00 default is controlled.
