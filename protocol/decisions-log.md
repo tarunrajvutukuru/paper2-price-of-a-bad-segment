@@ -49,3 +49,11 @@
   syntax only. Candidate defect noted, not in scope: "structurally valid, calendar-invalid date" (20261399 passes the parser). Item 6 repeated-hour rule
   recorded; the converter resolves a no-offset wall clock in the fall-back hour to the first occurrence.
 - Session 4 part 2(b) closed: checklist 1, 3, 4, 5, 6, 7, 8 passed at full scale; 2, 9, 10 open with stated reasons. Next: session 5, step 3 (GO or stop).
+
+## 2026-12-08 (session 5, step 3)
+- GO with conditions given by the author at 14:26 ET after a context-free independent review agreed. Numbers, the review's pushbacks and the five
+  freeze gates are in evidence/step3_decision_2026-12-08.md and the protocol's new "Step 3 decision and freeze gates" section.
+- Baseline rate delta +0.30 pp [-0.13, +0.72] (patient-cluster bootstrap, scripts/bootstrap_delta.py). Where it dies: Denominator Exclusions only
+  (ESRD procedures 121, dementia medications 6, hospice services 2), engine statement verdicts on all 123 (scripts/where_it_dies.py).
+- Wording corrected everywhere: the identical-path control is a determinism check (same code, same input), not independence.
+- Item 4.3 additions: PR1, RXE/RXA, hospice encounters, PID-10, PID-22. Item 4.9a upgraded to a population-level re-implementation (gate 2).

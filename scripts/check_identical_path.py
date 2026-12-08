@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Acceptance item 1: identical-path control. Two independent runs of the full chain on the same input (generate, convert, assemble)
+"""Acceptance item 1: identical-path control. Two runs of the full chain (determinism check: same code, same input) on the same input (generate, convert, assemble)
 must agree (a) on per-patient population membership (checked separately with scripts/compare_arms.py) and (b) bundle by bundle in a
 canonical form that strips only what the converter generates per run: resource ids, references to them, fullUrls, and the
 process-timestamp extension. Everything else (identifiers, codes, systems, times, values, profiles, structure) must be identical.

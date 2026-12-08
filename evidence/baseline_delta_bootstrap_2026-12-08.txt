@@ -1,0 +1,1 @@
+patients 22481; direct_cms165_all rate 0.6481; rt_full2r_A rate 0.6512; delta +0.30 pp; 95% patient-cluster bootstrap [-0.13, +0.72] pp; B=2000, seed=20261208

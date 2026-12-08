@@ -1,6 +1,6 @@
 Pre-freeze apparatus acceptance checklist, status 2026-12-08 (population 22,481 Synthea records; converter 1.0.19; engine fqm-execution 1.8.6; CMS165)
 
-1 Identical-path control: PASS. Two independent full-chain runs of arm A (full2 converter output reassembled with current code = full2r; full3 = second
+1 Identical-path control: PASS. Two full-chain runs (determinism check: same code, same input) of arm A (full2 converter output reassembled with current code = full2r; full3 = second
   generate+convert+assemble). Per-patient membership identical 22,481/22,481 (results/compare_rt_full2r_A_vs_rt_full3_A.md). Bundles identical in canonical
   form 22,481/22,481 (evidence/identical_path_2026-12-08.txt; canonical form strips converter-generated ids, references to them, fullUrls, process-timestamp).
   Totals both runs: IPP 2513 DEN 2513 DENEX 122 NUM 1557.
