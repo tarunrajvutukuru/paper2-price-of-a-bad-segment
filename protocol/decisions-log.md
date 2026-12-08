@@ -66,3 +66,9 @@
   between-seed spread about 45% of the mean); reported as three-seed mean with range; magnitude and pricing on 5% and 20%; H1 at 20% as written.
   Wording goes into Proposal v1.8 section 4.
 - Proposal v1.8 draft written 2026-12-08 in the Claude Doc (rev 30): status, change log, 1% wording, stage table, population, step 3 decision, evidence rows, trigger note, new section 15 (normalization rules, checklist results, five gates, 4.3 additions, candidate defects, pins). PDF snapshot docs/Paper2_Proposal_v1.8_draft_2026-12-08.pdf (27 pages). v1.5 remains authoritative until the author accepts v1.8.
+- Practice-knowledge review received 2026-12-08 (public standards and general professional experience only; anything site-specific in the
+  reviewer's message is private context, not reused). Filed as leads in evidence/practice_leads_2026-12-08.md; nothing enters the matrix or the
+  generator until probed. Lead P1 (PR1 code and date not mapped by the converter) could make the ESRD-procedure exclusions unreachable through
+  arm A; session 7 opens with that probe and a decision among: rule 3 repair from source PR1-3/5 (representation repair, receiver policy),
+  declare as structural loss, or weight the second converter arm. Lead S1 (PV1-4 is admission type, never a coded visit type in practice)
+  goes into Methods: arm A is a best case; arm B is the realistic baseline.
