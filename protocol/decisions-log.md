@@ -57,3 +57,11 @@
   (ESRD procedures 121, dementia medications 6, hospice services 2), engine statement verdicts on all 123 (scripts/where_it_dies.py).
 - Wording corrected everywhere: the identical-path control is a determinism check (same code, same input), not independence.
 - Item 4.3 additions: PR1, RXE/RXA, hospice encounters, PID-10, PID-22. Item 4.9a upgraded to a population-level re-implementation (gate 2).
+
+## 2026-12-08 (session 6, gate 3 and item 4.1)
+- Gate 3 PASSED by dry null-value injection on Synthea-direct FHIR, nine runs (1%, 5%, 20% by three seeds): expected effect at 5% is -3.34 pp;
+  dose-response linear, 0.66 to 0.69 pp per percentage point of severity; baseline round-trip delta is 0.09 of the 5% reference
+  (evidence/gate3_dry_null_2026-12-08.md; scripts/dry_inject_null.py, run_dry_grid.sh).
+- Item 4.1 (power): population confirmed at 22,481 (no resize). The 1% arm supports sign and existence claims only (all three seeds exclude zero;
+  between-seed spread about 45% of the mean); reported as three-seed mean with range; magnitude and pricing on 5% and 20%; H1 at 20% as written.
+  Wording goes into Proposal v1.8 section 4.

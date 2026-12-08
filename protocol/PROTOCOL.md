@@ -63,5 +63,5 @@ Author decision: GO with conditions (evidence/step3_decision_2026-12-08.md). Ste
 has a pass recorded in evidence/: (1) clean round-trip control rerun on the full generator, pass/fail at component level, every difference named and on
 no defect-class path; (2) independent re-implementation of the CMS165 populations from the measure narrative reproducing the Synthea-direct counts;
 (3) the 5% reference redefined as an expected effect by dry injection on Synthea-direct FHIR, and the 1% arm's resolvability settled by the power
-calculation; (4) coverage matrix completed; (5) stage 4b rule 2 declared a receiver policy in Methods and arm B's reporting decided.
+calculation [PASSED 2026-12-08: 5% expected effect -3.34 pp, baseline 0.09 of it; 1% resolvable on all three seeds, reported as mean with range, sign and existence only; evidence/gate3_dry_null_2026-12-08.md]; (4) coverage matrix completed; (5) stage 4b rule 2 declared a receiver policy in Methods and arm B's reporting decided.
 Post hoc change, conservative direction: NO-GO trigger 2 is applied at component level for the gate, not at rate level.

@@ -43,6 +43,8 @@ def classify(r, t):
     return "other"
 rows, counts = [], {}
 ids = sorted(set(ref) | set(test))
+if "--subset-to-test" in sys.argv:  # the test scoring covers a subset (e.g. IPP patients only); compare on that subset
+    ids = sorted(set(test)); ref = {k: v for k, v in ref.items() if k in test}
 for i in ids:
     r, t = tup(ref.get(i, {})), tup(test.get(i, {}))
     c = classify(r, t)
