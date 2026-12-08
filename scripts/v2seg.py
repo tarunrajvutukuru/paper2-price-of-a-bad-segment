@@ -1,0 +1,28 @@
+"""Tiny field-safe HL7 v2 segment builder shared by probes and the generator. Fields are 1-indexed as in the standard."""
+def seg(name, fields):
+    """fields: dict {field_number: value}. Produces NAME|f1|f2|... up to the highest field set."""
+    n = max(fields) if fields else 0
+    return name + "|" + "|".join(str(fields.get(i, "")) for i in range(1, n + 1))
+
+def msh(msg_type, trigger, control_id, ts):
+    # MSH-1 is the field separator itself; MSH-2 encoding chars; so build by hand
+    return f"MSH|^~\\&|SYNTH|CLINIC|FHIR|PAPER2|{ts}||{msg_type}^{trigger}^{msg_type}_{trigger}|{control_id}|P|2.5.1"
+
+def pid(mrn, family, given, dob, sex):
+    return seg("PID", {1: "1", 3: f"{mrn}^^^CLINIC^MR", 5: f"{family}^{given}", 7: dob, 8: sex})
+
+def pv1(visit_id, start, end, pclass="O", enc_type=None):
+    f = {1: "1", 2: pclass, 3: "CLINIC^^^CLINIC", 19: f"{visit_id}^^^CLINIC^VN", 44: start}
+    if end: f[45] = end
+    if enc_type: f[4] = enc_type          # Encounter.type <- PV1-4 (converter template)
+    return seg("PV1", f)
+
+def dg1(set_id, code, text, system, onset, dtype="F"):
+    return seg("DG1", {1: str(set_id), 3: f"{code}^{text}^{system}", 5: onset, 6: dtype})
+
+def obr(set_id, code, text, system, ts):
+    return seg("OBR", {1: str(set_id), 4: f"{code}^{text}^{system}", 7: ts})
+
+def obx(set_id, code, text, system, value, unit, ts, sub_id="", status="F"):
+    return seg("OBX", {1: str(set_id), 2: "NM", 3: f"{code}^{text}^{system}", 4: sub_id, 5: str(value),
+                       6: f"{unit}^{unit}^UCUM", 11: status, 14: ts})
