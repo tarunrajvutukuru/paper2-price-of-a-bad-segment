@@ -89,3 +89,20 @@
   Procedure.status completed; the IG leaves status to the implementer (unknown if unclear); both converters write unknown. Rule 3 would need a
   declared status policy beyond the IG's own mapping. A vs D decided at session 8 open, with the reviewer's bright line and the IG's text both
   on the table. Prespecified structural-loss row extended to procedure status.
+
+## 2026-12-08 18:04 ET: PR1 decision, option D (author)
+- Decision D: exclusion-bearing resources (Procedure, MedicationRequest, hospice and palliative orders and assessments, DeviceRequest) are not
+  sent through the v2 route. After conversion they are merged into every arm's bundle directly from the Synthea FHIR as a declared clean side
+  channel (stage 4d), identical in every arm, counted, modelling the claims/CCD route by which measure calculators obtain this data. The
+  generator does not emit PR1 or RXE. H1's exclusion component is tested only through the identity classes (missing DOB; duplicate merge or
+  split), which break the patient link to side-channel resources; this restriction is prespecified.
+- Reasoning (independent reviewer, accepted): writing Procedure.status "completed" asserts a fact the message does not carry; the IG delegates
+  the value to the implementer, both examined converters write "unknown", and the project's normalization rule forbids fact inference. Option A
+  rejected; option B rejected earlier; option C (second converter) no longer needed for this question but stays raised in the cut order for H5.
+- Prespecified structural-loss result row, three entries: encounter-type code system (repaired by policy in arm A); procedure code and date
+  (not carried by converter 1.0.19; carried by the second converter per template reading); procedure status (left to the implementer by the
+  IG, "unknown" from both converters, "completed" required by the measure; no v2 route reaches the procedure exclusions through either).
+- Gate 1 unchanged in form: full generator plus stage 4d; rerun on the whole population; every remaining difference named and on no defect-class path.
+- Item 4.3 scope now: hospice and palliative encounters (travel as PV1), PID-10/22, IN1 where the trigger allows, CMS2 screening observations
+  (OBX CWE), other vitals; stage 4d for Procedure, MedicationRequest, ServiceRequest, DeviceRequest and the assessment Observations the
+  exclusions read. Side-channel resources are tagged by stage 4c like everything else.
