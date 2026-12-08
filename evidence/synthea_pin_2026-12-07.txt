@@ -1,0 +1,10 @@
+Synthea pin recorded 2026-12-07
+source: synthetichealth/synthea commit d9d07a6eef91ee5144293b42ab64224d84d124f8, built from source for Paper 1 on 2026-11-16; jar copied unchanged
+jar: pkgs/synthea/synthea-with-dependencies.jar sha256 ce69a14c66477ff8e571cf3455f10beb214f189a48dd99ee9a16d899fb259724
+java: openjdk version "17.0.20.1" 2026-08-18
+rationale: 3-year history keeps active chronic conditions with older onsets (verified on 300 Paper 1 patients: hypertension onsets back to 1968); reference date fixed at 2026-12-31 so regeneration is identical; Virginia as in Paper 1; FHIR only.
+command: java -jar pkgs/synthea/synthea-with-dependencies.jar -p 20000 -s 20261207 -cs 20261207 -r 20261231 --exporter.baseDirectory pkgs/synthea/pop20000_s20261207 --exporter.fhir.export true --exporter.csv.export false --exporter.hospital.fhir.export false --exporter.practitioner.fhir.export false --exporter.years_of_history 3 Virginia
+started: 2026-12-08T01:35:04Z
+completed: Synthea summary "Records: total=22481, alive=19988, dead=2493"; 22481 patient files, no hospital/practitioner files; 32 GB at pkgs/synthea/pop20000_s20261207/fhir (local, gitignored).
+sample 2026-12-07 (1000 patients, seed 1): alive 893, deceased 107; hypertension diagnosis 212 (alive 171); BP panel present 1000; any 2026 encounter 806. Projection: ~3,400 living hypertensives; CMS165 denominator mid-2,000s.
+decision: deceased patients remain in the cohort (cannot enter a 2026 denominator unless died in-year).
