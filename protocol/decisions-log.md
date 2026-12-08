@@ -14,3 +14,6 @@
 ## 2026-12-07
 - Item 2.1 closed in full: CMS2FHIR 36/36 official test cases match under VSAC manifest ecqm-fhir-update-2025 (also 36/36 under ecqm-update-2025-05-08 and ecqm-update-2026-05-14). Pin = ecqm-fhir-update-2025, the FHIR dQM program's release. Bundle built by scripts/build_bundle.py (15 value sets: 12 population logic + 3 supplemental data elements); runner scripts/run_testcases.py. The 2026-11-16 result of 35/36 with default expansions is superseded.
 - Observation: default $expand and manifest $expand differed in 8 of 12 population value sets; expansions must always be manifest-pinned.
+- Item 2.3 closed: engine pinned at fqm-execution 1.8.6 / Node v26.13.1. CMS165FHIR bundle (33 value sets) built under the pinned manifest and executes without error.
+- Finding: ONC CQM-8399 posted test decks only for CMS2, CMS506, CMS986, CMS996 (per the posted guide). CMS165 has no CMS answer key. Decision: author an author-authored CMS165 verification deck derived from the published population logic (new item 2.2b), label it as such in protocol and Limitations; add the asymmetry to the risk register. Same applies to CMS130 if admitted as third measure.
+- Checkpoint 4 reads: CMS165 executes under pinned manifest and engine; verification deck pending (2.2b).
