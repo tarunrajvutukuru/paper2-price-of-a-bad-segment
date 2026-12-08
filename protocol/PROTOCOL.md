@@ -43,3 +43,17 @@ Generator conventions (revised 2026-12-07, late):
 - Every generated message is parsed strictly with HAPI against v2.5.1 (or the declared version) and the pass rate reported; the derivation step, not the converters, is where an interface engineer will doubt the work.
 - Converter-introduced effects are reported as their own row: fixed v2.6 parse, zone default when unpinned, PV1-4 system loss (three verified instances).
 Normalization rule, tightened: a stage 4b step is permitted only if it is deterministic from message content plus the two standards, invertible to the original v2, and applied identically to clean and defective arms, never conditioned on the defect. Each step is labeled R (repair) or I (inference); only R steps run; denominators are reported with and without each R step. Engine content-based profile classification (--trust-meta-profile false) is an engine configuration, controlled by both decks giving identical results with and without it; it is reported as a pin, not counted per condition.
+
+## Pre-freeze apparatus acceptance checklist (added 2026-12-07; each item needs its output in evidence/ before the freeze tag)
+Expectation is written before each test runs. Nothing is inferred from a sample where the full population can be tested.
+1. Identical-path control: arm A run twice on the same input; assembled bundles and all population counts byte-identical.
+2. No-change injection control: injector invoked with no change; result equals the clean arm exactly.
+3. Full-population comparison: direct vs arm A on all patients, patient by patient; every difference classified as coverage gap, converter effect, or unexplained (unexplained = failure).
+4. Invertibility of normalization: drop tags, split assembled panels, remove repaired systems; result equals raw converter output.
+5. Generated v2 fidelity: strict HAPI parse pass rate for every message; field-by-field check of a sample against the Synthea source.
+6. Zone handling: no-offset messages with pinned receiver zone reproduce Synthea local wall-clock times for all encounters and observations in the sample, including dates near DST changes.
+7. Encounter dedupe correctness: kept and dropped Encounter agree on period and type for every merge.
+8. Deceased patients: patient-level check that the engine admits no 2026 denominator entry for patients who died before the period.
+9. Per-component delta machinery exercised on direct vs arm A as if arm A were a defect condition; only the procedure-based exclusion row may be non-zero.
+10. Second measure (CMS2) through the same chain as far as the minimal generator supports it.
+Status 2026-12-07: sample results for 3 (400 patients, 398 identical, 2 explained) and arm B baseline recorded in evidence/roundtrip_sample400_2026-12-07.txt; all ten open at full scale.

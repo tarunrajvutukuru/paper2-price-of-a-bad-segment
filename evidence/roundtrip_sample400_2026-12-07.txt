@@ -6,3 +6,7 @@ Round trip arm A (scripts/run_roundtrip.sh A, generator per protocol conventions
   IPP 51, DEN 51, DENEX 2, NUM 31, rate 0.633 (results/score_rt_s400_A.md)
 Patient-level: 398 of 400 identical membership (IPP, DEN, DENEX, NUM). The 2 differing patients (06506e08..., 165330cd...) are excluded in direct and not in round trip; both are dialysis patients (Procedure 265764009 repeated; one with kidney transplant 70536003 and hospice care 385763009). Procedure-based exclusions are not carried by the minimal generator (no PR1); the full generator will emit them. No denominator loss; no numerator verdict changed for a blood-pressure reason.
 Timing: conversion 2.4 ms/message warm; scoring 22 s / 400 patients (0.055 s/patient); full population estimated ~20 min each sequential, ~5-6 min with 4 workers. Timing gate (clean run over 20k under ~15 min) provisionally passed.
+
+Round trip arm B (realistic PV1-4 empty; otherwise identical generator output): messages 9052, converted 9052, errors 0, identity drops 0, encounters merged 502, BP panels 502, encounter types repaired 0.
+  IPP 0, DEN 0, DENEX 0, NUM 0 (results/score_rt_s400_B.md). Expectation written before the run: IPP 0. Confirmed.
+Interpretation: with standard ADT content this converter's output places no patient in the CMS165 denominator (Encounter.type carries no code system; no visit qualifies). Structural baseline loss = 100% of denominator before any defect. Arm A (one declared code-system repair) restores it fully on this sample.
