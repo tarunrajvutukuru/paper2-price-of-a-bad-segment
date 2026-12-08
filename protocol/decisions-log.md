@@ -123,3 +123,5 @@
   the hospice/frailty/palliative Observations, Coverage for SDE), the rule that it is the same list in every arm, and how identity defects
   interact with it (side-channel resources are attached by the Synthea patient id; a merged or DOB-defective patient loses or gains them exactly
   as a real receiver's patient-matching would). Written into Proposal v1.9 and the condition-and-outcome registry.
+- Gate 2 PASSED 2026-12-08 (evidence/gate2_reimpl_cms165_2026-12-08.md): scripts/reimpl_cms165.py reproduces the engine exactly, 22,481/22,481.
+  Done ahead of schedule (was session 13) because it depended on nothing pending.
