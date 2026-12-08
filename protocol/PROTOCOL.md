@@ -65,3 +65,24 @@ no defect-class path; (2) independent re-implementation of the CMS165 population
 (3) the 5% reference redefined as an expected effect by dry injection on Synthea-direct FHIR, and the 1% arm's resolvability settled by the power
 calculation [PASSED 2026-12-08: 5% expected effect -3.34 pp, baseline 0.09 of it; 1% resolvable on all three seeds, reported as mean with range, sign and existence only; evidence/gate3_dry_null_2026-12-08.md]; (4) coverage matrix completed; (5) stage 4b rule 2 declared a receiver policy in Methods and arm B's reporting decided.
 Post hoc change, conservative direction: NO-GO trigger 2 is applied at component level for the gate, not at rate level.
+
+## Stage 4d: clean side channel for exclusion-bearing resources (option D, author decision 2026-12-08; draft for v1.9)
+Why. Through the v2 route, procedure-based exclusions cannot fire: the V2-to-FHIR IG leaves Procedure.status to the implementer, both converters
+examined write "unknown", and CMS165 requires "completed" (evidence/esrd_exclusion_path_2026-12-08.md). Writing "completed" would infer a fact the
+message does not carry. The study therefore models the route real receivers use for this data (claims and clinical documents) as a declared side channel.
+What it carries. For each patient, the following resources are taken from the Synthea FHIR record and merged into the assembled bundle after
+conversion and before stage 4c: Procedure; MedicationRequest; ServiceRequest; DeviceRequest; Observation with codes in the hospice, frailty,
+housing and palliative direct-reference sets (45755-6, 98181-1, 71802-3, 71007-9) and the "Frailty Symptom" value set; Coverage (SDE only).
+Everything else (Patient, Encounter, Condition, blood-pressure and other vital-sign Observations, screening Observations for CMS2) travels the v2 route.
+Rules. The list is fixed here before freeze, identical in every arm and every condition, and never conditioned on a defect. Side-channel resources
+are attached by the Synthea patient id to the assembled patient whose stage 0 identity resolved to that id. Counted per patient and reported as a
+diagnostic (Block D of the registry). Invertible: delete what stage 4d added.
+Interaction with defects. Side-channel resources are never modified by the injector. Identity defects (missing DOB, duplicate merge or split) act
+on them exactly as on a real receiver: a patient whose identity fails to resolve, or resolves to another patient, loses or gains the side-channel
+resources that belong to that identity. This is the only path by which H1's exclusion component is tested; prespecified.
+Reporting. Methods state the side channel in one paragraph; the structural-loss result row records that procedure code, date and status do not
+reach the measure through the v2 route via either converter examined. Arm B carries the side channel too, so its 100% denominator loss remains a
+pure encounter-type effect.
+Open before build. Whether CMS2's follow-up resources (referral ServiceRequest, follow-up Procedure, depression MedicationRequest) travel the side
+channel (same reasoning applies to Procedure status) or the v2 route (ServiceRequest and MedicationRequest do convert with status from ORC-5);
+decided at checklist item 10 with a probe, not assumed.
