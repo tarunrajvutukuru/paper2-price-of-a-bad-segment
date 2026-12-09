@@ -125,3 +125,5 @@
   as a real receiver's patient-matching would). Written into Proposal v1.9 and the condition-and-outcome registry.
 - Gate 2 PASSED 2026-12-08 (evidence/gate2_reimpl_cms165_2026-12-08.md): scripts/reimpl_cms165.py reproduces the engine exactly, 22,481/22,481.
   Done ahead of schedule (was session 13) because it depended on nothing pending.
+- Structure-name fix confirmed content-neutral on the whole population (full4 vs full2r identical, 22,481/22,481 both ways). Stage 4d side channel
+  specified in PROTOCOL.md as a v1.9 draft for the author to accept.

@@ -35,3 +35,9 @@ and drop the exclusion component) rejected. Accepted from the review regardless 
 Tier-1 result row "structural losses of the v2 route through this converter at this version, before any injected defect", one table and one
 paragraph, every loss attributed to the converter version and template; the C probe mandatory before freeze; invertibility of rule 3 checked
 including references; the 121's matching codes and code systems in Synthea-direct confirmed before any rule is built.
+
+## Confirmation rerun after the MSH-9.3 structure-name fix (full4, 2026-12-08 evening)
+Minimal generator rerun on the whole population with the corrected structure names (scripts/v2seg.py STRUCTURE). Totals IPP 2513 DEN 2513
+DENEX 122 NUM 1557 (results/score_rt_full4_A.md). Against full2r: per-patient membership identical 22,481/22,481
+(results/compare_rt_full2r_A_vs_rt_full4_A.md); bundles identical in canonical form 22,481/22,481 (evidence/structure_fix_rerun_2026-12-08.txt).
+Expectation met; the fix is content-neutral for the minimal generator and full4 is the reference assembly going forward.

@@ -1,0 +1,2 @@
+bundles compared 22481; identical in canonical form 22481; differing 0; only in run 2 0
+RESULT: PASS
