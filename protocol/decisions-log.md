@@ -139,3 +139,7 @@
   from the source, round trip IPP 1 DEN 1 DENEX 1 NUM 0 = direct; inverse equals stage 0. Encounter references of pre-2026 side-channel resources
   are dropped and counted (the generator sends in-period encounters only). Gate 1 rerun launched on the whole population (label g1, arm A).
   Under option D the "rule-2-only" third arm is moot (no rule 3 exists); the two clean arms are A (rule 2 + side channel) and B (side channel only).
+- Gate 1 first run: 123 -> 1 (evidence/gate1_run1_2026-12-10.md). The 1 named by the engine: a hospice admission starting 2025-12-17 and ending
+  2026-01-01, which the generator's start-in-year filter omitted. Rule: the clean arm transports every encounter whose period overlaps the
+  measurement year (generator conventions, PROTOCOL.md to be updated). Proven on the patient; gate 1 rerun (g2) launched with the expectation
+  22,481/22,481 identical.

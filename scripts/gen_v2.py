@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Stage 2, minimal generator: Synthea FHIR bundle -> HL7 v2 messages, per protocol/PROTOCOL.md generator conventions (2026-12-07).
 
-Scope of the de-risking generator (declared): encounters and blood-pressure panels dated inside the measurement year;
+Scope of the de-risking generator (declared): encounters whose period OVERLAPS the measurement year (start on or before its end
+  and end, or start when no end, on or after its start; rule set 2026-12-10 after gate 1 named one hospice admission that started in the
+  prior December and ended inside the year) and blood-pressure panels dated inside the measurement year;
 all conditions regardless of date (chronic problems need their onset). Other observations, procedures, medications are not
 emitted (coverage matrix records them as uncovered until the full generator).
 
@@ -56,7 +58,8 @@ def gen_patient(bundle, arm, year):
     # ADT per in-year encounter
     for eid, enc in sorted(encs.items(), key=lambda kv: kv[1].get("period", {}).get("start", "")):
         start = enc.get("period", {}).get("start", "")
-        if not start.startswith(str(year)): continue
+        end = enc.get("period", {}).get("end") or start
+        if not (start[:4] <= str(year) and end[:4] >= str(year)): continue  # period overlaps the measurement year
         pv, pclass = pv1_for(enc)
         trig = "A01" if pclass == "I" else "A04"
         lines = [msh("ADT", trig, f"ADT-{eid[:8]}", local_ts(start)), seg("EVN", {1: trig, 2: local_ts(start)}), pid(**P), pv]
