@@ -127,3 +127,10 @@
   Done ahead of schedule (was session 13) because it depended on nothing pending.
 - Structure-name fix confirmed content-neutral on the whole population (full4 vs full2r identical, 22,481/22,481 both ways). Stage 4d side channel
   specified in PROTOCOL.md as a v1.9 draft for the author to accept.
+
+## 2026-12-10 (session 7 part 2)
+- Second measure: CMS2FHIR has no truth column on the pinned population (the measure reads a coded screening interpretation that Synthea never
+  records; score-to-interpretation derivation is a fact inference and is not allowed). Pre-freeze measure change under consideration, on density
+  counts only, before any defect result exists (not outcome-driven): CMS122FHIR (HbA1c > 9%, inverse polarity, 8,815 patients with results) as the
+  second measure; CMS138FHIR (tobacco screening, cessation branch thin) as the conditional third, replacing CMS130 (procedure-based, poor fit under
+  option D). Reviewer position and gates in evidence/second_measure_check_2026-12-10.md. Author decision pending the package read.
