@@ -30,7 +30,7 @@ def pv14_systems(msg_dir):
                     if len(c) >= 3 and c[2] in SYS: m[visit] = (c[0], SYS[c[2]])
     return m
 
-def main(msg_dir, conv_dir, out, stage0_out=None):
+def main(msg_dir, conv_dir, out, stage0_out=None, src_dir=None):
     mrn = os.path.basename(os.path.normpath(msg_dir))
     diag = {"mrn": mrn, "messages": 0, "converted": 0, "convert_errors": 0, "dropped_identity": 0, "encounters_in": 0, "encounters_merged": 0,
             "bp_panels": 0, "bp_unpaired": 0, "enc_type_repaired": 0}
@@ -83,8 +83,17 @@ def main(msg_dir, conv_dir, out, stage0_out=None):
                     if c.get("code") == code and not c.get("system"):
                         c["system"] = system; diag["enc_type_repaired"] += 1
     bundle = {"resourceType": "Bundle", "type": "collection", "entry": [{"fullUrl": "urn:uuid:" + patient["id"], "resource": patient}] + kept}
+    # stage 4d: clean side channel (option D) from the Synthea source bundle of this MRN; identical in every arm
+    if src_dir:
+        import glob as _glob, side_channel
+        if src_dir.endswith(".json"):  # an index {mrn: path} built once by the runner (scripts/build_src_index.py)
+            srcs = [json.load(open(src_dir)).get(mrn)]; srcs = [x for x in srcs if x]
+        else: srcs = [f for f in _glob.glob(os.path.join(src_dir, "*.json")) if mrn in os.path.basename(f)]
+        if srcs: bundle = side_channel.apply(bundle, json.load(open(srcs[0])), diag)
+        else: diag["side_channel_added"] = 0; diag["side_channel_source_missing"] = 1
     # rule 1: BP panel assembly (reuse normalize_bp on an in-memory bundle via temp file)
-    tmp = out + ".tmp.json"; json.dump(bundle, open(tmp, "w"))
+    import tempfile
+    tmp = os.path.join(tempfile.gettempdir(), f"p2_assemble_{mrn}.json"); json.dump(bundle, open(tmp, "w"))
     import io, contextlib
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf): normalize_bp.main(tmp, out)
@@ -97,4 +106,4 @@ def main(msg_dir, conv_dir, out, stage0_out=None):
     import collections
     b = json.load(open(out)); tag_profiles.tag_bundle(b, collections.Counter()); json.dump(b, open(out, "w"))
     print(json.dumps(diag))
-if __name__ == "__main__": main(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
+if __name__ == "__main__": main(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 and sys.argv[4] != "-" else None, sys.argv[5] if len(sys.argv) > 5 else None)

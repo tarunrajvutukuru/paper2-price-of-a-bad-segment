@@ -134,3 +134,8 @@
   counts only, before any defect result exists (not outcome-driven): CMS122FHIR (HbA1c > 9%, inverse polarity, 8,815 patients with results) as the
   second measure; CMS138FHIR (tobacco screening, cessation branch thin) as the conditional third, replacing CMS130 (procedure-based, poor fit under
   option D). Reviewer position and gates in evidence/second_measure_check_2026-12-10.md. Author decision pending the package read.
+- Stage 4d built (scripts/side_channel.py; assemble_patient.py takes an index of Synthea sources; invert_normalization.py strips the 4d tag first).
+  One-patient proof on 01e20fd0 (an ESRD-procedure patient): 617 side-channel resources, 280 dialysis/transplant Procedures with status completed
+  from the source, round trip IPP 1 DEN 1 DENEX 1 NUM 0 = direct; inverse equals stage 0. Encounter references of pre-2026 side-channel resources
+  are dropped and counted (the generator sends in-period encounters only). Gate 1 rerun launched on the whole population (label g1, arm A).
+  Under option D the "rule-2-only" third arm is moot (no rule 3 exists); the two clean arms are A (rule 2 + side channel) and B (side channel only).

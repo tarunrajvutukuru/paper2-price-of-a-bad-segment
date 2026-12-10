@@ -5,13 +5,14 @@ everywhere (4c; the converter emits none), (iii) delete Encounter.type coding sy
 system on PV1-4, verified at 1.0.19); compare, as canonical JSON, with the stage-0 bundle written by assemble_patient.py.
 Expectation: equal for every patient. Usage: python3 scripts/invert_normalization.py ASM_DIR STAGE0_DIR"""
 import json, sys, glob, os, uuid
+sys.path.insert(0, os.path.dirname(__file__)); import side_channel
 asm, st0 = sys.argv[1], sys.argv[2]
 def canon(b): return json.dumps(b, sort_keys=True)
 n = eq = 0; bad = []; panels = 0
 for fp in sorted(glob.glob(os.path.join(asm, "*.json"))):
     mrn = os.path.basename(fp)[:-5]; sp = os.path.join(st0, mrn + ".json")
     if not os.path.exists(sp): bad.append((mrn, "no stage0")); continue
-    b = json.load(open(fp)); out = []
+    b = side_channel.strip(json.load(open(fp))); out = []  # (iv) delete what stage 4d added
     for e in b["entry"]:
         r = e["resource"]
         if r["resourceType"] == "Observation" and (r.get("code", {}).get("coding") or [{}])[0].get("code") == "85354-9" and r.get("hasMember"):
