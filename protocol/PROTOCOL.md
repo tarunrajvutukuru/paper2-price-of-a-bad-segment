@@ -59,6 +59,9 @@ Expectation is written before each test runs. Nothing is inferred from a sample 
 10. Second measure (CMS2) through the same chain as far as the minimal generator supports it.
 Status 2026-12-08: items 1, 3, 4, 5, 6, 7, 8 passed at full scale (evidence/acceptance_checklist_status_2026-12-08.txt); item 4 after a design change (rule 1 retains components, panel hasMember, exact inverse); item 6 under the stated repeated-hour rule; item 5 strict = HAPI 2.3 default validation (structure and data-type syntax; not calendar validity or table membership); 2, 9 wait for the injector and delta code; 10 in session 6.
 
+### Item 4.1, severity ladder (author decision 2026-12-10)
+One rule for every rung. H1 is tested at 1%, 5% and 20% on the sign criterion, per measure, per component; magnitude is descriptive at every rung (three seed values, mean, patient-bootstrap interval, seed spread) and no magnitude hypothesis exists at any severity. Predicted in advance: seed spread is largest at 1%. Ladder: 1% rare fault, 5% degraded sender, 20% failing sender; author-set, calibrated to no feed.
+
 ## Step 3 decision and freeze gates (2026-12-08)
 Author decision: GO with conditions (evidence/step3_decision_2026-12-08.md). Step 4 build proceeds. The freeze tag is not set until each gate below
 has a pass recorded in evidence/: (1) clean round-trip control rerun on the full generator, pass/fail at component level, every difference named and on
