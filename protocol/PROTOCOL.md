@@ -62,7 +62,7 @@ Status 2026-12-08: items 1, 3, 4, 5, 6, 7, 8 passed at full scale (evidence/acce
 ## Step 3 decision and freeze gates (2026-12-08)
 Author decision: GO with conditions (evidence/step3_decision_2026-12-08.md). Step 4 build proceeds. The freeze tag is not set until each gate below
 has a pass recorded in evidence/: (1) clean round-trip control rerun on the full generator, pass/fail at component level, every difference named and on
-no defect-class path; (2) independent re-implementation of the CMS165 populations from the measure narrative reproducing the Synthea-direct counts [PASSED 2026-12-08: 2513 / 245 / 1470, 22,481/22,481 identical; evidence/gate2_reimpl_cms165_2026-12-08.md];
+no defect-class path [PASSED 2026-12-10: 22,481/22,481 identical to direct, 0 differences, inverse PASS; evidence/gate1_pass_2026-12-10.md]; (2) independent re-implementation of the CMS165 populations from the measure narrative reproducing the Synthea-direct counts [PASSED 2026-12-08: 2513 / 245 / 1470, 22,481/22,481 identical; evidence/gate2_reimpl_cms165_2026-12-08.md];
 (3) the 5% reference redefined as an expected effect by dry injection on Synthea-direct FHIR, and the 1% arm's resolvability settled by the power
 calculation [PASSED 2026-12-08: 5% expected effect -3.34 pp, baseline 0.09 of it; 1% resolvable on all three seeds, reported as mean with range, sign and existence only; evidence/gate3_dry_null_2026-12-08.md]; (4) coverage matrix completed; (5) stage 4b rule 2 declared a receiver policy in Methods and arm B's reporting decided.
 Post hoc change, conservative direction: NO-GO trigger 2 is applied at component level for the gate, not at rate level.

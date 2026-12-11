@@ -143,3 +143,5 @@
   2026-01-01, which the generator's start-in-year filter omitted. Rule: the clean arm transports every encounter whose period overlaps the
   measurement year (generator conventions, PROTOCOL.md to be updated). Proven on the patient; gate 1 rerun (g2) launched with the expectation
   22,481/22,481 identical.
+- Gate 1 PASSED 2026-12-10 (evidence/gate1_pass_2026-12-10.md): corrected generator + side channel reproduce the truth on 22,481/22,481 patients,
+  0 differences, inverse PASS. Gates 1, 2, 3 passed; 4 partial; 5 open.
