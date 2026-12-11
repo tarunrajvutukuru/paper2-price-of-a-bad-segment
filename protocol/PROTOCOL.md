@@ -87,3 +87,20 @@ pure encounter-type effect.
 Open before build. Whether CMS2's follow-up resources (referral ServiceRequest, follow-up Procedure, depression MedicationRequest) travel the side
 channel (same reasoning applies to Procedure status) or the v2 route (ServiceRequest and MedicationRequest do convert with status from ORC-5);
 decided at checklist item 10 with a probe, not assumed.
+
+### Stage 4d join rule (specified 2026-12-10, before the test; independent review addition)
+
+The side channel may join on nothing the v2 route did not deliver. The lookup key is the patient identity as the converter and the stage 0 linkage reconstructed it: the set of MRN values carried by the assembled Patient (PID-3 of the surviving record, plus any prior identifier absorbed through an A40 merge via MRG-1). It is never the Synthea patient id, never the folder name the generator wrote, and there is no fallback to the source MRN when the reconstructed one is missing; such a fallback would resurrect an exclusion for a patient the defect was meant to break. A Synthea source bundle is attached only when one of its identifiers equals one of the reconstructed MRN values; otherwise the side channel adds nothing and the diagnostics count the miss.
+
+Status of the code at the time of writing: scripts/assemble_patient.py keys the lookup on the folder MRN (the source identity), which violates this rule. It is changed to the rule above before the proof cases run, and the change is logged as a pre-freeze apparatus change with this section as its reason.
+
+Four proof cases, one patient each, expectation written before the run; all four must match for H1's exclusion component to be declared live:
+1. Clean control: side-channel resources attach; DENEX for the patient equals the direct run.
+2. Missing DOB (PID-7 blank): MRN survives, so the resources still attach; the exclusion path is rate-neutral to the DOB class and the predicted-direction table says so.
+3. A40 merge (two source patients, one surviving MRN, MRG-1 carries the prior MRN): both source patients' side-channel resources attach to the surviving Patient.
+4. Split (one source patient whose messages carry two MRNs): resources follow the fragment that carries the original MRN; the other fragment gets no side channel and loses the exclusion.
+
+If case 2, 3 or 4 fails, the exclusion component is dropped from H1 before the freeze, with the failing case as the reason; it is not left to be found as a null result afterwards.
+
+Gate 1 reading, added 2026-12-10: under option D the DENEX match in gate 1 is partly by construction, because exclusion-bearing resources never travel the v2 leg; the evidence gate 1 carries for the v2 route is DEN 2513/2513 and NUM 1470/1470. Arm B and a rule-2-only arm remain structural-loss rows and are not retired by gate 1.
+
