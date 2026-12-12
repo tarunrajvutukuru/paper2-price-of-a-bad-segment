@@ -18,7 +18,7 @@ T1=$(date +%s); echo "assemble: $((T1-T0))s"
 python3 - "results/raw/assemble_${OUT}_${ARM}.jsonl" <<'PY'
 import json, sys
 rows=[json.loads(l) for l in open(sys.argv[1]) if l.strip()]
-keys=["messages","converted","convert_errors","dropped_identity","encounters_in","encounters_merged","bp_panels","bp_unpaired","enc_type_repaired","side_channel_added","side_channel_encounter_refs_dropped","side_channel_source_missing"]
+keys=["messages","converted","convert_errors","dropped_identity","patients_in_group","patients_retired","side_channel_sources","encounters_in","encounters_merged","bp_panels","bp_unpaired","enc_type_repaired","side_channel_added","side_channel_encounter_refs_dropped","side_channel_source_missing"]
 print("assembly diagnostics over", len(rows), "patients:", json.dumps({k:sum(r.get(k,0) for r in rows) for k in keys}))
 PY
 python3 scripts/score_batches.py --bundle pkgs/cms165_ecqm-fhir-update-2025.json --patients "$ASM" --label "rt_${OUT}_${ARM}" --batch 500 --workers "$W"

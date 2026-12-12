@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
-"""Stages 0, 4b and 4c for one patient folder of converted message bundles -> one tagged patient bundle for the engine.
+"""Stages 0, 4b, 4c and 4d for one patient folder of converted message bundles -> one tagged bundle per delivered identity.
 
-Stage 0, identity resolution: all message bundles in the folder belong to one MRN (the generator wrote them there); a later
-injector may change PID-3, and then a bundle whose Patient identifier does not match the folder's MRN is DROPPED and counted
-("dropped before conversion" in the protocol's outcome list; here it is applied after conversion, same effect, declared).
-Encounters produced twice for the same visit number (ADT and ORU carry the same PV1) are merged by identifier: the first
-Encounter is kept, references to the others are rewritten (representation repair: one visit = one Encounter).
-Stage 4b rule 1: BP panel assembly (normalize_bp). Rule 2: encounter-type code-system repair, using the source messages'
-PV1-4.3 identifier (SCT -> http://snomed.info/sct, CPT -> http://www.ama-assn.org/go/cpt) keyed by visit number.
-Stage 4c: profile tagging (tag_profiles).
-Usage: python3 scripts/assemble_patient.py MSG_DIR CONVERTED_DIR OUT_BUNDLE.json  -> prints one diagnostic line (JSON)
+Stage 0, identity resolution (join rule, PROTOCOL.md "Stage 4d join rule", 2026-12-12): every Patient the converter delivered is
+kept. Identity groups are formed by identifier-value equality (including identifiers the converter wrote from MRG-1, use "old")
+and by Patient.link of type "replaces" (an applied A40). Nothing else links two records: no name, no DOB, no folder name. One
+assembled bundle is written per group, named by the group's primary identifier (first non-"old" MR value); retired Patients
+(the target of a "replaces" link) are counted and not written. A split (two MRNs, no A40) therefore yields two bundles and two
+scored patients; a wrongful merge yields one bundle carrying both identifiers.
+Encounters produced twice for the same visit number (ADT and ORU carry the same PV1) are merged by identifier within a group.
+Stage 4b rule 1: BP panel assembly (normalize_bp). Rule 2: encounter-type code-system repair from the source messages'
+PV1-4.3 identifier keyed by visit number (receiver policy). Stage 4c: profile tagging (tag_profiles).
+Stage 4d: clean side channel; the Synthea source index is looked up for EVERY identifier value in the group and for nothing
+else (no fallback to the folder name or the source id); a miss is counted (side_channel_source_missing).
+Usage: python3 scripts/assemble_patient.py MSG_DIR CONVERTED_DIR OUT_BUNDLE.json [STAGE0_OUT.json|-] [SRC_INDEX.json]
+  OUT_BUNDLE.json names the directory and the extension; each group is written as <dir>/<primary>.json (same for STAGE0_OUT).
+  Prints one diagnostic line (JSON) per group.
 """
 import json, os, sys, glob, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -30,80 +35,123 @@ def pv14_systems(msg_dir):
                     if len(c) >= 3 and c[2] in SYS: m[visit] = (c[0], SYS[c[2]])
     return m
 
+_IDX = {}
+def load_index(path):
+    if path not in _IDX: _IDX[path] = json.load(open(path))
+    return _IDX[path]
+
+def mr_values(p):
+    out = []
+    for i in p.get("identifier", []):
+        v = i.get("value")
+        if not v: continue
+        typ = [c.get("code") for c in i.get("type", {}).get("coding", [])]
+        if "MR" in typ or not typ: out.append((v, i.get("use") == "old"))
+    return out
+
 def main(msg_dir, conv_dir, out, stage0_out=None, src_dir=None):
-    mrn = os.path.basename(os.path.normpath(msg_dir))
-    diag = {"mrn": mrn, "messages": 0, "converted": 0, "convert_errors": 0, "dropped_identity": 0, "encounters_in": 0, "encounters_merged": 0,
-            "bp_panels": 0, "bp_unpaired": 0, "enc_type_repaired": 0}
-    diag["messages"] = len(glob.glob(os.path.join(msg_dir, "*.hl7")))
-    diag["convert_errors"] = len(glob.glob(os.path.join(conv_dir, "*.error.txt")))
-    entries = []; patient = None
+    folder = os.path.basename(os.path.normpath(msg_dir)); out_dir = os.path.dirname(out) or "."
+    st0_dir = (os.path.dirname(stage0_out) or ".") if stage0_out else None
+    base = {"folder": folder, "messages": len(glob.glob(os.path.join(msg_dir, "*.hl7"))), "converted": 0,
+            "convert_errors": len(glob.glob(os.path.join(conv_dir, "*.error.txt")))}
+    # pass 1: every delivered Patient, union-find over identifier values and replaces-links
+    parent = {}
+    def find(x):
+        while parent.setdefault(x, x) != x: parent[x] = parent[parent[x]]; x = parent[x]
+        return x
+    def union(a, b): parent[find(a)] = find(b)
+    bundles = []; pat_by_id = {}; retired = set()
     for f in sorted(glob.glob(os.path.join(conv_dir, "*.json"))):
-        b = json.load(open(f)); diag["converted"] += 1
-        pats = [e["resource"] for e in b.get("entry", []) if e["resource"]["resourceType"] == "Patient"]
-        pid_ok = any(i.get("value") == mrn for p in pats for i in p.get("identifier", []))
-        if not pid_ok: diag["dropped_identity"] += 1; continue
+        b = json.load(open(f)); base["converted"] += 1; bundles.append(b)
         for e in b.get("entry", []):
             r = e["resource"]
-            if r["resourceType"] == "Patient":
-                if patient is None: patient = r
-                continue
-            entries.append(e)
-    if patient is None:
-        json.dump({"resourceType": "Bundle", "type": "collection", "entry": []}, open(out, "w")); print(json.dumps(diag)); return
-    # rewrite all Patient references to the kept patient
-    s = json.dumps(entries)
-    import re
-    s = re.sub(r'"Patient/[^"]+"', f'"Patient/{patient["id"]}"', s); entries = json.loads(s)
-    # encounter dedupe by visit-number identifier
-    by_visit = {}; enc_map = {}; kept = []
-    for e in entries:
-        r = e["resource"]
-        if r["resourceType"] == "Encounter":
-            diag["encounters_in"] += 1
+            if r["resourceType"] != "Patient": continue
+            pat_by_id[r["id"]] = r; find(r["id"])
+            for v, old in mr_values(r): union(r["id"], "id:" + v)
+            for l in r.get("link", []):
+                ref = (l.get("other") or {}).get("reference", "")
+                if l.get("type") == "replaces" and ref:
+                    other = ref.split("/")[-1].split(":")[-1]; union(r["id"], other); retired.add(other)
+    groups = {}
+    for pid in pat_by_id: groups.setdefault(find(pid), []).append(pid)
+    if not groups:
+        json.dump({"resourceType": "Bundle", "type": "collection", "entry": []}, open(out, "w")); print(json.dumps({**base, "groups": 0})); return
+    for root, pids in groups.items():
+        diag = dict(base); diag.update({"dropped_identity": 0, "patients_in_group": len(pids), "patients_retired": len([p for p in pids if p in retired]),
+                                        "encounters_in": 0, "encounters_merged": 0, "bp_panels": 0, "bp_unpaired": 0, "enc_type_repaired": 0})
+        live = [pat_by_id[p] for p in pids if p not in retired] or [pat_by_id[p] for p in pids]
+        patient = json.loads(json.dumps(live[0]))
+        # identifier set of the group: primary (non-old) values first, then old; de-duplicated, order stable
+        vals = []
+        for p in live + [pat_by_id[p] for p in pids if p in retired]:
+            for v, old in mr_values(p):
+                if v not in [x for x, _ in vals]: vals.append((v, old))
+        vals.sort(key=lambda x: x[1]); primary = vals[0][0] if vals else patient["id"]
+        diag["identifiers"] = [v for v, _ in vals]; diag["primary"] = primary
+        # the kept Patient carries every identifier of the group, primary first
+        have = {i.get("value") for i in patient.get("identifier", [])}
+        for v, old in vals:
+            if v not in have: patient.setdefault("identifier", []).append({"use": "old" if old else "usual", "type": {"coding": [{"system": "http://terminology.hl7.org/CodeSystem/v2-0203", "code": "MR"}]}, "value": v})
+        patient["identifier"].sort(key=lambda i: i.get("value") != primary)
+        patient.pop("link", None)
+        # entries of this group: every bundle whose Patient(s) fall in the group
+        entries = []
+        for b in bundles:
+            bp = [e["resource"]["id"] for e in b.get("entry", []) if e["resource"]["resourceType"] == "Patient"]
+            if not bp or find(bp[0]) != root: continue
+            for e in b.get("entry", []):
+                if e["resource"]["resourceType"] == "Patient": continue
+                entries.append(e)
+        s = json.dumps(entries); s = re.sub(r'"Patient/[^"]+"', f'"Patient/{patient["id"]}"', s); entries = json.loads(s)
+        by_visit = {}; enc_map = {}; kept = []
+        for e in entries:
+            r = e["resource"]
+            if r["resourceType"] == "Encounter":
+                diag["encounters_in"] += 1
+                vis = next((i.get("value") for i in r.get("identifier", []) if i.get("value")), None)
+                if vis and vis in by_visit:
+                    enc_map[r["id"]] = by_visit[vis]; diag["encounters_merged"] += 1; continue
+                if vis: by_visit[vis] = r["id"]
+            kept.append(e)
+        s = json.dumps(kept)
+        for old, new in enc_map.items(): s = s.replace(f'"Encounter/{old}"', f'"Encounter/{new}"')
+        kept = json.loads(s)
+        gout = os.path.join(out_dir, primary + ".json")
+        if stage0_out:
+            json.dump({"resourceType": "Bundle", "type": "collection", "entry": [{"fullUrl": "urn:uuid:" + patient["id"], "resource": patient}] + json.loads(json.dumps(kept))}, open(os.path.join(st0_dir, primary + ".json"), "w"))
+        pv = pv14_systems(msg_dir)
+        for e in kept:
+            r = e["resource"]
+            if r["resourceType"] != "Encounter": continue
             vis = next((i.get("value") for i in r.get("identifier", []) if i.get("value")), None)
-            if vis and vis in by_visit:
-                enc_map[r["id"]] = by_visit[vis]; diag["encounters_merged"] += 1; continue
-            if vis: by_visit[vis] = r["id"]
-        kept.append(e)
-    s = json.dumps(kept)
-    for old, new in enc_map.items(): s = s.replace(f'"Encounter/{old}"', f'"Encounter/{new}"')
-    kept = json.loads(s)
-    if stage0_out:  # stage 0 only (identity, dedupe); before rules 1, 2 and 4c; target of scripts/invert_normalization.py
-        json.dump({"resourceType": "Bundle", "type": "collection", "entry": [{"fullUrl": "urn:uuid:" + patient["id"], "resource": patient}] + json.loads(json.dumps(kept))}, open(stage0_out, "w"))
-    # rule 2: encounter type system repair from source PV1-4.3
-    pv = pv14_systems(msg_dir)
-    for e in kept:
-        r = e["resource"]
-        if r["resourceType"] != "Encounter": continue
-        vis = next((i.get("value") for i in r.get("identifier", []) if i.get("value")), None)
-        if vis in pv:
-            code, system = pv[vis]
-            for t in r.get("type", []):
-                for c in t.get("coding", []):
-                    if c.get("code") == code and not c.get("system"):
-                        c["system"] = system; diag["enc_type_repaired"] += 1
-    bundle = {"resourceType": "Bundle", "type": "collection", "entry": [{"fullUrl": "urn:uuid:" + patient["id"], "resource": patient}] + kept}
-    # stage 4d: clean side channel (option D) from the Synthea source bundle of this MRN; identical in every arm
-    if src_dir:
-        import glob as _glob, side_channel
-        if src_dir.endswith(".json"):  # an index {mrn: path} built once by the runner (scripts/build_src_index.py)
-            srcs = [json.load(open(src_dir)).get(mrn)]; srcs = [x for x in srcs if x]
-        else: srcs = [f for f in _glob.glob(os.path.join(src_dir, "*.json")) if mrn in os.path.basename(f)]
-        if srcs: bundle = side_channel.apply(bundle, json.load(open(srcs[0])), diag)
-        else: diag["side_channel_added"] = 0; diag["side_channel_source_missing"] = 1
-    # rule 1: BP panel assembly (reuse normalize_bp on an in-memory bundle via temp file)
-    import tempfile
-    tmp = os.path.join(tempfile.gettempdir(), f"p2_assemble_{mrn}.json"); json.dump(bundle, open(tmp, "w"))
-    import io, contextlib
-    buf = io.StringIO()
-    with contextlib.redirect_stdout(buf): normalize_bp.main(tmp, out)
-    line = buf.getvalue()
-    try:
-        diag["bp_panels"] = int(line.split("panels=")[1].split()[0]); diag["bp_unpaired"] = int(line.split("unpaired_readings=")[1].split()[0])
-    except Exception: pass
-    os.remove(tmp)
-    # stage 4c: tags
-    import collections
-    b = json.load(open(out)); tag_profiles.tag_bundle(b, collections.Counter()); json.dump(b, open(out, "w"))
-    print(json.dumps(diag))
+            if vis in pv:
+                code, system = pv[vis]
+                for t in r.get("type", []):
+                    for c in t.get("coding", []):
+                        if c.get("code") == code and not c.get("system"):
+                            c["system"] = system; diag["enc_type_repaired"] += 1
+        bundle = {"resourceType": "Bundle", "type": "collection", "entry": [{"fullUrl": "urn:uuid:" + patient["id"], "resource": patient}] + kept}
+        # stage 4d: side channel, keyed on the delivered identifier values only
+        if src_dir:
+            import side_channel
+            idx = load_index(src_dir) if src_dir.endswith(".json") else None
+            diag["side_channel_added"] = 0; diag["side_channel_by_type"] = {}; diag["side_channel_encounter_refs_dropped"] = 0; diag["side_channel_source_missing"] = 0; diag["side_channel_sources"] = 0
+            for v, _ in vals:
+                srcp = idx.get(v) if idx is not None else None
+                if not srcp: diag["side_channel_source_missing"] += 1; continue
+                d2 = {}
+                bundle = side_channel.apply(bundle, json.load(open(srcp)), d2); diag["side_channel_sources"] += 1
+                diag["side_channel_added"] += d2.get("side_channel_added", 0); diag["side_channel_encounter_refs_dropped"] += d2.get("side_channel_encounter_refs_dropped", 0)
+                for k, n in d2.get("side_channel_by_type", {}).items(): diag["side_channel_by_type"][k] = diag["side_channel_by_type"].get(k, 0) + n
+        import tempfile, io, contextlib, collections
+        tmp = os.path.join(tempfile.gettempdir(), f"p2_assemble_{primary}.json"); json.dump(bundle, open(tmp, "w"))
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf): normalize_bp.main(tmp, gout)
+        line = buf.getvalue()
+        try:
+            diag["bp_panels"] = int(line.split("panels=")[1].split()[0]); diag["bp_unpaired"] = int(line.split("unpaired_readings=")[1].split()[0])
+        except Exception: pass
+        os.remove(tmp)
+        b = json.load(open(gout)); tag_profiles.tag_bundle(b, collections.Counter()); json.dump(b, open(gout, "w"))
+        print(json.dumps(diag))
 if __name__ == "__main__": main(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 and sys.argv[4] != "-" else None, sys.argv[5] if len(sys.argv) > 5 else None)
