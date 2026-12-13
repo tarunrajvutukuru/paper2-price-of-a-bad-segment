@@ -2,15 +2,16 @@
 # Round trip for one arm, two measures: generate v2 -> convert (LinuxForHealth 1.0.19, zone pinned) -> assemble per delivered identity
 # (stage 0 join rule, 4b, 4c, 4d side channel) -> score CMS165 and CMS122 -> inverse check.
 # Usage: bash scripts/run_roundtrip2.sh ARM SRC_DIR LABEL [LIMIT] [WORKERS]
+#   env GEN_EXTRA passes extra generator flags (e.g. --no-spm for the SPM-absent structural arm)
 #   ARM A|B ; SRC_DIR trimmed Synthea bundles (also the side-channel source) ; LABEL names outputs ; LIMIT first N patients (0 = all)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-ARM="$1"; SRC="$2"; LABEL="$3"; LIMIT="${4:-0}"; W="${5:-4}"
+ARM="$1"; SRC="$2"; LABEL="$3"; LIMIT="${4:-0}"; W="${5:-4}"; GENFLAGS="${GENFLAGS:-}"  # e.g. GENFLAGS=--no-spm for the SPM-absent structural arm
 V2="pkgs/v2/$LABEL"; CONV="pkgs/v2conv/$LABEL/$ARM"; ASM="pkgs/v2asm/$LABEL/$ARM"; ST0="pkgs/v2st0/$LABEL/$ARM"
 mkdir -p "$V2" "$CONV" "$ASM" "$ST0" results/raw
 IDX="results/raw/synthea_index.json"; python3 scripts/build_src_index.py "$SRC" "$IDX"
 T0=$(date +%s)
-python3 scripts/gen_v2.py --src "$SRC" --out "$V2" --arm "$ARM" --limit "$LIMIT"
+python3 scripts/gen_v2.py --src "$SRC" --out "$V2" --arm "$ARM" --limit "$LIMIT" $GENFLAGS ${GEN_EXTRA:-}
 T1=$(date +%s); echo "generate: $((T1-T0))s"
 java -jar tools/v2fhir/target/v2fhir.jar "$V2/$ARM" "$CONV" America/New_York 2>/dev/null | tail -1
 T2=$(date +%s); echo "convert: $((T2-T1))s"

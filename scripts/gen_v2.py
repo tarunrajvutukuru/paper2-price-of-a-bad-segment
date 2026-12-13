@@ -41,6 +41,7 @@ def ref_id(ref):
     r = ref.get("reference", "") if isinstance(ref, dict) else ref
     return r.split(":")[-1].split("/")[-1]
 
+NO_SPM = False
 def gen_patient(bundle, arm, year):
     res = {e["resource"]["id"]: e["resource"] for e in bundle.get("entry", []) if "resource" in e}
     pat = next(r for r in res.values() if r["resourceType"] == "Patient")
@@ -112,15 +113,17 @@ def gen_patient(bundle, arm, year):
         lines = [msh("ORU", "R01", f"ORU-{o['id'][:8]}", local_ts(eff)), pid(**P)]
         if enc: lines.append(pv1_for(enc)[0])
         lines += [obr(1, "4548-4", "Hemoglobin A1c/Hemoglobin.total in Blood", "LN", local_ts(eff)),
-                  obx(1, "4548-4", "Hemoglobin A1c/Hemoglobin.total in Blood", "LN", vq["value"], "%", local_ts(eff)),
-                  seg("SPM", {1: "1", 2: o["id"][:20], 4: "119297000^Blood specimen^SCT", 17: local_ts(eff)})]
+                  obx(1, "4548-4", "Hemoglobin A1c/Hemoglobin.total in Blood", "LN", vq["value"], "%", local_ts(eff))]
+        if not NO_SPM: lines.append(seg("SPM", {1: "1", 2: o["id"][:20], 4: "119297000^Blood specimen^SCT", 17: local_ts(eff)}))
         msgs.append(("oru_R01", lines))
     return mrn, msgs
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--src", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--arm", choices=["A", "B"], required=True); ap.add_argument("--year", type=int, default=2026); ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--no-spm", action="store_true", help="structural arm (2026-12-10): lab ORU without the SPM segment")
     a = ap.parse_args()
+    global NO_SPM; NO_SPM = a.no_spm
     files = sorted(f for f in glob.glob(os.path.join(a.src, "*.json")) if not os.path.basename(f).startswith(("hospital", "practitioner")))
     if a.limit: files = files[:a.limit]
     outroot = os.path.join(a.out, a.arm); os.makedirs(outroot, exist_ok=True)
