@@ -1,0 +1,58 @@
+# Defect injector specification (stage 5; written 2026-12-13 before any injector code; part of the tagged tree)
+
+Scope. The injector edits the clean arm A message stream (pkgs/v2/<label>/A) and nothing else. Five core classes from Proposal v1.8 section 5,
+the duplicate class in its two named forms (2026-12-12). Everything below is one rule; the independent reviewer's additions of 2026-12-13 are
+folded in. Severities 1%, 5%, 20% (item 4.1). Seeds: core 1 to 5, holdout 11 and 12 (protocol/seeds.md).
+
+## 1. Classes, injection unit, exact edit (one form each)
+| class | unit | eligible units | exact edit | sub-form |
+|---|---|---|---|---|
+| Null value | message (ORU) | ORU messages whose OBX carries a measure-read result (85354-9 components; 4548-4) dated in the measurement year | OBX-5 emptied on every OBX of the message; OBX-11 unchanged; nothing else | none ("truncated" is not a sub-form; if ever wanted it is its own class) |
+| Code-system swap | message (ORU) | as above | OBX-3.3 and OBR-4.3 "LN" replaced by the fixed name "LNC" (probed 2026-12-13: becomes urn:id:LNC) | none; target name fixed, never sampled |
+| Timezone shift | message (ORU, ADT, PPR) | messages with OBX-14, PV1-44/45 or EVN-2 in the measurement year | (a) one fixed wrong explicit offset "-0800" appended to those DTM fields; (b) no edit to the message, the receiver zone fixed to America/Los_Angeles for the whole run (the converter's zone argument) | (b) primary, (a) secondary; each its own run row |
+| Missing date of birth | patient (every message of the sampled patient) | patients with at least one message in the measurement year | PID-7 emptied in every message of the patient | none |
+| Wrongful merge | patient pair | random pairs from the sampled patients, same facility (all one CLINIC here) | one ADT^A40 (PID-3 = survivor, MRG-1 = absorbed) placed after both patients' first message in stream order | identity form (a) |
+| Unmerged duplicate | patient | as missing DOB | every message of the sampled patient after a random cut date (uniform over the patient's in-year message dates) carries a new MRN (<MRN>-2 in PID-3); no A40 | identity form (b) |
+
+Severity = percentage of eligible units (messages for OBX classes and timezone; patients for the PID classes), never of all messages. Each run
+reports units injected and patient-level exposure (section 6).
+
+## 2. Manifest and inversion (checklist item 2 in a form that proves itself)
+Every edit is written to a manifest row (message id, segment, field, before, after, class, seed). The clean stream must be re-derivable from the
+defective stream plus the manifest, byte-identical; the acceptance check runs that inversion on every run. The no-change control is severity 0
+through the same code path: output stream byte-identical to the input, manifest empty.
+
+## 3. Blindness
+The injector reads only the message stream and the seed. It never reads the measure packages, the value sets, the direct results, the assembled
+bundles or the Synthea source. The acceptance checklist greps the injector's imports and file opens against an allow-list (the message directory,
+the manifest path, the standard library).
+
+## 4. Negative control
+One run per measure at 20% severity on a field no measure reads (PID-11, patient address, emptied). Expected delta zero on every component.
+Reported beside the grid as the answer to "the pipeline moves on any edit".
+
+## 5. Co-occurrence (H6, exploratory)
+Independent draws for the two classes (code-system swap and missing DOB) at 20%; overlaps allowed and counted; not disjoint.
+
+## 6. Exposure (defined here, not in the analysis script)
+Patient-level exposure = denominator patients with at least one injected unit that reaches measure logic. "Reaches" per class, from the manifest
+and the assembled bundle: null value and code-system swap: the edited OBX is the patient's most recent in-period reading of that code; timezone:
+the edited field is on an in-period reading or encounter whose UTC date changes; missing DOB and the identity forms: the patient is scored (its
+delivered identity group enters the engine). Exposure counts are reported beside every delta.
+
+## 7. Subset reconversion (run-plan condition, 2026-12-13)
+Only identity groups touched by at least one defective message are reconverted and reassembled; the reconverted subset is the closure of every
+identity group any defective message touches (for a merge: both patients; for a split: the original MRN and the fragment). Before the first grid
+run, one check per class: subset reconversion equals full reconversion, patient-identical, on one seed. The IPP-subset shortcut applies only to
+the OBX-field classes (null value, code-system swap); timezone and the PID classes run on the full population.
+
+## 8. Run rows (registry Block A)
+ID = class-severity-measure-seed (NV-05-165-s1). Classes: NV null value, CS code-system swap, TZb timezone (receiver zone), DOB missing date of
+birth, MRG wrongful merge, SPL unmerged duplicate. Core: 6 classes x 3 severities x 2 measures x 5 seeds = 180 rows (the proposal's 150 counted
+merge and split as one class; the two forms were separated 2026-12-12). Secondary: TZa (wrong explicit offset) 2 rows at 20%, seed 1, one per
+measure. Negative control 2 rows. Co-occurrence 2 rows at 20%, seed 1. Total before holdout: 186. Holdout: the 6 classes x 3 severities x 2
+measures x seeds 11 and 12 on the holdout population = 72 rows. Machine budget is rebuilt from these counts and the measured timings (stage 6).
+
+## 9. What the injector does not do
+No class is conditioned on the measure, on another class, or on the patient's outcome; no edit touches a segment outside its row; no run reads a
+holdout seed before the core grid is reported; nothing in this file changes after the tag.
