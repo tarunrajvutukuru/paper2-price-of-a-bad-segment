@@ -28,7 +28,7 @@ bundles or the Synthea source. The acceptance checklist greps the injector's imp
 the manifest path, the standard library).
 
 ## 4. Negative control
-One run per measure at 20% severity on a field no measure reads (PID-11, patient address, emptied). Expected delta zero on every component.
+One run per measure at 20% severity on a field the converter maps and no measure reads: PID-5 (patient name) replaced by a fixed placeholder, per patient. (PID-11, address, was the first choice; the generated stream carries no address, so there is no field to edit; changed 2026-12-13 when the inversion check showed the edit was empty.) Expected delta zero on every component.
 Reported beside the grid as the answer to "the pipeline moves on any edit".
 
 ## 5. Co-occurrence (H6, exploratory)
