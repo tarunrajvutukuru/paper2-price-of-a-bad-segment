@@ -33,6 +33,7 @@ def main():
     ap.add_argument("--bundle", required=True); ap.add_argument("--patients", required=True); ap.add_argument("--label", required=True)
     ap.add_argument("--batch", type=int, default=400); ap.add_argument("--start", default="2026-01-01"); ap.add_argument("--end", default="2026-12-31")
     ap.add_argument("--limit", type=int, default=0); ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--keep-raw", action="store_true", help="keep raw MeasureReports (confirmatory runs: holdout seeds, holdout population); otherwise they are hashed to raw.sha256 and removed after the summary is written (retention rule 2026-12-12)")
     a = ap.parse_args()
     files = sorted(glob.glob(os.path.join(a.patients, "*.json")))
     if a.limit: files = files[:a.limit]
@@ -54,31 +55,46 @@ def main():
                 if r1.returncode == 0 and os.path.exists(o1): find_mrs(json.load(open(o1)), mrs)
                 else: local_fail.append({"patient": os.path.basename(f), "error": (r1.stderr or r1.stdout)[-300:]})
         dt = time.time() - tb
-        pp = {}; bc = {p: 0 for p in POPS}; keymap = mrn_keys(chunk)
+        pp = {}; bc = {p: 0 for p in POPS}; bg = {}; keymap = mrn_keys(chunk)
         for mr in mrs:
             pid = (mr.get("subject") or {}).get("reference", "?"); pid = keymap.get(pid, pid); c = {}
-            for g in mr.get("group", []):
+            for gi, g in enumerate(mr.get("group", [])):
+                gid = g.get("id") or f"group_{gi+1}"; bg.setdefault(gid, {p: 0 for p in POPS})
                 for p in g.get("population", []):
                     code = p.get("code", {}).get("coding", [{}])[0].get("code")
-                    if code in POPS: c[code] = p.get("count", 0)
-            pp[pid] = c
+                    if code in POPS: c[code] = p.get("count", 0); bg[gid][code] += p.get("count", 0)
+            pp[pid] = c  # per patient: the LAST group's counts (exact for single-group measures; by_group in the summary carries every group)
             for p in POPS: bc[p] += c.get(p, 0)
         print(f"batch {i//a.batch}: {len(chunk)} patients, {len(mrs)} reports, {dt:.0f}s, IPP {bc['initial-population']} DEN {bc['denominator']} DENEX {bc['denominator-exclusion']} NUM {bc['numerator']}", flush=True)
-        return {"batch": i//a.batch, "n": len(chunk), "reports": len(mrs), "seconds": round(dt, 1), **bc}, pp, local_fail
+        return {"batch": i//a.batch, "n": len(chunk), "reports": len(mrs), "seconds": round(dt, 1), "by_group": bg, **bc}, pp, local_fail
+    by_group = {}
     with ThreadPoolExecutor(max_workers=a.workers) as ex:
         for brec, pp, lf in ex.map(run_batch, range(0, len(files), a.batch)):
             batches.append(brec); per_patient.update(pp); failures.extend(lf)
             for p in POPS: totals[p] += brec[p]
+            for gid, gc in brec.get("by_group", {}).items():
+                by_group.setdefault(gid, {p: 0 for p in POPS})
+                for p in POPS: by_group[gid][p] += gc[p]
     elapsed = time.time() - t0
     den_eff = totals["denominator"] - totals["denominator-exclusion"]
     rate = totals["numerator"] / den_eff if den_eff else None
     summary = {"label": a.label, "date": datetime.date.today().isoformat(), "bundle": a.bundle, "patients_dir": a.patients, "patients": len(files),
                "period": [a.start, a.end], "engine": "fqm-execution 1.8.6 (profile trust on; input tagged by scripts/tag_profiles.py)", "workers": a.workers, "batch_size": a.batch, "totals": totals, "failures": failures,
-               "denominator_after_exclusions": den_eff, "rate": rate, "elapsed_seconds": round(elapsed, 1), "batches": batches}
+               "denominator_after_exclusions": den_eff, "rate": rate, "by_group": by_group, "elapsed_seconds": round(elapsed, 1), "batches": batches}
     json.dump(summary, open(f"results/score_{a.label}.json", "w"), indent=1)
     json.dump(per_patient, open(os.path.join(rawdir, "per_patient.json"), "w"))
+    import hashlib
+    raws = sorted(glob.glob(os.path.join(rawdir, "batch_*.json")) + glob.glob(os.path.join(rawdir, "single_*.json")))
+    with open(os.path.join(rawdir, "raw.sha256"), "w") as fh:
+        for r in raws: fh.write(hashlib.sha256(open(r, "rb").read()).hexdigest() + "  " + os.path.basename(r) + "\n")
+    if not a.keep_raw:
+        for r in raws: os.remove(r)
     md = [f"# Score: {a.label}", "", f"{summary['date']} · {len(files)} patients · period {a.start} to {a.end} · {summary['engine']} · {elapsed:.0f}s", "",
           "| population | count |", "| --- | --- |"] + [f"| {p} | {totals[p]} |" for p in POPS] + [f"| denominator after exclusions | {den_eff} |", f"| rate | {rate if rate is None else round(rate, 4)} |"]
     open(f"results/score_{a.label}.md", "w").write("\n".join(md) + "\n")
     print(f"failures: {len(failures)}"); print(f"TOTAL {a.label}: IPP {totals['initial-population']} DEN {totals['denominator']} DENEX {totals['denominator-exclusion']} NUM {totals['numerator']} rate {rate} in {elapsed:.0f}s")
+    if len(by_group) > 1:
+        for gid, gc in by_group.items():
+            de = gc["denominator"] - gc["denominator-exclusion"]
+            print(f"TOTAL {a.label} {gid}: IPP {gc['initial-population']} DEN {gc['denominator']} DENEX {gc['denominator-exclusion']} NUM {gc['numerator']} rate {gc['numerator']/de if de else None}")
 if __name__ == "__main__": main()

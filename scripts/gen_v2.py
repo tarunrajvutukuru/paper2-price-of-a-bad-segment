@@ -15,6 +15,10 @@ Messages per patient:
   Onset/abatement carry the source precision (seconds); a date-only onset on a window boundary day is dropped by the
   engine (uncertain comparison), verified 2026-12-08 on patient 2a45d8a0 (results/raw/diag_2a45).
   ORU^R01 per BP panel 85354-9: PID, PV1 of the observation's encounter, OBR 85354-9, two OBX (8480-6, 8462-4), OBX-14 time.
+  ORU^R01 per in-year HbA1c result 4548-4 (added 2026-12-12 for CMS122): PID, PV1, OBR 4548-4, one OBX NM (value, %), and an SPM
+      segment (SPM-4 = 119297000^Blood specimen^SCT): the converter writes Observation.category "laboratory" only when SPM-4 is
+      present (Observation.yml at the pinned commit), and the QI-Core lab profile is what the measure's retrieve reads. A lab
+      result message without a specimen segment is a structural arm (decisions-log 2026-12-10), not a class.
 All timestamps are local wall-clock with NO UTC offset (clean-arm convention); the receiver zone is pinned in the converter.
 Deterministic: message control ids derive from resource ids. Output: OUT/<arm>/<patientId>/NNN_<kind>.hl7 and a manifest CSV.
 Usage: python3 scripts/gen_v2.py --src DIR --out DIR --arm A|B [--year 2026] [--limit N]
@@ -48,6 +52,7 @@ def gen_patient(bundle, arm, year):
     encs = {r["id"]: r for r in res.values() if r["resourceType"] == "Encounter"}
     conds = [r for r in res.values() if r["resourceType"] == "Condition"]
     bps = [r for r in res.values() if r["resourceType"] == "Observation" and (r.get("code", {}).get("coding") or [{}])[0].get("code") == "85354-9"]
+    a1cs = [r for r in res.values() if r["resourceType"] == "Observation" and (r.get("code", {}).get("coding") or [{}])[0].get("code") == "4548-4"]
     msgs = []
     def pv1_for(enc):
         cls = (enc.get("class") or {}).get("code", "AMB"); pclass = {"AMB": "O", "EMER": "E", "IMP": "I", "ACUTE": "I", "NONAC": "I"}.get(cls, "O")
@@ -92,6 +97,19 @@ def gen_patient(bundle, arm, year):
         lines += [obr(1, "85354-9", "Blood pressure panel", "LN", local_ts(eff)),
                   obx(1, "8480-6", "Systolic blood pressure", "LN", comps["8480-6"], "mm[Hg]", local_ts(eff)),
                   obx(2, "8462-4", "Diastolic blood pressure", "LN", comps["8462-4"], "mm[Hg]", local_ts(eff))]
+        msgs.append(("oru_R01", lines))
+    # ORU per in-year HbA1c result, with a specimen segment
+    for o in sorted(a1cs, key=lambda r: r.get("effectiveDateTime", "")):
+        eff = o.get("effectiveDateTime", "")
+        if not eff.startswith(str(year)): continue
+        vq = o.get("valueQuantity") or {}
+        if vq.get("value") is None: continue
+        enc = encs.get(ref_id(o.get("encounter")))
+        lines = [msh("ORU", "R01", f"ORU-{o['id'][:8]}", local_ts(eff)), pid(**P)]
+        if enc: lines.append(pv1_for(enc)[0])
+        lines += [obr(1, "4548-4", "Hemoglobin A1c/Hemoglobin.total in Blood", "LN", local_ts(eff)),
+                  obx(1, "4548-4", "Hemoglobin A1c/Hemoglobin.total in Blood", "LN", vq["value"], "%", local_ts(eff)),
+                  seg("SPM", {1: "1", 2: o["id"][:20], 4: "119297000^Blood specimen^SCT", 17: local_ts(eff)})]
         msgs.append(("oru_R01", lines))
     return mrn, msgs
 
