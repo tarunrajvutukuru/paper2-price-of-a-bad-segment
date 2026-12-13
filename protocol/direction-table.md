@@ -43,10 +43,20 @@ session 7; UTC = measurement period evaluated in UTC (2026-12-08); CL = cm3 clea
 | SPM-absent lab ORU | unchanged | IPP 1433, NUM 1399, rate 1.0, routes 0/0/1399 (predicted) | run 2026-12-13 (queue) |
 | Native representation of a chronic diagnosis (no rule 3) | unchanged | IPP 0 of 1433 | measured 2026-12-12 (cm2) |
 
-## H1 as it will be read against this table
-Per measure, per component, at every severity: at least one class with a positive and one with a negative component delta whose patient-cluster
-bootstrap interval excludes zero (item 4.1, one criterion at every rung). From the table, the predicted sign carriers are: CMS165 down = null value
-(NUM), CMS165 up = none predicted on the rate (the bias-up candidates act on the denominator, and their rate direction is mixed by construction),
-so H1's "up" side for CMS165 is expected to be carried by a DENEX component (wrongful merge) rather than by the rate; CMS122 up = null value (NUM),
-CMS122 down = none predicted. This is written down so that an "up" on CMS165's rate or a "down" on CMS122's rate, if observed, is read as
-unpredicted and reported as such.
+## H1 as it will be read against this table (wording for v1.9; reviewer tightenings 2026-12-13)
+
+Definition. A component delta is the change in the count of a population (NUM, DEN, DENEX) between the defective arm and the clean arm, signed,
+with its own patient-cluster bootstrap interval. H1 reads component deltas, not the rate. The rate columns above are descriptive.
+
+Predicted cells by sign (the test set):
+| measure | predicted positive cells | predicted negative cells |
+|---|---|---|
+| CMS165 | DENEX: wrongful merge (survivor imports exclusion data) | NUM: null value, code-system swap, unmerged duplicate; DEN: missing DOB, wrongful merge |
+| CMS122 | NUM: null value, unmerged duplicate (route 1 and route 3 gains) | DEN: missing DOB, wrongful merge; DENEX: none predicted |
+So CMS122 has predicted negative cells (DEN under both identity defects) even though no class is predicted to move its rate down; "none predicted"
+in the rate column is a statement about the rate only, which H1 no longer reads.
+
+Pass clause. H1 passes, per measure and at every severity (item 4.1), if at least one predicted-positive cell and at least one predicted-negative
+cell have bootstrap intervals excluding zero in the predicted direction on all three seeds, and no predicted cell shows the opposite sign with an
+interval excluding zero. A "no basis" cell that moves is reported, not counted, for or against. The direction table is therefore the test; it is
+in the tagged tree and is not edited after the tag.
