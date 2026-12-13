@@ -1,0 +1,2 @@
+patients 22481; panels removed 25905; inverse equals stage 0: 22481; differing: 0
+RESULT: PASS

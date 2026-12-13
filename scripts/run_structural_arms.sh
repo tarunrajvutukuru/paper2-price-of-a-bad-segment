@@ -13,7 +13,7 @@ echo "===== rule-2-only (no side channel), from cm3 converter output"
 bash scripts/run_assemble_score.sh cm3 A r2only 4
 echo "===== SPM-absent"
 GENFLAGS=--no-spm bash scripts/run_roundtrip2.sh A pkgs/synthea/trim_all sSPM 0 4
-for L in sB sSPM; do for M in cms165 cms122; do python3 scripts/compare_arms.py direct_${M}_all rt_${L}_A_${M} --map-dir pkgs/v2asm/${L}/A 2>/dev/null | grep -A8 "| class" | sed "s/^/${L} ${M}: /"; done; done
+for LA in sB:B sSPM:A; do L=${LA%%:*}; AR=${LA##*:}; for M in cms165 cms122; do python3 scripts/compare_arms.py direct_${M}_all rt_${L}_${AR}_${M} --map-dir pkgs/v2asm/${L}/${AR} 2>/dev/null | grep -A8 "| class" | sed "s/^/${L} ${M}: /"; done; done
 python3 scripts/compare_arms.py direct_cms165_all rt_r2only_A --map-dir pkgs/v2asm/r2only/A | grep -A8 "| class" | sed "s/^/r2only cms165: /"
 python3 scripts/cms122_routes.py rt_sSPM_A_cms122 pkgs/v2asm/sSPM/A pkgs/cms122_ecqm-fhir-update-2025.json --workers 4 2>&1 | grep -E "^\| " | sed "s/^/sSPM routes: /"
 echo "end $(date -u +%FT%TZ)"

@@ -1,0 +1,52 @@
+# Predicted-direction table (registry Block B; written before any defect run; part of the tagged tree)
+
+Drafted 2026-12-13 after the apparatus gates and before the injector exists. Every prediction names the apparatus fact it rests on; a cell with
+no such fact says "no basis" rather than guessing. Components: IPP, DEN (= IPP for both measures), DENEX, NUM, and the reported rate
+NUM / (DEN - DENEX). Signs are the direction of the RATE. For CMS165 (controlling high BP, higher is better) "down" means the practice looks
+worse; for CMS122 (poor control or no test, inverse, lower is better) "up" means worse. Stratum rule for CMS122: the direction table is
+stated for the whole denominator; the one-reading stratum (patients with a single in-year HbA1c) is reported beside it, because on that stratum
+a lost or nulled result cannot be replaced by an earlier reading and the up movement is maximal; in the many-reading stratum a nulled last-day
+reading moves the patient to route 1 (still up), so the sign is the same and only the magnitude differs. The > 9% promotion mechanism (route 2
+flips) is not evaluated: 2 patients (decisions-log 2026-12-10).
+
+Severity is the fraction of messages carrying the defect. Injection points are the ones in the proposal's class table (v1.8 section 5).
+Apparatus facts cited: G3 = gate 3 dry grid (CMS165); A1C = CMS122 dry grid 2026-12-13; JP = join proofs 2026-12-12; P7 = converter probes
+session 7; UTC = measurement period evaluated in UTC (2026-12-08); CL = cm3 clean round trip (both measures identical to direct).
+
+## CMS165FHIR v1.0.000
+
+| class (injection point) | IPP | DENEX | NUM | rate | basis |
+|---|---|---|---|---|---|
+| Null or truncated value (OBX-5 on a BP component) | 0 | 0 | down, near-linear in severity, about 0.66 to 0.69 pp per point | DOWN | G3: nine runs, numerator-only losses; the clean round trip reproduces the direct truth (CL) |
+| Code-system swap (OBX-3 coding system name on the BP OBX) | 0 | 0 | down: an unrecognised system makes the reading unusable to the panel rule and the measure; the most recent usable reading moves earlier | DOWN; smaller than null at equal severity only if an earlier same-day or later reading survives | P7: the converter maps CPTM and v3-rxNorm and sends C4/RXNORM to urn:id; for LOINC the swap is LN -> a usual-name variant; magnitude: no basis beyond "at most the null effect" |
+| Timezone shift (OBX-14, PV1-44; sub-condition b, offset absent with a wrong receiver zone) | 0 except at the year boundary | 0 except at the year boundary | near null: a reading or encounter moved by hours changes the result only when it crosses a day or the period boundary | NEAR NULL, pre-declared; any effect at the boundaries, direction mixed | UTC fact: the engine compares on the UTC day, so a shift can move a reading across a day boundary and change which reading is "most recent"; no basis for sign |
+| Missing date of birth (PID-7 blank) | down (patient fails the age test) | 0 on the exclusion path (JP case 2: side channel attaches) | down in count, proportional | mixed, denominator-reducing: removed patients are a random draw, so the rate moves only by sampling; no systematic direction | JP case 2; CL |
+| Wrongful merge (A40 joining two distinct patients, receiver applies it) | down by one per merge (absorbed patient leaves) | may rise: the survivor imports the absorbed patient's exclusion data (JP case 3) | mixed: the survivor's most recent reading may now be the absorbed patient's | MIXED, denominator-reducing | JP case 3; reviewer prediction 2026-12-12 |
+| Unmerged duplicate (one patient under two MRNs, no A40) | 0 or up (the fragment can gain IPP only if it carries a diagnosis and a qualifying encounter; in JP case 4 it did not) | down for the fragment that carries the panels but no exclusion data | down: panels follow the fragment without the diagnosis, the scored patient loses its most recent reading (JP case 4) | DOWN | JP case 4; reviewer prediction 2026-12-12 |
+
+## CMS122FHIR v1.0.000 (inverse)
+
+| class (injection point) | IPP | DENEX | NUM | rate | basis |
+|---|---|---|---|---|---|
+| Null or truncated value (OBX-5 on the HbA1c OBX) | 0 | 0 | up via route 1 (no result on the most recent day), near-linear, about 0.75 pp per point; exposure 1,056 controlled patients | UP (worse) | A1C: nine runs, route-1 gains only; CL |
+| Code-system swap (OBX-3 on the HbA1c OBX) | 0 | 0 | near null: an unrecognised reading is not a lab observation at all; an earlier reading is promoted and stays <= 9% in all but 2 patients; the only up path is a patient whose single in-year reading is hit (route 3) | NEAR NULL overall; UP on the one-reading stratum | reviewer prediction 2026-12-10; route counts 0/2/341; stratum rule above |
+| Timezone shift (OBX-14) | 0 | 0 | near null except at the year boundary (a reading moved out of or into the year changes route 3) | NEAR NULL, pre-declared | UTC fact; no basis for sign |
+| Missing date of birth (PID-7 blank) | down | 0 on the exclusion path | down in count | mixed, denominator-reducing | JP case 2; note the 18 to 75 band (not 18 to 85) |
+| Wrongful merge | down by one per merge | may rise | mixed | MIXED, denominator-reducing | JP case 3 |
+| Unmerged duplicate | 0 or up | down for the fragment with the results | up: the HbA1c results follow the fragment without the diagnosis; the scored patient enters route 3 | UP | JP case 4 by analogy (BP there; HbA1c travels the same ORU route, CL) |
+
+## Structural rows (not graded; one value each, prespecified)
+| row | CMS165 | CMS122 | status |
+|---|---|---|---|
+| Arm B, PV1-4 without code system | IPP 0 of 2513 | IPP 0 of 1433 (predicted) | CMS165 measured 2026-12-08; both rerun 2026-12-13 (queue) |
+| Rule-2-only (no side channel) | IPP 2513, DENEX about 124 | not defined for CMS122 | measured 2026-12-10; rerun 2026-12-13 |
+| SPM-absent lab ORU | unchanged | IPP 1433, NUM 1399, rate 1.0, routes 0/0/1399 (predicted) | run 2026-12-13 (queue) |
+| Native representation of a chronic diagnosis (no rule 3) | unchanged | IPP 0 of 1433 | measured 2026-12-12 (cm2) |
+
+## H1 as it will be read against this table
+Per measure, per component, at every severity: at least one class with a positive and one with a negative component delta whose patient-cluster
+bootstrap interval excludes zero (item 4.1, one criterion at every rung). From the table, the predicted sign carriers are: CMS165 down = null value
+(NUM), CMS165 up = none predicted on the rate (the bias-up candidates act on the denominator, and their rate direction is mixed by construction),
+so H1's "up" side for CMS165 is expected to be carried by a DENEX component (wrongful merge) rather than by the rate; CMS122 up = null value (NUM),
+CMS122 down = none predicted. This is written down so that an "up" on CMS165's rate or a "down" on CMS122's rate, if observed, is read as
+unpredicted and reported as such.
