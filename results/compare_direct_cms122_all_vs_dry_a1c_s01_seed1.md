@@ -1,0 +1,17 @@
+# Patient-level comparison: direct_cms122_all (reference) vs dry_a1c_s01_seed1 (test)
+
+Patients: 1433 (ref 1433, test 1433)
+
+| population | ref | test |
+| --- | --- | --- |
+| initial-population | 1433 | 1433 |
+| denominator | 1433 | 1433 |
+| denominator-exclusion | 34 | 34 |
+| numerator | 343 | 352 |
+
+| class | patients |
+| --- | --- |
+| identical | 1424 |
+| numerator differs, same IPP/DEN/DENEX | 9 |
+
+Non-identical patients listed in results/compare_direct_cms122_all_vs_dry_a1c_s01_seed1.csv

@@ -1,0 +1,4 @@
+v0_as_is: diabetes Conditions edited 1; IPP 1
+v1_no_clinicalStatus: diabetes Conditions edited 1; IPP 1
+v2_problem_list_only: diabetes Conditions edited 1; IPP 1
+v3_both_categories: diabetes Conditions edited 1; IPP 1
