@@ -23,6 +23,10 @@ for fp in sorted(glob.glob(os.path.join(asm, "*.json"))):
         if r["resourceType"] == "Encounter":
             for t in r.get("type", []):
                 for c in t.get("coding", []): c.pop("system", None)
+        if r["resourceType"] == "Condition":  # (v) rule 3: the converter never writes both categories; drop encounter-diagnosis where problem-list-item is present
+            cats = r.get("category", [])
+            if any(c.get("code") == "problem-list-item" for cat in cats for c in cat.get("coding", [])):
+                r["category"] = [cat for cat in cats if not any(c.get("code") == "encounter-diagnosis" for c in cat.get("coding", []))]
         out.append(e)
     b["entry"] = out; n += 1
     if canon(b) == canon(json.load(open(sp))): eq += 1

@@ -23,7 +23,7 @@ T3=$(date +%s); echo "assemble: $((T3-T2))s"
 python3 - "results/raw/assemble_${LABEL}_${ARM}.jsonl" <<'PY'
 import json, sys
 rows=[json.loads(l) for l in open(sys.argv[1]) if l.strip()]
-keys=["messages","converted","convert_errors","patients_in_group","patients_retired","side_channel_sources","side_channel_source_missing","encounters_in","encounters_merged","bp_panels","bp_unpaired","enc_type_repaired","side_channel_added"]
+keys=["messages","converted","convert_errors","patients_in_group","patients_retired","side_channel_sources","side_channel_source_missing","rule3_applied","encounters_in","encounters_merged","bp_panels","bp_unpaired","enc_type_repaired","side_channel_added"]
 print("assembly diagnostics over", len(rows), "groups:", json.dumps({k:sum(r.get(k,0) for r in rows) for k in keys}))
 PY
 for M in cms165 cms122; do

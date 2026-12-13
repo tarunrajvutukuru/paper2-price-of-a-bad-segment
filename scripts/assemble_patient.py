@@ -130,6 +130,17 @@ def main(msg_dir, conv_dir, out, stage0_out=None, src_dir=None):
                     for c in t.get("coding", []):
                         if c.get("code") == code and not c.get("system"):
                             c["system"] = system; diag["enc_type_repaired"] += 1
+        # stage 4b rule 3 (receiver convention, 2026-12-13; PROTOCOL.md "Stage 4b rule 3"): a problem-list Condition delivered with a clinical
+        # status (PRB-14) in the context of a visit (Condition.encounter set by the converter from the message's PV1) also carries the
+        # encounter-diagnosis category. Added, never replaced; status, verification, onset and code untouched; counted; inverse removes it.
+        diag["rule3_applied"] = 0
+        for e in kept:
+            r = e["resource"]
+            if r["resourceType"] != "Condition": continue
+            cats = [c.get("code") for cat in r.get("category", []) for c in cat.get("coding", [])]
+            if "problem-list-item" in cats and "encounter-diagnosis" not in cats and r.get("clinicalStatus") and r.get("encounter"):
+                r.setdefault("category", []).append({"coding": [{"system": "http://terminology.hl7.org/CodeSystem/condition-category", "code": "encounter-diagnosis", "display": "Encounter Diagnosis"}]})
+                diag["rule3_applied"] += 1
         bundle = {"resourceType": "Bundle", "type": "collection", "entry": [{"fullUrl": "urn:uuid:" + patient["id"], "resource": patient}] + kept}
         # stage 4d: side channel, keyed on the delivered identifier values only
         if src_dir:

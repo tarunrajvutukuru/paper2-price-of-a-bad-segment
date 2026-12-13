@@ -11,7 +11,8 @@ Messages per patient:
   ADT^A04 per ambulatory/emergency encounter, ADT^A01 per inpatient encounter: PID, PV1 (class from Encounter.class;
       PV1-4 = Synthea Encounter.type code^display^SCT in arm A, empty in arm B; PV1-19 visit number = Encounter.id;
       PV1-44/45 from period), DG1 per Condition that references this encounter (SNOMED, DG1-5 onset as full DTM, DG1-6 F).
-  PPR^PC1 per Condition: PRB with onset (PRB-16, full DTM to seconds), verification (PRB-13), status (PRB-14 active|resolved), PRB-9 abatement (full DTM).
+  PPR^PC1 per Condition: PID, PV1 of the encounter the Condition references in the source (PATIENT_VISIT group; added 2026-12-13 so the
+      converter sets Condition.encounter from the message, the precondition of stage 4b rule 3), PRB with onset (PRB-16, full DTM to seconds), verification (PRB-13), status (PRB-14 active|resolved), PRB-9 abatement (full DTM).
   Onset/abatement carry the source precision (seconds); a date-only onset on a window boundary day is dropped by the
   engine (uncertain comparison), verified 2026-12-08 on patient 2a45d8a0 (results/raw/diag_2a45).
   ORU^R01 per BP panel 85354-9: PID, PV1 of the observation's encounter, OBR 85354-9, two OBX (8480-6, 8462-4), OBX-14 time.
@@ -83,7 +84,10 @@ def gen_patient(bundle, arm, year):
         status = "active" if clin in ("active", "recurrence", "relapse") else "resolved"
         abate = local_ts(c.get("abatementDateTime")) if status == "resolved" else None
         p = prb(1, code.get("code"), code.get("display", ""), "SCT", onset, c["id"], status=status, verification=ver, date=onset or "19000101", abatement=abate)
-        lines = [msh("PPR", "PC1", f"PPR-{c['id'][:8]}", onset if onset else "19000101000000"), pid(**P), p]
+        lines = [msh("PPR", "PC1", f"PPR-{c['id'][:8]}", onset if onset else "19000101000000"), pid(**P)]
+        enc = encs.get(ref_id(c.get("encounter")))
+        if enc: lines.append(pv1_for(enc)[0])  # PATIENT_VISIT group: the encounter the source records for this problem (added 2026-12-13)
+        lines.append(p)
         msgs.append(("ppr_PC1", lines))
     # ORU per in-year BP panel
     for o in sorted(bps, key=lambda r: r.get("effectiveDateTime", "")):
