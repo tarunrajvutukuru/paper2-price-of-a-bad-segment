@@ -13,12 +13,17 @@ T0=$(date +%s); rm -rf "$INJ" "$CONV" "$ASM"; mkdir -p "$CONV" "$ASM/new" "$ASM/
 python3 scripts/inject.py --src "pkgs/v2/$CLEAN/A" --out "$INJ" --cls "$CLS" --severity "$SEV" --seed "$SEED" > "results/raw/inject_$LABEL.json"
 ZONE=$(python3 -c "import json;print(json.load(open('$INJ/run.json'))['zone'])"); TOUCHED=$(python3 -c "import json;print(json.load(open('$INJ/run.json'))['touched_count'])")
 T1=$(date +%s); echo "inject: $((T1-T0))s; touched folders $TOUCHED; zone $ZONE"
-if [ "$CLS" = "TZb" ]; then  # no edited messages: the whole clean stream is converted under the alternate zone (full reconversion by definition)
-  java -jar tools/v2fhir/target/v2fhir.jar "pkgs/v2/$CLEAN/A" "$CONV" "$ZONE" 2>/dev/null | tail -1
-  python3 - "$INJ/run.json" "pkgs/v2/$CLEAN/A" <<'PY'
-import json,sys,os; r=json.load(open(sys.argv[1])); r["touched_folders"]=sorted(d for d in os.listdir(sys.argv[2]) if os.path.isdir(os.path.join(sys.argv[2],d))); r["touched_count"]=len(r["touched_folders"]); json.dump(r,open(sys.argv[1],"w"),indent=1)
+if [ "$CLS" = "TZb" ]; then  # graded receiver zone: sampled messages (zone_wrong.txt) converted under the wrong zone, the rest of the touched folders under the right one
+  ZR=$(python3 -c "import json;print(json.load(open('$INJ/run.json'))['zone_right'])"); ST="pkgs/v2inj/_stage_$LABEL"; rm -rf "$ST"; mkdir -p "$ST/wrong" "$ST/right"
+  python3 - "$INJ" "$ST" <<'PY'
+import sys,os,glob; inj,st=sys.argv[1:3]; wrong=set(open(os.path.join(inj,"zone_wrong.txt")).read().split())
+for f in glob.glob(os.path.join(inj,"*","*.hl7")):
+    rel=os.path.relpath(f,inj); dest=os.path.join(st,"wrong" if rel in wrong else "right",rel); os.makedirs(os.path.dirname(dest),exist_ok=True); os.symlink(os.path.abspath(f),dest)
+print("staged:",len(wrong),"wrong-zone files;",len(glob.glob(os.path.join(st,"right","*","*.hl7"))),"right-zone files")
 PY
-  SRCMSG="pkgs/v2/$CLEAN/A"
+  java -jar tools/v2fhir/target/v2fhir.jar "$ST/wrong" "$CONV" "$ZONE" 2>/dev/null | tail -1
+  java -jar tools/v2fhir/target/v2fhir.jar "$ST/right" "$CONV" "$ZR" 2>/dev/null | tail -1
+  SRCMSG="$INJ"
 else
   java -jar tools/v2fhir/target/v2fhir.jar "$INJ" "$CONV" "$ZONE" 2>/dev/null | tail -1
   SRCMSG="$INJ"

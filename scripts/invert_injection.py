@@ -24,6 +24,8 @@ for r in rows:
 for r in rows:
     if r["op"] == "move":
         tree[r["before"]] = tree.pop(r["after"])
+# "zone" rows (TZb) record no byte change: the wrong zone was applied at conversion, so inversion is the identity for them
+zone_rows = sum(1 for r in rows if r["op"] == "zone")
 # reverse edits in file order
 by_file = collections.defaultdict(list)
 for r in rows:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Defect injector (stage 5), implemented to protocol/injector-spec.md (2026-12-13). Reads ONLY the clean message stream and the seed.
 Classes: NV null value (OBX-5 emptied, per ORU message); CS code-system swap (OBX-3.3 and OBR-4.3 LN -> LNC, per ORU message);
-TZa wrong explicit offset (-0800 appended to OBX-14, PV1-44, PV1-45, EVN-2, per message); TZb receiver zone (no edit; the run passes the zone);
+TZa wrong explicit offset (-0800 appended to OBX-14, PV1-44, PV1-45, EVN-2, per message); TZb receiver zone (graded: no edit; sampled messages are converted under the wrong zone, listed in zone_wrong.txt);
 DOB missing date of birth (PID-7 emptied, per patient); MRG wrongful merge (pairs of patients, A40 after both first messages, absorbed patient's
 messages moved into the survivor's folder); SPL unmerged duplicate (PID-3 -> <MRN>-2 on every message after a random cut date, per patient);
 NEG negative control (PID-5 patient name replaced by a fixed placeholder, per patient; PID-11 is absent from the generated stream, 2026-12-13); NONE severity-0 path.
@@ -36,7 +36,7 @@ for d in folders:
         if a.cls in ("NV", "CS") and msh9.startswith("ORU"):
             ok = any(l.startswith("OBX|") and field(l, 3).split("^")[0] in CODES and in_year(field(l, 14)) for l in L)
             if ok: elig_msgs.append(f)
-        if a.cls == "TZa":
+        if a.cls in ("TZa", "TZb"):
             ok = any((l.startswith("OBX|") and in_year(field(l, 14))) or (l.startswith("PV1|") and (in_year(field(l, 44)) or in_year(field(l, 45)))) or (l.startswith("EVN|") and in_year(field(l, 2))) for l in L)
             if ok: elig_msgs.append(f)
         if any((l.startswith("OBX|") and in_year(field(l, 14))) or (l.startswith("PV1|") and in_year(field(l, 44))) or (l.startswith("EVN|") and in_year(field(l, 2))) for l in L): pat_in_year = True
@@ -102,13 +102,24 @@ elif a.cls == "MRG":
         dest = os.path.join(a.out, surv, "zzzz_merge_A40.hl7"); write(dest, a40); rec(dest, "add", "", "", "", os.path.relpath(dest, a.out))
         touched.add(surv); touched.add(absorbed)
     units = {"eligible": n, "injected": k, "pairs": len(pairs)}
-elif a.cls in ("TZb", "NONE"):
-    units = {"eligible": len(elig_msgs) if a.cls == "TZb" else 0, "injected": 0}
+elif a.cls == "TZb":
+    # graded receiver zone: the sampled messages are converted under the wrong zone (run.json "zone"), every other message under the right one
+    # (run.json "zone_right"); no byte is edited, so inversion is the identity. Every message of a touched folder is written; zone_wrong.txt
+    # lists the sampled files (relative paths) for the runner.
+    n = len(elig_msgs); k = round(a.severity * n); chosen = set(rng.sample(elig_msgs, k)) if k else set()
+    for f in sorted(chosen):
+        rec(f, "zone", "", "", "America/New_York", "America/Los_Angeles"); touched.add(os.path.basename(os.path.dirname(f)))
+    for d in sorted(touched):
+        for f in sorted(glob.glob(os.path.join(a.src, d, "*.hl7"))): write(os.path.join(a.out, d, os.path.basename(f)), read(f))
+    os.makedirs(a.out, exist_ok=True); open(os.path.join(a.out, "zone_wrong.txt"), "w").write("".join(os.path.relpath(f, a.src) + "\n" for f in sorted(chosen)))
+    units = {"eligible": n, "injected": k}
+elif a.cls == "NONE":
+    units = {"eligible": 0, "injected": 0}
 else: sys.exit("unknown class")
 os.makedirs(a.out, exist_ok=True)
 with open(os.path.join(a.out, "manifest.csv"), "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=["file", "op", "segment", "field", "before", "after", "cls", "seed"]); w.writeheader(); w.writerows(manifest)
-run = {"cls": a.cls, "severity": a.severity, "seed": a.seed, "year": a.year, "src": a.src, "zone": "America/Los_Angeles" if a.cls == "TZb" else "America/New_York",
+run = {"cls": a.cls, "severity": a.severity, "seed": a.seed, "year": a.year, "src": a.src, "zone": "America/Los_Angeles" if a.cls == "TZb" else "America/New_York", "zone_right": "America/New_York",
        "units": units, "manifest_rows": len(manifest), "touched_folders": sorted(touched), "touched_count": len(touched)}
 json.dump(run, open(os.path.join(a.out, "run.json"), "w"), indent=1)
 print(json.dumps({k: v for k, v in run.items() if k != "touched_folders"}))
