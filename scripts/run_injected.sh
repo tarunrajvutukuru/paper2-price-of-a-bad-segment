@@ -1,8 +1,10 @@
 #!/bin/bash
 # One injected run (stage 5/6): inject -> convert the touched folders -> assemble them (join rule, rules 1 to 3, side channel) -> splice into the
 # clean arm's bundles (symlinks for untouched patients) -> score both measures -> compare with the clean arm -> component deltas with bootstrap.
-# Usage: bash scripts/run_injected.sh LABEL CLS SEVERITY SEED [SCOPE=full|ipp] [WORKERS=4] [CLEAN=cm3]
+# Usage: bash scripts/run_injected.sh LABEL CLS SEVERITY SEED [SCOPE=full|ipp|touched|both] [WORKERS=4] [CLEAN=cm3]
 #   SCOPE=ipp scores only the clean arm's IPP patients per measure (allowed for OBX-field classes only: NV, CS; spec section 7).
+#   SCOPE=touched scores the touched closure only and splices the clean arm's per-patient results (scripts/splice_scores.py); allowed for a class
+#   once SCOPE=both (full scoring and spliced scoring of the same row, exact per-patient comparison, scripts/check_splice.py) has passed for it.
 #   Outputs: pkgs/v2inj/LABEL (stream + manifest), pkgs/v2conv/inj_LABEL, pkgs/v2asm/inj_LABEL/{new,run,run_cms165,run_cms122},
 #   results/score_rt_LABEL_<M>.*, results/compare_rt_<CLEAN>_A_<M>_vs_rt_LABEL_<M>.md, results/delta_rt_LABEL_<M>.json, results/raw/run_LABEL.json
 set -euo pipefail; cd "$(dirname "$0")/.."
@@ -46,15 +48,25 @@ for f in glob.glob(os.path.join(new,"*.json")): os.symlink(os.path.abspath(f), o
 print(f"splice: {n} clean + {m} new = {n+m} bundles")
 PY
 for M in cms165 cms122; do
-  DIR="$ASM/run"
+  DIR="$ASM/run"; REF="rt_${CLEAN}_A_${M}"; LAB="rt_${LABEL}_${M}"
   if [ "$SCOPE" = "ipp" ]; then
     DIR="$ASM/run_$M"; mkdir -p "$DIR"; IDS=$([ "$M" = cms165 ] && echo results/raw/direct_ipp_ids.txt || echo results/raw/direct_cms122_ipp_ids.txt)
     while read -r id || [ -n "$id" ]; do [ -n "$id" ] && [ -e "$ASM/run/$id.json" ] && ln -s "$(cd "$ASM/run" && pwd)/$id.json" "$DIR/$id.json"; done < "$IDS"
   fi
-  python3 scripts/score_batches.py --bundle "pkgs/${M}_ecqm-fhir-update-2025.json" --patients "$DIR" --label "rt_${LABEL}_${M}" --batch 500 --workers "$W" | grep TOTAL
-  if [ "$SCOPE" = "ipp" ]; then python3 scripts/compare_arms.py "rt_${CLEAN}_A_${M}" "rt_${LABEL}_${M}" --map-dir "$DIR" --subset-to-test | grep -E "^\| " | grep -v "^| class\|^| ---" | sed "s/^/  $M /"
-  else python3 scripts/compare_arms.py "rt_${CLEAN}_A_${M}" "rt_${LABEL}_${M}" --map-dir "$DIR" | grep -E "^\| " | grep -v "^| class\|^| ---" | sed "s/^/  $M /"; fi
-  python3 scripts/bootstrap_components.py "rt_${CLEAN}_A_${M}" "rt_${LABEL}_${M}" 2000 20261208 | sed "s/^/  $M /"
+  if [ "$SCOPE" = "touched" ]; then   # MeasureReport-level splice (run plan 2026-12-14): score the touched closure only, reuse the clean arm elsewhere
+    python3 scripts/score_batches.py --bundle "pkgs/${M}_ecqm-fhir-update-2025.json" --patients "$ASM/new" --label "${LAB}_tch" --batch 500 --workers "$W" | grep TOTAL | sed "s/^/  touched /"
+    python3 scripts/splice_scores.py "$REF" "${LAB}_tch" "$LAB" "$INJ/run.json" "$ASM/new"
+  else
+    python3 scripts/score_batches.py --bundle "pkgs/${M}_ecqm-fhir-update-2025.json" --patients "$DIR" --label "$LAB" --batch 500 --workers "$W" | grep TOTAL
+  fi
+  if [ "$SCOPE" = "both" ]; then      # per-class gate: full-population scoring (above) against the spliced scoring, exact per patient and component
+    python3 scripts/score_batches.py --bundle "pkgs/${M}_ecqm-fhir-update-2025.json" --patients "$ASM/new" --label "${LAB}_tch" --batch 500 --workers "$W" | grep TOTAL | sed "s/^/  touched /"
+    python3 scripts/splice_scores.py "$REF" "${LAB}_tch" "${LAB}_sp" "$INJ/run.json" "$ASM/new"
+    python3 scripts/check_splice.py "$LAB" "${LAB}_sp" "$DIR" | sed "s/^/  $M /"
+  fi
+  if [ "$SCOPE" = "ipp" ]; then python3 scripts/compare_arms.py "$REF" "$LAB" --map-dir "$DIR" --subset-to-test | grep -E "^\| " | grep -v "^| class\|^| ---" | sed "s/^/  $M /"
+  else python3 scripts/compare_arms.py "$REF" "$LAB" --map-dir "$DIR" | grep -E "^\| " | grep -v "^| class\|^| ---" | sed "s/^/  $M /"; fi
+  python3 scripts/bootstrap_components.py "$REF" "$LAB" 2000 20261208 | sed "s/^/  $M /"
 done
 T4=$(date +%s); echo "score+compare: $((T4-T3))s; total $((T4-T0))s"
 python3 - "$LABEL" "$CLS" "$SEV" "$SEED" "$SCOPE" "$CLEAN" "$INJ/run.json" $((T1-T0)) $((T2-T1)) $((T3-T2)) $((T4-T3)) <<'PY'
