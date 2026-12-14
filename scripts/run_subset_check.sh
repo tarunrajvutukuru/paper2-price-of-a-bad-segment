@@ -1,7 +1,7 @@
 #!/bin/bash
 # Stage 6 check: subset reconversion equals full reconversion (injector spec section 7). For one class at one seed, inject once, then
 # (a) subset path as scripts/run_injected.sh does it: convert and assemble only the touched folders, splice with the clean arm's bundles;
-# (b) full path: convert the whole defective stream and assemble every folder. Compare the two bundle sets byte by byte.
+# (b) full path: convert the whole defective stream and assemble every folder. Compare the two bundle sets in canonical form (scripts/canon_bundle.py: converter-minted ids and conversion timestamps masked; nothing else).
 # Usage: bash scripts/run_subset_check.sh LABEL CLS SEVERITY SEED [CLEAN=cm3]   (expected: identical for every class; ~1 h each, full conv removed after)
 set -euo pipefail; cd "$(dirname "$0")/.."
 LABEL="$1"; CLS="$2"; SEV="$3"; SEED="$4"; CLEAN="${5:-cm3}"
@@ -66,8 +66,8 @@ for d in $(ls "$FULL"); do
 done
 T4=$(date +%s); echo "assemble full: $((T4-T3))s"
 python3 - "$AS/run" "$AF/run" "$LABEL" <<'PY'
-import sys,os,glob,hashlib; a,b,label=sys.argv[1:4]
-def h(p): return hashlib.sha256(open(os.path.realpath(p),"rb").read()).hexdigest()
+import sys,os,glob,hashlib; a,b,label=sys.argv[1:4]; sys.path.insert(0,"scripts"); from canon_bundle import canon_text
+def h(p): return hashlib.sha256(canon_text(os.path.realpath(p)).encode()).hexdigest()  # canonical form: converter ids and conversion times masked
 A={os.path.basename(f):h(f) for f in glob.glob(os.path.join(a,"*.json"))}; B={os.path.basename(f):h(f) for f in glob.glob(os.path.join(b,"*.json"))}
 only_a=sorted(set(A)-set(B)); only_b=sorted(set(B)-set(A)); diff=sorted(k for k in A if k in B and A[k]!=B[k])
 print(f"subset bundles {len(A)}; full bundles {len(B)}; only subset {len(only_a)}; only full {len(only_b)}; differing {len(diff)}")
