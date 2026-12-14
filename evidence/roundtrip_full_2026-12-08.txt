@@ -1,4 +1,4 @@
-Full-population round trip, both arms, after the onset-precision fix (generator commit 9d2274d). Population: 22,481 Synthea records (pkgs/synthea/trim_all). Label full2.
+Full-population round trip, both arms, after the onset-precision fix (generator commit 96bb9de). Population: 22,481 Synthea records (pkgs/synthea/trim_all). Label full2.
 Logs: results/raw/run_rt_full2_A.log, results/raw/run_rt_full2_B.log. Converter LinuxForHealth 1.0.19, zone America/New_York. Engine fqm-execution 1.8.6, profile trust on, stage 4c tags.
 
 Arm A (PV1-4 SNOMED type, stage 4b rule 2 repair): generate 102 s; 500,961 messages converted, 0 failed, 899 s; assemble 1113 s

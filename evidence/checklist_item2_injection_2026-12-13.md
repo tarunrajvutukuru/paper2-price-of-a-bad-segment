@@ -1,6 +1,6 @@
 # Acceptance checklist item 2: no-change injection control and injection inversion, 2026-12-13 (PASSED)
 
-scripts/inject.py (commit 8262115) on the clean stream pkgs/v2/cm3/A (22,481 folders, 513,875 messages), severity 0.05, seed 1, each class once;
+scripts/inject.py (commit 75538fd) on the clean stream pkgs/v2/cm3/A (22,481 folders, 513,875 messages), severity 0.05, seed 1, each class once;
 scripts/invert_injection.py re-derives the clean stream from the defective stream plus the manifest and compares byte for byte with the source
 for every touched folder. Raw log: evidence/checklist_item2_injection_inversion_2026-12-13.txt. Blindness grep: imports are standard library only;
 no path outside --src and --out is opened.

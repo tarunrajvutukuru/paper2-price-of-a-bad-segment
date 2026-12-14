@@ -1,6 +1,6 @@
 # Structural-loss arms with the current generator, converter and assembly (registry rows; run 2026-12-13, scripts/run_structural_arms.sh)
 
-Generator as at commit 39484fa (HbA1c ORU with SPM-4, PV1 in each PPR), converter 1.0.19, stage 0 join rule, rules 1 to 3, stage 4c, side channel
+Generator as at commit a46467b (HbA1c ORU with SPM-4, PV1 in each PPR), converter 1.0.19, stage 0 join rule, rules 1 to 3, stage 4c, side channel
 (except the rule-2-only arm). 513,875 messages in every arm, 0 conversion failures. Expectations written before the run (protocol/direction-table.md,
 structural rows). Engine fqm-execution 1.8.6; pinned manifest.
 
