@@ -74,4 +74,4 @@ print(f"subset bundles {len(A)}; full bundles {len(B)}; only subset {len(only_a)
 print("RESULT:", "PASS" if not only_a and not only_b and not diff else "FAIL"); open(f"results/raw/subset_check_{label}.txt","w").write(f"{label}: subset {len(A)} full {len(B)} only_subset {len(only_a)} only_full {len(only_b)} differing {len(diff)} {'PASS' if not only_a and not only_b and not diff else 'FAIL'}\n" + "".join(f"  diff {k}\n" for k in diff[:20]) + "".join(f"  only_subset {k}\n" for k in only_a[:20]) + "".join(f"  only_full {k}\n" for k in only_b[:20]))
 PY
 T5=$(date +%s); echo "compare: $((T5-T4))s; total $((T5-T0))s"
-rm -rf "$CF" "$AF" "$FULL" "pkgs/v2inj/_stage_$LABEL" "pkgs/v2inj/_stage_${LABEL}_subright"
+[ "${KEEP:-0}" = "1" ] || rm -rf "$CF" "$AF" "$FULL" "pkgs/v2inj/_stage_$LABEL" "pkgs/v2inj/_stage_${LABEL}_subright"
