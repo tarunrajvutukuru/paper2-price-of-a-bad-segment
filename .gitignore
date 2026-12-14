@@ -16,6 +16,7 @@ pkgs/
 results/*
 !results/.gitkeep
 !results/*.md
+!results/delta_*.json
 
 # Maven build output of the converter wrapper (rebuild with mvn -q package in tools/v2fhir)
 tools/v2fhir/target/

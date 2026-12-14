@@ -44,7 +44,7 @@ for M in cms165 cms122; do
   DIR="$ASM/run"
   if [ "$SCOPE" = "ipp" ]; then
     DIR="$ASM/run_$M"; mkdir -p "$DIR"; IDS=$([ "$M" = cms165 ] && echo results/raw/direct_ipp_ids.txt || echo results/raw/direct_cms122_ipp_ids.txt)
-    while read -r id; do [ -n "$id" ] && [ -e "$ASM/run/$id.json" ] && ln -s "$(cd "$ASM/run" && pwd)/$id.json" "$DIR/$id.json"; done < "$IDS"
+    while read -r id || [ -n "$id" ]; do [ -n "$id" ] && [ -e "$ASM/run/$id.json" ] && ln -s "$(cd "$ASM/run" && pwd)/$id.json" "$DIR/$id.json"; done < "$IDS"
   fi
   python3 scripts/score_batches.py --bundle "pkgs/${M}_ecqm-fhir-update-2025.json" --patients "$DIR" --label "rt_${LABEL}_${M}" --batch 500 --workers "$W" | grep TOTAL
   if [ "$SCOPE" = "ipp" ]; then python3 scripts/compare_arms.py "rt_${CLEAN}_A_${M}" "rt_${LABEL}_${M}" --map-dir "$DIR" --subset-to-test | grep -E "^\| " | grep -v "^| class\|^| ---" | sed "s/^/  $M /"

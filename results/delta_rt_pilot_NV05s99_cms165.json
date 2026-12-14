@@ -1,0 +1,43 @@
+{
+ "ref": "rt_cm3_A_cms165",
+ "test": "rt_pilot_NV05s99_cms165",
+ "clusters": 22481,
+ "B": 2000,
+ "seed": 20261208,
+ "ref_totals": [
+  2513,
+  245,
+  1470
+ ],
+ "test_totals": [
+  2513,
+  245,
+  1397
+ ],
+ "deltas": {
+  "DEN": {
+   "delta": 0,
+   "lo": 0,
+   "hi": 0,
+   "excludes_zero": false
+  },
+  "DENEX": {
+   "delta": 0,
+   "lo": 0,
+   "hi": 0,
+   "excludes_zero": false
+  },
+  "NUM": {
+   "delta": -73,
+   "lo": -90,
+   "hi": -57,
+   "excludes_zero": true
+  },
+  "rate_pp": {
+   "delta": -3.2186948853615505,
+   "lo": -3.9402737453338776,
+   "hi": -2.493438320209973,
+   "excludes_zero": true
+  }
+ }
+}
