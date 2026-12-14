@@ -4,7 +4,7 @@ This file becomes the frozen protocol text at the OSF freeze; until then it is a
 Git conventions: one commit per step; no amend; no force-push; tags are never moved - a wrong tag gets a new name.
 
 ## Repository layout (from 2026-12-06)
-- docs/        handoffs, handout, brief, dated proposal snapshots (Claude Doc is the living copy)
+- docs/        handoffs, handout, brief, dated proposal snapshots (the proposal document is the living copy)
 - protocol/    PROTOCOL.md, decisions-log.md, numbers-registry.md, references/verified.md, condition-and-outcome registry (at freeze)
 - scripts/     bundle builder, generator, injector, run scripts (nothing reported from an untagged script)
 - evidence/    dated observations from run output; append-only
