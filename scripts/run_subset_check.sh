@@ -9,16 +9,20 @@ INJ="pkgs/v2inj/$LABEL"; CS="pkgs/v2conv/sub_$LABEL"; CF="pkgs/v2conv/full_$LABE
 T0=$(date +%s); rm -rf "$INJ" "$CS" "$CF" "$AS" "$AF"; mkdir -p "$CS" "$CF" "$AS/new" "$AS/st0" "$AS/run" "$AF/run" "$AF/st0" results/raw
 python3 scripts/inject.py --src "pkgs/v2/$CLEAN/A" --out "$INJ" --cls "$CLS" --severity "$SEV" --seed "$SEED" > "results/raw/inject_$LABEL.json"
 ZONE=$(python3 -c "import json;print(json.load(open('$INJ/run.json'))['zone'])")
-# the defective stream in full: untouched folders are the clean arm's (symlinks), touched folders the injector's
+# the defective stream in full: untouched folders are the clean arm's, touched folders the injector's (file-level symlinks; folder symlinks are not walked by the converter)
 FULL="pkgs/v2inj/_full_$LABEL"; rm -rf "$FULL"; mkdir -p "$FULL"
 python3 - "$INJ" "pkgs/v2/$CLEAN/A" "$FULL" <<'PY'
 import json,sys,os; inj,clean,full=sys.argv[1:4]; touched=set(json.load(open(os.path.join(inj,"run.json")))["touched_folders"]); n=m=0
+import glob
+def link_folder(srcd, d):  # file-level symlinks: the converter's directory walk does not follow symlinked folders
+    os.makedirs(os.path.join(full,d), exist_ok=True)
+    for f in glob.glob(os.path.join(srcd,"*.hl7")): os.symlink(os.path.abspath(f), os.path.join(full,d,os.path.basename(f)))
 for d in sorted(os.listdir(clean)):
     if not os.path.isdir(os.path.join(clean,d)): continue
     if d in touched:
-        if os.path.isdir(os.path.join(inj,d)): os.symlink(os.path.abspath(os.path.join(inj,d)), os.path.join(full,d)); m+=1
-    else: os.symlink(os.path.abspath(os.path.join(clean,d)), os.path.join(full,d)); n+=1
-print(f"full stream: {n} clean folders + {m} touched folders")
+        if os.path.isdir(os.path.join(inj,d)): link_folder(os.path.join(inj,d), d); m+=1
+    else: link_folder(os.path.join(clean,d), d); n+=1
+print(f"full stream: {n} clean folders + {m} touched folders (file symlinks)")
 PY
 T1=$(date +%s); echo "inject: $((T1-T0))s"
 if [ "$CLS" = "TZb" ]; then
@@ -36,7 +40,8 @@ PY
 import sys,os,glob,json,subprocess; inj,st,cs,zr=sys.argv[1:5]; touched=set(json.load(open(os.path.join(inj,"run.json")))["touched_folders"])
 sub=st+"_subright"; os.makedirs(sub,exist_ok=True)
 for d in touched:
-    if os.path.isdir(os.path.join(st,"right",d)): os.symlink(os.path.abspath(os.path.join(st,"right",d)), os.path.join(sub,d))
+    for f in glob.glob(os.path.join(st,"right",d,"*.hl7")):
+        os.makedirs(os.path.join(sub,d), exist_ok=True); os.symlink(os.path.realpath(f), os.path.join(sub,d,os.path.basename(f)))
 print(subprocess.run(["java","-jar","tools/v2fhir/target/v2fhir.jar",sub,cs,zr],capture_output=True,text=True).stdout.strip().splitlines()[-1])
 PY
 else
