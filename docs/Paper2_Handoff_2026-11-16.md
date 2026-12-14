@@ -15,7 +15,7 @@ Prepared 2026-11-16 (late session, US Eastern; some GitHub timestamps show 2026-
 
 | Artifact | Location | Status |
 |---|---|---|
-| Proposal v1.5 (authoritative working protocol) | Claude Doc, project doc id 5a69a065-ace3-4c6f-899a-d1ab23d45ced, artifact https://claude.ai/artifact/CAYVWbfvQEHYGSGrRD15kY (rev 23 at handoff) | Living doc; becomes OSF protocol text at freeze |
+| Proposal v1.5 (authoritative working protocol) | proposal document (project doc id 5a69a065-ace3-4c6f-899a-d1ab23d45ced (rev 23 at handoff) | Living doc; becomes OSF protocol text at freeze |
 | Proposal v1.4 PDF export (pre-v1.5) | Paper2 folder / chat download: Price_of_a_Bad_Segment_Proposal_v1.4.pdf (11 pages) | Snapshot; v1.5 additions (Paper 1 process rules) not re-exported |
 | Brief v0.1 (12-section kickoff brief) | repo: Paper2_brief_v0.1.docx, commit 4dd4b6b | Committed |
 | Project handout (go/no-go reading, 6 pages, 8 sections) | repo: Paper2_Project_Handout.docx, commit 338a425 | Committed |

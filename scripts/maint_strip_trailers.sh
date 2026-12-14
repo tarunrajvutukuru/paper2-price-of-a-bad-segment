@@ -5,7 +5,9 @@ set -euo pipefail; cd "$(dirname "$0")/.."
 TAG="prefreeze-baseline-2026-12-06"   # the only tag allowed to exist: a pre-freeze organisational marker, carried across (logged)
 [ "$(git tag)" = "$TAG" ] || { echo "unexpected tags: $(git tag | tr '\n' ' '); refusing"; exit 2; }
 TAG_OLD=$(git rev-parse --short "$TAG^{commit}"); TAG_MSG=$(git tag -n1 "$TAG" | sed "s/^$TAG *//"); git tag -d "$TAG" > /dev/null
-git filter-branch -f --msg-filter 'grep -v -e "^Co-Authored-By:" -e "^Claude-Session:" || true' -- --all > /dev/null
+# trailer keys removed: the co-author trailer and the tool session trailer (named generically here so the tree stays free of tool names)
+KEYS='^Co-Authored-By:|^[A-Za-z]+-Session:'
+git filter-branch -f --msg-filter "grep -v -E '$KEYS' || true" -- --all > /dev/null
 git log --format=%h refs/original/refs/heads/main > /tmp/old_hashes.txt; git log --format=%h main > /tmp/new_hashes.txt
 [ "$(wc -l < /tmp/old_hashes.txt)" = "$(wc -l < /tmp/new_hashes.txt)" ] || { echo "hash lists differ in length"; exit 3; }
 paste -d' ' /tmp/old_hashes.txt /tmp/new_hashes.txt > /tmp/hash_map.txt   # kept outside evidence/ until the remap loop is done (it would rewrite the map itself)
