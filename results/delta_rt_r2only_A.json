@@ -1,0 +1,43 @@
+{
+ "ref": "rt_cm3_A_cms165",
+ "test": "rt_r2only_A",
+ "clusters": 22481,
+ "B": 2000,
+ "seed": 20261208,
+ "ref_totals": [
+  2513,
+  245,
+  1470
+ ],
+ "test_totals": [
+  2513,
+  124,
+  1555
+ ],
+ "deltas": {
+  "DEN": {
+   "delta": 0,
+   "lo": 0,
+   "hi": 0,
+   "excludes_zero": false
+  },
+  "DENEX": {
+   "delta": -121,
+   "lo": -143,
+   "hi": -101,
+   "excludes_zero": true
+  },
+  "NUM": {
+   "delta": 85,
+   "lo": 69,
+   "hi": 103,
+   "excludes_zero": true
+  },
+  "rate_pp": {
+   "delta": 0.2751809993333687,
+   "lo": -0.16224840451645184,
+   "hi": 0.6903629807343936,
+   "excludes_zero": false
+  }
+ }
+}

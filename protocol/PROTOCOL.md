@@ -55,7 +55,7 @@ Expectation is written before each test runs. Nothing is inferred from a sample 
 6. Zone handling: no-offset messages with pinned receiver zone reproduce Synthea local wall-clock times for all encounters and observations in the sample, including dates near DST changes. Also: the engine evaluates the measurement period in UTC (verified 2026-12-08); record whether fqm-execution accepts a zoned period, and report which period definition the study uses, identical in every arm.
 7. Encounter dedupe correctness: kept and dropped Encounter agree on period and type for every merge.
 8. Deceased patients: patient-level check that the engine admits no 2026 denominator entry for patients who died before the period.
-9. Per-component delta machinery exercised on direct vs arm A as if arm A were a defect condition; only the procedure-based exclusion row may be non-zero.
+9. Per-component delta machinery exercised on direct vs arm A as if arm A were a defect condition; only the procedure-based exclusion row may be non-zero. PASSED 2026-12-14 (evidence/checklist_item9_delta_controls_2026-12-14.md: identical arms exact zeros on both measures; the rule-2-only structural arm moves DENEX -121 and NUM +85 only).
 10. Second measure (CMS2) through the same chain as far as the minimal generator supports it.
 Status 2026-12-08: items 1, 3, 4, 5, 6, 7, 8 passed at full scale (evidence/acceptance_checklist_status_2026-12-08.txt); item 4 after a design change (rule 1 retains components, panel hasMember, exact inverse); item 6 under the stated repeated-hour rule; item 5 strict = HAPI 2.3 default validation (structure and data-type syntax; not calendar validity or table membership); 2, 9 wait for the injector and delta code; 10 in session 6.
 
