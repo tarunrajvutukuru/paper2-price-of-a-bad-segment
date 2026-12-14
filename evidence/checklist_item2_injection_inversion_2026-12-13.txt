@@ -1,0 +1,34 @@
+start 2026-12-13T23:18:30Z
+NONE eligible 0 injected 0 pairs  rows 0 touched 0
+  NONE: touched folders 0; manifest rows 0; unmatched edits 0; files compared 0; byte-identical 0; differing 0
+  NONE: RESULT: PASS
+  2026-12-13T23:19:40Z
+NV eligible 38751 injected 1938 pairs  rows 3232 touched 1602
+  NV: touched folders 1602; manifest rows 3232; unmatched edits 0; files compared 78866; byte-identical 78866; differing 0
+  NV: RESULT: PASS
+  2026-12-13T23:21:43Z
+CS eligible 38751 injected 1938 pairs  rows 5170 touched 1602
+  CS: touched folders 1602; manifest rows 5170; unmatched edits 0; files compared 78866; byte-identical 78866; differing 0
+  CS: RESULT: PASS
+  2026-12-13T23:23:49Z
+TZa eligible 180015 injected 9001 pairs  rows 25691 touched 5796
+  TZa: touched folders 5796; manifest rows 25691; unmatched edits 0; files compared 201250; byte-identical 201250; differing 0
+  TZa: RESULT: PASS
+  2026-12-13T23:30:27Z
+DOB eligible 18159 injected 908 pairs  rows 21157 touched 908
+  DOB: touched folders 908; manifest rows 21157; unmatched edits 0; files compared 21157; byte-identical 21157; differing 0
+  DOB: RESULT: PASS
+  2026-12-13T23:31:50Z
+SPL eligible 18159 injected 908 pairs  rows 5118 touched 908
+  SPL: touched folders 908; manifest rows 5118; unmatched edits 0; files compared 21157; byte-identical 21157; differing 0
+  SPL: RESULT: PASS
+  2026-12-13T23:33:17Z
+MRG eligible 18159 injected 908 pairs 454 rows 10698 touched 908
+  MRG: touched folders 908; manifest rows 10698; unmatched edits 0; files compared 21157; byte-identical 21157; differing 0
+  MRG: RESULT: PASS
+  2026-12-13T23:34:35Z
+NEG eligible 18159 injected 908 pairs  rows 21157 touched 908
+  NEG: touched folders 908; manifest rows 21157; unmatched edits 0; files compared 21157; byte-identical 21157; differing 0
+  NEG: RESULT: PASS
+  2026-12-13T23:35:59Z
+end 2026-12-13T23:35:59Z
