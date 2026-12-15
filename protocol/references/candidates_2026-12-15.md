@@ -1,4 +1,4 @@
-# Candidate references (first pass by the independent pre-check, 2026-12-15; NOT verified)
+# Candidate references (first pass by the pre-check, 2026-12-15; NOT verified)
 
 Rule: nothing here enters a draft. Each row moves to verified.md only after the author opens the source (full text where free), confirms the
 claim in "what it shows", and stamps it. The reviewer resolved every DOI against Crossref and PubMed and read abstracts only; none retracted.
@@ -31,7 +31,7 @@ found and is dropped unless a citation turns up.
 Stamping order suggested by weight in the paper: Johnson 2017, D'Amore 2021, Kern 2013 (the article), Schorer 2022 (with its correction),
 Dixon 2013 (PHR), Lin 2011, Weiskopf 2013, Parsons 2012, Chan 2010, then the optional rows only if cited.
 
-## Reviewer-read corrections (2026-12-15, second pass of the independent pre-check with full text where free; still NOT the author's stamp)
+## Reviewer-read corrections (2026-12-15, second pass of the pre-check with full text where free; still NOT the author's stamp)
 | key | read | confirmed from the source | correction to the line above |
 |---|---|---|---|
 | Johnson 2017 | full text | CMS178 (urinary catheter removal); two degradation methods; 15 data elements; slopes per 1% quality loss about -1.19 to -1.21 (catheter duration), about -1.00 (birth date, admission type); no FHIR, no HL7 v2, no interoperability layer, no payment modelling | add "single EHR, no interoperability layer, no payment tier" to the comparison sentence |
