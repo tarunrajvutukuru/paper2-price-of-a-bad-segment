@@ -2,7 +2,7 @@
 
 Scope. The injector edits the clean arm A message stream (pkgs/v2/<label>/A) and nothing else. Five core classes from Proposal v1.8 section 5,
 the duplicate class in its two named forms (2026-12-12). Everything below is one rule; the independent reviewer's additions of 2026-12-13 are
-folded in. Severities 1%, 5%, 20% (item 4.1). Seeds: core 1 to 5, holdout 11 and 12 (protocol/seeds.md).
+folded in. Severities 1%, 5%, 20% (item 4.1). Seeds: core 2, 3, 4; apparatus 1 and 99; holdout 11 and 12 (protocol/seeds.md).
 
 ## 1. Classes, injection unit, exact edit (one form each)
 | class | unit | eligible units | exact edit | sub-form |
@@ -48,9 +48,9 @@ the OBX-field classes (null value, code-system swap); timezone and the PID class
 
 ## 8. Run rows (registry Block A)
 ID = class-severity-measure-seed (NV-05-165-s1). Classes: NV null value, CS code-system swap, TZb timezone (receiver zone), DOB missing date of
-birth, MRG wrongful merge, SPL unmerged duplicate. Core: 6 classes x 3 severities x 2 measures x 5 seeds = 180 rows (the proposal's 150 counted
-merge and split as one class; the two forms were separated 2026-12-12). Secondary: TZa (wrong explicit offset) 2 rows at 20%, seed 1, one per
-measure. Negative control 2 rows. Co-occurrence 2 rows at 20%, seed 1. Total before holdout: 186. Holdout: the 6 classes x 3 severities x 2
+birth, MRG wrongful merge, SPL unmerged duplicate. Core: 6 classes x 3 severities x 2 measures x 3 seeds (2, 3, 4) = 108 rows (the proposal's 150 counted
+merge and split as one class with five seeds; the two forms were separated 2026-12-12; seeds fixed at three by the author on 2026-12-14, protocol/seeds.md). Secondary: TZa (wrong explicit offset) 2 rows at 20%, seed 1, one per
+measure. Negative control 2 rows. Co-occurrence 2 rows at 20%, seed 1. Total before holdout: 114. Holdout: the 6 classes x 3 severities x 2
 measures x seeds 11 and 12 on the holdout population = 72 rows. Machine budget is rebuilt from these counts and the measured timings (stage 6).
 
 ## 9. What the injector does not do

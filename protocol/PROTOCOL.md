@@ -126,7 +126,7 @@ Everything below was seen on real runs before the freeze tag. None of it is a st
 - Pilot (2026-12-13): NV at 5%, seed 99, IPP scope; apparatus (timing and end-to-end check).
 - Subset-equals-full check (2026-12-14): every class at 20%, seed 1, bundles compared, nothing scored.
 - Splice gates (2026-12-14): DOB, NEG, SPL, MRG, TZa, TZb at 20%, seed 1, scored on both measures (the counts are in
-  evidence/splice_gates_2026-12-14.md). Seed 1 is therefore an apparatus seed, not a core seed (protocol/seeds.md, amended before the tag).
+  evidence/splice_gates_2026-12-14.md). Seed 1 is therefore an apparatus seed, not a core seed (protocol/seeds.md, amended 2026-12-14: core seeds 2, 3, 4), so no core cell was observed before the tag.
 - Checklist item 9 (2026-12-14): direct vs clean arm and clean arm vs rule-2-only arm through the delta machinery.
 Nothing was run on seeds 11, 12 or the holdout population.
 
