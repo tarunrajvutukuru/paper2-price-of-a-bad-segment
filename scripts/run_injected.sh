@@ -1,14 +1,14 @@
 #!/bin/bash
 # One injected run (stage 5/6): inject -> convert the touched folders -> assemble them (join rule, rules 1 to 3, side channel) -> splice into the
 # clean arm's bundles (symlinks for untouched patients) -> score both measures -> compare with the clean arm -> component deltas with bootstrap.
-# Usage: bash scripts/run_injected.sh LABEL CLS SEVERITY SEED [SCOPE=full|ipp|touched|both] [WORKERS=4] [CLEAN=cm3]
+# Usage: bash scripts/run_injected.sh LABEL CLS SEVERITY SEED [SCOPE=full|ipp|touched|both] [WORKERS=4] [CLEAN=cm4]
 #   SCOPE=ipp scores only the clean arm's IPP patients per measure (allowed for OBX-field classes only: NV, CS; spec section 7).
 #   SCOPE=touched scores the touched closure only and splices the clean arm's per-patient results (scripts/splice_scores.py); allowed for a class
 #   once SCOPE=both (full scoring and spliced scoring of the same row, exact per-patient comparison, scripts/check_splice.py) has passed for it.
 #   Outputs: pkgs/v2inj/LABEL (stream + manifest), pkgs/v2conv/inj_LABEL, pkgs/v2asm/inj_LABEL/{new,run,run_cms165,run_cms122},
 #   results/score_rt_LABEL_<M>.*, results/compare_rt_<CLEAN>_A_<M>_vs_rt_LABEL_<M>.md, results/delta_rt_LABEL_<M>.json, results/raw/run_LABEL.json
 set -euo pipefail; cd "$(dirname "$0")/.."
-LABEL="$1"; CLS="$2"; SEV="$3"; SEED="$4"; SCOPE="${5:-full}"; W="${6:-4}"; CLEAN="${7:-cm3}"
+LABEL="$1"; CLS="$2"; SEV="$3"; SEED="$4"; SCOPE="${5:-full}"; W="${6:-4}"; CLEAN="${7:-cm4}"
 INJ="pkgs/v2inj/$LABEL"; CONV="pkgs/v2conv/inj_$LABEL"; ASM="pkgs/v2asm/inj_$LABEL"; IDX="results/raw/synthea_index.json"
 if [ "$SCOPE" = "ipp" ] && [ "$CLS" != "NV" ] && [ "$CLS" != "CS" ]; then echo "SCOPE=ipp only for NV and CS (spec section 7)"; exit 2; fi
 T0=$(date +%s); rm -rf "$INJ" "$CONV" "$ASM"; mkdir -p "$CONV" "$ASM/new" "$ASM/st0" results/raw
