@@ -47,8 +47,11 @@ def apply(assembled, source, diag):
             src_enc = (r["encounter"].get("reference") or "").split("/")[-1].split(":")[-1]
             if src_enc in enc_by_visit: r["encounter"] = {"reference": "Encounter/" + enc_by_visit[src_enc]}
             else: r.pop("encounter"); enc_dropped += 1
-        for k in ("performer", "requester", "recorder", "asserter", "reasonReference", "basedOn", "partOf", "payor", "context"):
-            r.pop(k, None)  # references to resources the assembled bundle does not carry
+        if isinstance(r.get("requester"), dict) and r["requester"].get("display"):
+            r["requester"] = {"display": r["requester"]["display"]}  # kept as the source's display text only (us-core-21: requester present for an order); no target
+        else: r.pop("requester", None)
+        for k in ("performer", "recorder", "asserter", "reasonReference", "basedOn", "partOf", "payor", "context", "location"):
+            r.pop(k, None)  # references to resources the assembled bundle does not carry (location added 2026-12-14: conditional Location references)
         out.append({"fullUrl": "urn:uuid:" + r["id"], "resource": r}); added[r["resourceType"]] = added.get(r["resourceType"], 0) + 1
     assembled["entry"].extend(out)
     diag["side_channel_added"] = sum(added.values()); diag["side_channel_by_type"] = added; diag["side_channel_encounter_refs_dropped"] = enc_dropped
