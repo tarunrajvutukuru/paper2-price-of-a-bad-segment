@@ -12,7 +12,8 @@ LABEL="$1"; CLS="$2"; SEV="$3"; SEED="$4"; SCOPE="${5:-full}"; W="${6:-4}"; CLEA
 INJ="pkgs/v2inj/$LABEL"; CONV="pkgs/v2conv/inj_$LABEL"; ASM="pkgs/v2asm/inj_$LABEL"; IDX="results/raw/synthea_index.json"
 if [ "$SCOPE" = "ipp" ] && [ "$CLS" != "NV" ] && [ "$CLS" != "CS" ]; then echo "SCOPE=ipp only for NV and CS (spec section 7)"; exit 2; fi
 T0=$(date +%s); rm -rf "$INJ" "$CONV" "$ASM"; mkdir -p "$CONV" "$ASM/new" "$ASM/st0" results/raw
-python3 scripts/inject.py --src "pkgs/v2/$CLEAN/A" --out "$INJ" --cls "$CLS" --severity "$SEV" --seed "$SEED" > "results/raw/inject_$LABEL.json"
+if [ "$CLS" = "CO" ]; then python3 scripts/inject_cooccurrence.py --src "pkgs/v2/$CLEAN/A" --out "$INJ" --severity "$SEV" --seed "$SEED" > "results/raw/inject_$LABEL.json"
+else python3 scripts/inject.py --src "pkgs/v2/$CLEAN/A" --out "$INJ" --cls "$CLS" --severity "$SEV" --seed "$SEED" > "results/raw/inject_$LABEL.json"; fi
 ZONE=$(python3 -c "import json;print(json.load(open('$INJ/run.json'))['zone'])"); TOUCHED=$(python3 -c "import json;print(json.load(open('$INJ/run.json'))['touched_count'])")
 T1=$(date +%s); echo "inject: $((T1-T0))s; touched folders $TOUCHED; zone $ZONE"
 if [ "$CLS" = "TZb" ]; then  # graded receiver zone: sampled messages (zone_wrong.txt) converted under the wrong zone, the rest of the touched folders under the right one

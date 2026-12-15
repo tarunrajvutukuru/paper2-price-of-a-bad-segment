@@ -3,7 +3,7 @@
 # A stream is skipped when results/raw/run_<LABEL>.json exists. Each stream runs scripts/run_injected.sh with the registry's scope on the
 # clean arm cm5; its conversion tree is removed after scoring (bundles kept until the summary is committed). Log: results/raw/core_grid.log.
 # Usage: [DRY=1] bash scripts/run_core_grid.sh [SEEDS="2 3 4"] [TIERS="core secondary control exploratory"] [WORKERS=4]   (DRY=1 prints the queue only)
-#   The co-occurrence stream (CO) is not produced by inject.py yet: it is skipped with a note until scripts/inject_cooccurrence.py exists.
+#   The co-occurrence stream (CO) is produced by scripts/inject_cooccurrence.py (CS then MRG) and scored SCOPE=both per the registry.
 set -uo pipefail; cd "$(dirname "$0")/.."
 SEEDS="${1:-2 3 4}"; TIERS="${2:-core secondary control exploratory}"; W="${3:-4}"; LOG=results/raw/core_grid.log; touch "$LOG"
 python3 - "$SEEDS" "$TIERS" <<'PY' > /tmp/grid_streams.txt
@@ -21,7 +21,6 @@ echo "=== grid start $(date '+%F %T'); streams queued: $(wc -l < /tmp/grid_strea
 while read -r LABEL CLS SEV SEED SCOPE; do
   [ -z "$LABEL" ] && continue
   if [ -e "results/raw/run_${LABEL}.json" ]; then echo "skip $LABEL (done)" | tee -a "$LOG"; continue; fi
-  if [ "$CLS" = "CO" ]; then echo "skip $LABEL (co-occurrence injector not yet written)" | tee -a "$LOG"; continue; fi
   SEVF=$(python3 -c "print(int('$SEV')/100)")
   echo "--- $LABEL $(date '+%T')" | tee -a "$LOG"
   if ! bash scripts/run_injected.sh "$LABEL" "$CLS" "$SEVF" "$SEED" "$SCOPE" "$W" cm5 2>&1 | tee -a "$LOG" | grep -E "inject:|convert:|assemble:|TOTAL rt_${LABEL}_cms1[0-9]+:|includes 0|EXCLUDES 0|score\+compare"; then
