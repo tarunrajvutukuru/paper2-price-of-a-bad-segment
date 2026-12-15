@@ -4,7 +4,7 @@ Scope. The clean arm carries the source record through HL7 v2 messages, the pinn
 and a receiver that applies the conventions below, in this order, to every patient. Every convention is deterministic, applied identically
 to the clean and defective arms, invertible (scripts/invert_normalization.py restores the converter output), and counted. None infers a
 clinical fact; each represents, in the form the measure engine reads, information the message already carries. Counts are from the clean arm
-(cm3: 22,481 records, 513,875 messages, results/raw/assemble_cm3_A.jsonl) unless stated.
+(cm5: 22,481 records, 513,875 messages, results/raw/assemble_cm5_A.jsonl) unless stated.
 
 ## 0. Identity (join rule, stage 0)
 What the standard and converter do: each message yields its own Patient resource carrying the PID-3 identifier; an ADT A40 yields a Patient
@@ -26,7 +26,7 @@ Why: the measures count encounters and read their periods; a feed that re-sends 
 The converter likewise yields one Organization (the sending facility) per message, identical apart from its per-message meta; the receiver
 keeps the first per identifier.
 Count: 513,875 Encounters delivered, 190,920 collapsed, 322,955 kept. Kept and collapsed Encounters agree on period and type for every
-collapse (acceptance checklist item 7, 0 disagreements). Organizations collapsed: from results/raw/assemble_cm5_A.jsonl (2026-12-15).
+collapse (acceptance checklist item 7, 0 disagreements). Organizations: 513,875 delivered, 491,394 collapsed, 22,481 kept (one per patient bundle).
 
 ## 2. Blood-pressure panel (rule 1)
 What the standard and converter do: the converter maps each OBX to one Observation (systolic and diastolic as two results); the US Core
