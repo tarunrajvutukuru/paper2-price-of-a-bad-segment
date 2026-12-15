@@ -157,9 +157,19 @@ Design that follows:
 - Detectability is differential: a defective bundle is "caught at level L" when it carries at least one error (severity error or fatal) at L
   that its clean counterpart does not carry, issues compared by message text and element path with converter-minted ids masked. The
   converter-origin errors common to both cancel. Warnings are reported but do not count as caught.
-- Per class at 20% (core seed 2), the validation set is a fixed random sample of defective bundles with their clean counterparts (size to be
-  fixed before the tag with the reviewer; the proposal's "every defective bundle" would be about 33,000 bundles x 2 x 3 levels at 1 s each,
-  about 55 h, against about 10 h for 300 per class), sampled with seed 20261208 from the touched closure. The report per class: share caught at
-  each level, first level at which it is caught, and the cross-tabulation against "moves the score by one decile or more" from the grid.
-- Positive control before the runs: one hand-made defect that must be caught at level 1 (a malformed date) and one that must be caught only
-  at level 3 (a QI-Core must-support element removed), each verified once.
+- Prespecified reduction (2026-12-14, reviewer agreed): the proposal's "every defective bundle at 20%" is about 33,000 bundles, with their
+  clean counterparts, at three levels, about 55 h at 1 s per bundle. Instead, per class at 20% on core seed 2, a fixed random sample of 300
+  defective bundles with their clean counterparts, drawn with seed 20261208 from the touched identity-group closure, stratified by measure for
+  the OBX-field classes (150 from each measure's IPP subset) so both measures are represented; the sampled ids are written to the registry
+  before any validation run. H4's criterion is categorical (a class is caught at a level or it is not); 300 bundles bound a zero at under 1%
+  and a 50% rate at about plus or minus 6 points. The report per class: share caught at each level, first level at which it is caught, and
+  the cross-tabulation against "moves the score by one decile or more" from the grid.
+- Controls before the runs: two positive controls, one hand-made defect that must be caught at level 1 (a malformed date) and one caught only
+  at level 3 (a QI-Core must-support element removed), each verified once; and one negative control, 300 clean bundles validated against
+  themselves at every level, whose differential must be zero, so that the method is shown to produce nothing on nothing.
+- Validator errors common to every clean bundle are a result row in their own right, split by origin: converter-origin (the converter's
+  extensions and fullUrl form) is the finding, that the clean round trip through this converter is not valid FHIR by the official validator and
+  scores identically to the source; assembler-origin errors (the receiver's and side channel's own forms) are changed before the tag where cheap,
+  the negative control rerun, and otherwise reported separately as apparatus, never folded into the converter's count. Origin is assigned by
+  test: an error kind present when the raw per-message converter output is validated is the converter's; one that appears only after assembly
+  is the receiver's (evidence/validator_error_origins_2026-12-14.md).
