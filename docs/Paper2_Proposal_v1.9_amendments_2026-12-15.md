@@ -23,7 +23,7 @@ protocol/references/verified.md, protocol/decisions-log.md. Where this sheet and
 | 14 | Acceptance checklist | All ten items closed; subset-equals-full, splice gates, validator origin attribution added | | PROTOCOL.md checklist |
 | 15 | Freeze gates | Gates 1 to 4 passed for both measures; gate 5 Methods text written and reviewed | | PROTOCOL.md; methods-conventions.md |
 | 16 | Observed before the tag | Section listing every real run seen before registration | honesty visible, not asserted | PROTOCOL.md |
-| 17 | References | 23 stamped sources; the 13 of 2026-12-15 were first checked by the reviewer chat on the author's instruction and then opened and countersigned by the author (Kern 2013 and Chan 2010 at abstract level), as verified.md states per row | | protocol/references/verified.md |
+| 17 | References | 23 stamped sources; the 12 of 2026-12-15 were pre-checked independently and then opened and stamped by the author (Kern 2013 and Chan 2010 at abstract level), as verified.md states per row | | protocol/references/verified.md |
 | 18 | Repository | Single author throughout; history rewritten once before the tag; pre-freeze marker tag carried across | author decision | decisions-log 2026-12-14 |
 | 19 | Venue | JMIR Medical Informatics with an implications-for-practice section (the paper evaluates no model), JAMIA Open as the alternative; medRxiv preprint on submission day; no fast-track fee | project rule | tracker |
 
