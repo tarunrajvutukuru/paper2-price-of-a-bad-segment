@@ -17,12 +17,12 @@ Git conventions: one commit per step; no amend; no force-push; tags are never mo
 | HL7 v2 to FHIR converter | LinuxForHealth hl7v2-fhir-converter 1.0.19 (bundles HAPI 2.3: hapi-base, hapi-structures-v26, read from the jar 2026-12-08; parses every message with the 2.6 canonical model); ZoneId set explicitly America/New_York | Pinned |
 | FHIR version | 4.0.1 (declared by both dQM packages) | Pinned, evidence/profile_versions_2026-12-06.txt |
 | QI-Core | 6.0.0 (declared by both dQM packages); QICoreCommon 4.0.000 | Pinned, same evidence |
-| US Core | version QI-Core 6.0.0 depends on | OPEN: read from the QI-Core 6.0.0 IG and stamp |
+| US Core | 6.1.0 (the version QI-Core 6.0.0 depends on; H4 middle level) | stamped 2026-12-13 (QI-Core 6.0.0 IG dependency list) |
 | Measure packages | CMS2FHIR-v1.0.000, CMS165FHIR-v1.0.000 (ONC CQM-8399 draft) | Pinned |
 | VSAC value-set release | manifest ecqm-fhir-update-2025 (canonical http://cts.nlm.nih.gov/fhir/Library/ecqm-fhir-update-2025), applied to every $expand for both measures by scripts/build_bundle.py | Pinned 2026-12-07: CMS2 36/36 under it; ecqm-update-2025-05-08 and ecqm-update-2026-05-14 also 36/36 (evidence/testcases_cms2_*_2026-12-07.txt) |
 | fqm-execution | 1.8.6 (Homebrew, /opt/homebrew/bin) on Node v26.13.1, default profile trust ON; input bundles carry meta.profile set by stage 4c (scripts/tag_profiles.py, fixed content table). Measurement period evaluated by the engine in UTC (verified 2026-12-08: first half ends 2026-07-01T00:00:00+00:00) | Pinned 2026-12-07; CMS2 36/36 and CMS165 deck 16/16 with profile trust on. --trust-meta-profile false WITHDRAWN 2026-12-07: on realistic records it counts every Observation as a BP reading (evidence/synthea_pin_2026-12-07.txt) |
 | Synthea | synthetichealth/synthea commit d9d07a6eef91ee5144293b42ab64224d84d124f8 (Paper 1 build), jar sha256 in evidence/synthea_pin_2026-12-07.txt; population seed 20261207, clinician seed 20261207, reference date 2026-12-31, Virginia, FHIR only, 3-year history, scripts/gen_population.sh | Pinned 2026-12-07 |
-| HL7 FHIR validator | version and IG packages for base R4, US Core, QI-Core 6.0.0 | OPEN: item 4.5 |
+| HL7 FHIR validator | validator_cli 7.0.10 (built 2026-12-09, sha256 ffbde7e60e6a949a...), R4 4.0.1, hl7.fhir.us.core#6.1.0, hl7.fhir.us.qicore#6.0.0, terminology server off | pinned 2026-12-14 (evidence/validator_integration_2026-12-14.md) |
 
 ## Stage 4b: profile normalization (decided 2026-12-07, pre-freeze; evidence/converter_structure_2026-12-07.txt)
 Rule: repair representation of a fact the message carried; never infer a fact the message did not carry. Applied identically to every arm; each rule reports counts per condition as a diagnostic.
@@ -56,7 +56,7 @@ Expectation is written before each test runs. Nothing is inferred from a sample 
 7. Encounter dedupe correctness: kept and dropped Encounter agree on period and type for every merge.
 8. Deceased patients: patient-level check that the engine admits no 2026 denominator entry for patients who died before the period.
 9. Per-component delta machinery exercised on direct vs arm A as if arm A were a defect condition; only the procedure-based exclusion row may be non-zero. PASSED 2026-12-14 (evidence/checklist_item9_delta_controls_2026-12-14.md: identical arms exact zeros on both measures; the rule-2-only structural arm moves DENEX -121 and NUM +85 only).
-10. Second measure (CMS2) through the same chain as far as the minimal generator supports it.
+10. Second measure (CMS2) through the same chain as far as the minimal generator supports it. CLOSED 2026-12-15: CMS2 was replaced by CMS122 (2026-12-10), which went through the full chain and passed gate 1 (2026-12-13) and the re-implementation gate; the item's purpose (a second measure end to end) is met by CMS122.
 Status 2026-12-08: items 1, 3, 4, 5, 6, 7, 8 passed at full scale (evidence/acceptance_checklist_status_2026-12-08.txt); item 4 after a design change (rule 1 retains components, panel hasMember, exact inverse); item 6 under the stated repeated-hour rule; item 5 strict = HAPI 2.3 default validation (structure and data-type syntax; not calendar validity or table membership); 2, 9 wait for the injector and delta code; 10 in session 6.
 
 ### Item 4.1, severity ladder (author decision 2026-12-10)

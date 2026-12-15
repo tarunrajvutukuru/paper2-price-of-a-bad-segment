@@ -4,7 +4,7 @@
 One injected stream = one class x one severity x one seed on the core clean arm (cm5, 22,481 records, 513,875 messages; cm3 re-assembled twice on 2026-12-15 after the receiver changes, identical in scoring each time: evidence/cm4_clean_arm_2026-12-15.md, evidence/cm5_clean_arm_2026-12-15.md). Each stream is scored
 on both measures, so one stream yields two registry rows. Script: scripts/run_injected.sh LABEL CLS SEV SEED SCOPE [WORKERS] cm5. Label = <CLS><sev>s<seed>
 (NV05s1). Every run writes results/raw/run_<LABEL>.json (timings, units, zone), results/score_rt_<LABEL>_<M>.{json,md},
-results/compare_rt_cm3_A_<M>_vs_rt_<LABEL>_<M>.md and results/delta_rt_<LABEL>_<M>.json (component deltas with intervals, seed 20261208, B = 2000).
+results/compare_rt_cm5_A_<M>_vs_rt_<LABEL>_<M>.md and results/delta_rt_<LABEL>_<M>.json (component deltas with intervals, seed 20261208, B = 2000).
 Raw MeasureReports are hashed and removed (retention rule); kept with --keep-raw for the holdout only.
 
 ## 2. Scope per class (what is converted, assembled and scored)
