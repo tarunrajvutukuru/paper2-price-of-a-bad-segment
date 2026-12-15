@@ -1,0 +1,282 @@
+{
+  "resourceType": "Bundle",
+  "id": "1797203103504409000.ff6006fb-9080-46df-ab1f-ad2deea75503",
+  "meta": {
+    "lastUpdated": "2026-12-13T18:05:03.504-05:00"
+  },
+  "type": "collection",
+  "entry": [ {
+    "fullUrl": "Condition/1797203103513634000.1ecaa02f-edd5-4d2a-b9fb-6523a14946f4",
+    "resource": {
+      "resourceType": "Condition",
+      "id": "1797203103513634000.1ecaa02f-edd5-4d2a-b9fb-6523a14946f4",
+      "meta": {
+        "extension": [ {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-timestamp",
+          "valueDateTime": "2026-12-13T18:05:03-05:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-trigger",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0003",
+              "code": "PC1"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-type",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0076",
+              "code": "PPR"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-timestamp",
+          "valueDateTime": "2013-04-21T12:10:01-04:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-id",
+          "valueString": "PPR-f8ec1799"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-data-model-version",
+          "valueString": "2.8"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-client-id",
+          "valueString": "SYNTH"
+        } ]
+      },
+      "identifier": [ {
+        "type": {
+          "coding": [ {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+            "code": "VN",
+            "display": "Visit number"
+          } ]
+        },
+        "system": "urn:id:CLINIC",
+        "value": "f8ec1799-299f-14fa-2ef4-ae80732c6c0e"
+      }, {
+        "system": "urn:id:extID",
+        "value": "f8ec1799-299f-14fa-ed00-95b5fd28d849"
+      } ],
+      "clinicalStatus": {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+          "code": "active",
+          "display": "Active"
+        } ]
+      },
+      "verificationStatus": {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+          "code": "confirmed",
+          "display": "Confirmed"
+        } ]
+      },
+      "category": [ {
+        "coding": [ {
+          "system": "http://terminology.hl7.org/CodeSystem/condition-category",
+          "code": "problem-list-item",
+          "display": "Problem List Item"
+        } ],
+        "text": "Problem List Item"
+      } ],
+      "code": {
+        "coding": [ {
+          "system": "urn:id:SNOMED",
+          "code": "162864005",
+          "display": "Body mass index 30+ - obesity (finding)"
+        } ],
+        "text": "Body mass index 30+ - obesity (finding)"
+      },
+      "subject": {
+        "reference": "Patient/1797203103506804000.bb866c4b-1bce-4267-a7e1-a72d5a6161b8"
+      },
+      "encounter": {
+        "reference": "Encounter/1797203103509054000.fd68cfcc-0c89-4678-bcf4-d2af56d25f53"
+      },
+      "onsetDateTime": "2013-04-21T12:10:01-04:00",
+      "recordedDate": "2013-04-21T12:10:01-04:00"
+    }
+  }, {
+    "fullUrl": "Patient/1797203103506804000.bb866c4b-1bce-4267-a7e1-a72d5a6161b8",
+    "resource": {
+      "resourceType": "Patient",
+      "id": "1797203103506804000.bb866c4b-1bce-4267-a7e1-a72d5a6161b8",
+      "meta": {
+        "extension": [ {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-timestamp",
+          "valueDateTime": "2026-12-13T18:05:03-05:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-trigger",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0003",
+              "code": "PC1"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-type",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0076",
+              "code": "PPR"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-timestamp",
+          "valueDateTime": "2013-04-21T12:10:01-04:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-id",
+          "valueString": "PPR-f8ec1799"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-data-model-version",
+          "valueString": "2.8"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-client-id",
+          "valueString": "SYNTH"
+        } ]
+      },
+      "identifier": [ {
+        "type": {
+          "coding": [ {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+            "code": "MR",
+            "display": "Medical record number"
+          } ]
+        },
+        "system": "urn:id:CLINIC",
+        "value": "f8ec1799-299f-14fa-1154-0999f45b3536"
+      } ],
+      "name": [ {
+        "text": "Billy698 Curtis94 Wisoky380",
+        "family": "Wisoky380",
+        "given": [ "Billy698 Curtis94" ]
+      } ],
+      "gender": "male",
+      "birthDate": "1976-02-01"
+    }
+  }, {
+    "fullUrl": "Encounter/1797203103509054000.fd68cfcc-0c89-4678-bcf4-d2af56d25f53",
+    "resource": {
+      "resourceType": "Encounter",
+      "id": "1797203103509054000.fd68cfcc-0c89-4678-bcf4-d2af56d25f53",
+      "meta": {
+        "extension": [ {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-timestamp",
+          "valueDateTime": "2026-12-13T18:05:03-05:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-trigger",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0003",
+              "code": "PC1"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-type",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0076",
+              "code": "PPR"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-timestamp",
+          "valueDateTime": "2013-04-21T12:10:01-04:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-id",
+          "valueString": "PPR-f8ec1799"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-data-model-version",
+          "valueString": "2.8"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-client-id",
+          "valueString": "SYNTH"
+        } ]
+      },
+      "identifier": [ {
+        "type": {
+          "coding": [ {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+            "code": "VN",
+            "display": "Visit number"
+          } ]
+        },
+        "system": "urn:id:CLINIC",
+        "value": "f8ec1799-299f-14fa-2ef4-ae80732c6c0e"
+      } ],
+      "status": "finished",
+      "class": {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code": "AMB",
+        "display": "ambulatory"
+      },
+      "type": [ {
+        "coding": [ {
+          "code": "162673000"
+        } ]
+      } ],
+      "subject": {
+        "reference": "Patient/1797203103506804000.bb866c4b-1bce-4267-a7e1-a72d5a6161b8"
+      },
+      "period": {
+        "start": "2013-04-21T12:10:01-04:00",
+        "end": "2013-04-21T12:49:11-04:00"
+      },
+      "length": {
+        "value": 39,
+        "unit": "minutes",
+        "system": "http://unitsofmeasure.org",
+        "code": "min"
+      },
+      "serviceProvider": {
+        "reference": "Organization/clinic"
+      }
+    }
+  }, {
+    "fullUrl": "Organization/clinic",
+    "resource": {
+      "resourceType": "Organization",
+      "id": "clinic",
+      "meta": {
+        "extension": [ {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-timestamp",
+          "valueDateTime": "2026-12-13T18:05:03-05:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-trigger",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0003",
+              "code": "PC1"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-type",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0076",
+              "code": "PPR"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-timestamp",
+          "valueDateTime": "2013-04-21T12:10:01-04:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-id",
+          "valueString": "PPR-f8ec1799"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-data-model-version",
+          "valueString": "2.8"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-client-id",
+          "valueString": "SYNTH"
+        } ]
+      },
+      "identifier": [ {
+        "system": "urn:id:extID",
+        "value": "CLINIC"
+      } ],
+      "name": "CLINIC"
+    }
+  } ]
+}

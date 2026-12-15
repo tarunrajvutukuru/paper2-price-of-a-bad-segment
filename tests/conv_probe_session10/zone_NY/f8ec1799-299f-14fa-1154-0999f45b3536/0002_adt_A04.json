@@ -1,0 +1,190 @@
+{
+  "resourceType": "Bundle",
+  "id": "1797203108681247000.fc5bf92e-1537-4f73-b4c6-b83119aac78b",
+  "meta": {
+    "lastUpdated": "2026-12-13T18:05:08.681-05:00"
+  },
+  "type": "collection",
+  "entry": [ {
+    "fullUrl": "Patient/1797203108683351000.55d16ad5-44bc-40dd-8eb9-3ae4bb7f6742",
+    "resource": {
+      "resourceType": "Patient",
+      "id": "1797203108683351000.55d16ad5-44bc-40dd-8eb9-3ae4bb7f6742",
+      "meta": {
+        "extension": [ {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-timestamp",
+          "valueDateTime": "2026-12-13T18:05:08-05:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-trigger",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0003",
+              "code": "A04"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-type",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0076",
+              "code": "ADT"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-timestamp",
+          "valueDateTime": "2026-01-04T11:10:01-05:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-id",
+          "valueString": "ADT-f8ec1799"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-data-model-version",
+          "valueString": "2.8"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-client-id",
+          "valueString": "SYNTH"
+        } ]
+      },
+      "identifier": [ {
+        "type": {
+          "coding": [ {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+            "code": "MR",
+            "display": "Medical record number"
+          } ]
+        },
+        "system": "urn:id:CLINIC",
+        "value": "f8ec1799-299f-14fa-1154-0999f45b3536"
+      } ],
+      "name": [ {
+        "text": "Billy698 Curtis94 Wisoky380",
+        "family": "Wisoky380",
+        "given": [ "Billy698 Curtis94" ]
+      } ],
+      "gender": "male",
+      "birthDate": "1976-02-01"
+    }
+  }, {
+    "fullUrl": "Encounter/1797203108685314000.00b29d9d-2e17-4ff9-94c6-5a5b8c8f0acc",
+    "resource": {
+      "resourceType": "Encounter",
+      "id": "1797203108685314000.00b29d9d-2e17-4ff9-94c6-5a5b8c8f0acc",
+      "meta": {
+        "extension": [ {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-timestamp",
+          "valueDateTime": "2026-12-13T18:05:08-05:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-trigger",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0003",
+              "code": "A04"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-type",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0076",
+              "code": "ADT"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-timestamp",
+          "valueDateTime": "2026-01-04T11:10:01-05:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-id",
+          "valueString": "ADT-f8ec1799"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-data-model-version",
+          "valueString": "2.8"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-client-id",
+          "valueString": "SYNTH"
+        } ]
+      },
+      "identifier": [ {
+        "type": {
+          "coding": [ {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+            "code": "VN",
+            "display": "Visit number"
+          } ]
+        },
+        "system": "urn:id:CLINIC",
+        "value": "f8ec1799-299f-14fa-6b1c-dab0d202b842"
+      } ],
+      "status": "finished",
+      "class": {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code": "AMB",
+        "display": "ambulatory"
+      },
+      "type": [ {
+        "coding": [ {
+          "code": "448337001"
+        } ]
+      } ],
+      "subject": {
+        "reference": "Patient/1797203108683351000.55d16ad5-44bc-40dd-8eb9-3ae4bb7f6742"
+      },
+      "period": {
+        "start": "2026-01-04T11:10:01-05:00",
+        "end": "2026-01-04T11:25:01-05:00"
+      },
+      "length": {
+        "value": 15,
+        "unit": "minutes",
+        "system": "http://unitsofmeasure.org",
+        "code": "min"
+      },
+      "serviceProvider": {
+        "reference": "Organization/clinic"
+      }
+    }
+  }, {
+    "fullUrl": "Organization/clinic",
+    "resource": {
+      "resourceType": "Organization",
+      "id": "clinic",
+      "meta": {
+        "extension": [ {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-timestamp",
+          "valueDateTime": "2026-12-13T18:05:08-05:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-trigger",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0003",
+              "code": "A04"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-type",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0076",
+              "code": "ADT"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-timestamp",
+          "valueDateTime": "2026-01-04T11:10:01-05:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-id",
+          "valueString": "ADT-f8ec1799"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-data-model-version",
+          "valueString": "2.8"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-client-id",
+          "valueString": "SYNTH"
+        } ]
+      },
+      "identifier": [ {
+        "system": "urn:id:extID",
+        "value": "CLINIC"
+      } ],
+      "name": "CLINIC"
+    }
+  } ]
+}

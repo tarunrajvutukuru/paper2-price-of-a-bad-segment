@@ -1,0 +1,455 @@
+{
+  "resourceType": "Bundle",
+  "id": "1797203111510090000.1c8e6634-06cf-448c-824d-278a6c50d30e",
+  "meta": {
+    "lastUpdated": "2026-12-13T18:05:11.510-05:00"
+  },
+  "type": "collection",
+  "entry": [ {
+    "fullUrl": "Observation/1797203111514211000.b99d3d6f-177b-4762-bd31-5c156e887ffd",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "1797203111514211000.b99d3d6f-177b-4762-bd31-5c156e887ffd",
+      "meta": {
+        "extension": [ {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-timestamp",
+          "valueDateTime": "2026-12-13T18:05:11-08:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-trigger",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0003",
+              "code": "R01"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-type",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0076",
+              "code": "ORU"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-timestamp",
+          "valueDateTime": "2026-01-06T11:10:01-08:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-id",
+          "valueString": "ORU-f8ec1799"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-data-model-version",
+          "valueString": "2.8"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-client-id",
+          "valueString": "SYNTH"
+        } ]
+      },
+      "identifier": [ {
+        "system": "urn:id:extID",
+        "value": "20260106111001-8480-6-LN"
+      } ],
+      "status": "final",
+      "code": {
+        "coding": [ {
+          "system": "http://loinc.org",
+          "code": "8480-6",
+          "display": "Systolic blood pressure"
+        } ],
+        "text": "Systolic blood pressure"
+      },
+      "subject": {
+        "reference": "Patient/1797203111511337000.4e75c7a2-7df5-47ed-9a9f-2535abb2f356"
+      },
+      "encounter": {
+        "reference": "Encounter/1797203111512457000.0509f9c9-6762-471e-8a37-3c76c67d3177"
+      },
+      "effectiveDateTime": "2026-01-06T11:10:01-08:00",
+      "valueQuantity": {
+        "value": 118.0,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+      }
+    }
+  }, {
+    "fullUrl": "Observation/1797203111515425000.d6462ed6-dd0d-45f0-aac0-021a78425676",
+    "resource": {
+      "resourceType": "Observation",
+      "id": "1797203111515425000.d6462ed6-dd0d-45f0-aac0-021a78425676",
+      "meta": {
+        "extension": [ {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-timestamp",
+          "valueDateTime": "2026-12-13T18:05:11-08:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-trigger",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0003",
+              "code": "R01"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-type",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0076",
+              "code": "ORU"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-timestamp",
+          "valueDateTime": "2026-01-06T11:10:01-08:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-id",
+          "valueString": "ORU-f8ec1799"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-data-model-version",
+          "valueString": "2.8"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-client-id",
+          "valueString": "SYNTH"
+        } ]
+      },
+      "identifier": [ {
+        "system": "urn:id:extID",
+        "value": "20260106111001-8462-4-LN"
+      } ],
+      "status": "final",
+      "code": {
+        "coding": [ {
+          "system": "http://loinc.org",
+          "code": "8462-4",
+          "display": "Diastolic blood pressure"
+        } ],
+        "text": "Diastolic blood pressure"
+      },
+      "subject": {
+        "reference": "Patient/1797203111511337000.4e75c7a2-7df5-47ed-9a9f-2535abb2f356"
+      },
+      "encounter": {
+        "reference": "Encounter/1797203111512457000.0509f9c9-6762-471e-8a37-3c76c67d3177"
+      },
+      "effectiveDateTime": "2026-01-06T11:10:01-08:00",
+      "valueQuantity": {
+        "value": 61.0,
+        "unit": "mm[Hg]",
+        "system": "http://unitsofmeasure.org",
+        "code": "mm[Hg]"
+      }
+    }
+  }, {
+    "fullUrl": "DiagnosticReport/1797203111517601000.a17e378d-fa6e-48cf-a679-a0b9ff09f584",
+    "resource": {
+      "resourceType": "DiagnosticReport",
+      "id": "1797203111517601000.a17e378d-fa6e-48cf-a679-a0b9ff09f584",
+      "meta": {
+        "extension": [ {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-timestamp",
+          "valueDateTime": "2026-12-13T18:05:11-08:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-trigger",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0003",
+              "code": "R01"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-type",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0076",
+              "code": "ORU"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-timestamp",
+          "valueDateTime": "2026-01-06T11:10:01-08:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-id",
+          "valueString": "ORU-f8ec1799"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-data-model-version",
+          "valueString": "2.8"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-client-id",
+          "valueString": "SYNTH"
+        } ]
+      },
+      "identifier": [ {
+        "system": "urn:id:extID",
+        "value": "20260106111001"
+      } ],
+      "basedOn": [ {
+        "reference": "ServiceRequest/1797203111518329000.c3d20ee9-05a3-4950-a6b3-0d27ac14020e"
+      } ],
+      "status": "unknown",
+      "code": {
+        "coding": [ {
+          "system": "http://loinc.org",
+          "code": "85354-9",
+          "display": "Blood pressure panel"
+        } ],
+        "text": "Blood pressure panel"
+      },
+      "subject": {
+        "reference": "Patient/1797203111511337000.4e75c7a2-7df5-47ed-9a9f-2535abb2f356"
+      },
+      "encounter": {
+        "reference": "Encounter/1797203111512457000.0509f9c9-6762-471e-8a37-3c76c67d3177"
+      },
+      "effectiveDateTime": "2026-01-06T11:10:01-08:00",
+      "result": [ {
+        "reference": "Observation/1797203111514211000.b99d3d6f-177b-4762-bd31-5c156e887ffd"
+      }, {
+        "reference": "Observation/1797203111515425000.d6462ed6-dd0d-45f0-aac0-021a78425676"
+      } ]
+    }
+  }, {
+    "fullUrl": "ServiceRequest/1797203111518329000.c3d20ee9-05a3-4950-a6b3-0d27ac14020e",
+    "resource": {
+      "resourceType": "ServiceRequest",
+      "id": "1797203111518329000.c3d20ee9-05a3-4950-a6b3-0d27ac14020e",
+      "meta": {
+        "extension": [ {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-timestamp",
+          "valueDateTime": "2026-12-13T18:05:11-08:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-trigger",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0003",
+              "code": "R01"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-type",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0076",
+              "code": "ORU"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-timestamp",
+          "valueDateTime": "2026-01-06T11:10:01-08:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-id",
+          "valueString": "ORU-f8ec1799"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-data-model-version",
+          "valueString": "2.8"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-client-id",
+          "valueString": "SYNTH"
+        } ]
+      },
+      "identifier": [ {
+        "type": {
+          "coding": [ {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+            "code": "VN",
+            "display": "Visit number"
+          } ]
+        },
+        "system": "urn:id:CLINIC",
+        "value": "f8ec1799-299f-14fa-f430-ca6bca6a7035"
+      } ],
+      "status": "unknown",
+      "intent": "order",
+      "code": {
+        "coding": [ {
+          "system": "http://loinc.org",
+          "code": "85354-9",
+          "display": "Blood pressure panel"
+        } ],
+        "text": "Blood pressure panel"
+      },
+      "subject": {
+        "reference": "Patient/1797203111511337000.4e75c7a2-7df5-47ed-9a9f-2535abb2f356"
+      },
+      "occurrenceDateTime": "2026-01-06T11:10:01-08:00"
+    }
+  }, {
+    "fullUrl": "Patient/1797203111511337000.4e75c7a2-7df5-47ed-9a9f-2535abb2f356",
+    "resource": {
+      "resourceType": "Patient",
+      "id": "1797203111511337000.4e75c7a2-7df5-47ed-9a9f-2535abb2f356",
+      "meta": {
+        "extension": [ {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-timestamp",
+          "valueDateTime": "2026-12-13T18:05:11-08:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-trigger",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0003",
+              "code": "R01"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-type",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0076",
+              "code": "ORU"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-timestamp",
+          "valueDateTime": "2026-01-06T11:10:01-08:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-id",
+          "valueString": "ORU-f8ec1799"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-data-model-version",
+          "valueString": "2.8"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-client-id",
+          "valueString": "SYNTH"
+        } ]
+      },
+      "identifier": [ {
+        "type": {
+          "coding": [ {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+            "code": "MR",
+            "display": "Medical record number"
+          } ]
+        },
+        "system": "urn:id:CLINIC",
+        "value": "f8ec1799-299f-14fa-1154-0999f45b3536"
+      } ],
+      "name": [ {
+        "text": "Billy698 Curtis94 Wisoky380",
+        "family": "Wisoky380",
+        "given": [ "Billy698 Curtis94" ]
+      } ],
+      "gender": "male",
+      "birthDate": "1976-02-01"
+    }
+  }, {
+    "fullUrl": "Encounter/1797203111512457000.0509f9c9-6762-471e-8a37-3c76c67d3177",
+    "resource": {
+      "resourceType": "Encounter",
+      "id": "1797203111512457000.0509f9c9-6762-471e-8a37-3c76c67d3177",
+      "meta": {
+        "extension": [ {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-timestamp",
+          "valueDateTime": "2026-12-13T18:05:11-08:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-trigger",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0003",
+              "code": "R01"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-type",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0076",
+              "code": "ORU"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-timestamp",
+          "valueDateTime": "2026-01-06T11:10:01-08:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-id",
+          "valueString": "ORU-f8ec1799"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-data-model-version",
+          "valueString": "2.8"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-client-id",
+          "valueString": "SYNTH"
+        } ]
+      },
+      "identifier": [ {
+        "type": {
+          "coding": [ {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+            "code": "VN",
+            "display": "Visit number"
+          } ]
+        },
+        "system": "urn:id:CLINIC",
+        "value": "f8ec1799-299f-14fa-f430-ca6bca6a7035"
+      } ],
+      "status": "finished",
+      "class": {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "code": "AMB",
+        "display": "ambulatory"
+      },
+      "type": [ {
+        "coding": [ {
+          "code": "448337001"
+        } ]
+      } ],
+      "subject": {
+        "reference": "Patient/1797203111511337000.4e75c7a2-7df5-47ed-9a9f-2535abb2f356"
+      },
+      "period": {
+        "start": "2026-01-06T11:10:01-08:00",
+        "end": "2026-01-06T11:25:01-08:00"
+      },
+      "length": {
+        "value": 15,
+        "unit": "minutes",
+        "system": "http://unitsofmeasure.org",
+        "code": "min"
+      },
+      "serviceProvider": {
+        "reference": "Organization/clinic"
+      }
+    }
+  }, {
+    "fullUrl": "Organization/clinic",
+    "resource": {
+      "resourceType": "Organization",
+      "id": "clinic",
+      "meta": {
+        "extension": [ {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-timestamp",
+          "valueDateTime": "2026-12-13T18:05:11-08:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-trigger",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0003",
+              "code": "R01"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-type",
+          "valueCodeableConcept": {
+            "coding": [ {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0076",
+              "code": "ORU"
+            } ]
+          }
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-event-timestamp",
+          "valueDateTime": "2026-01-06T11:10:01-08:00"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-record-id",
+          "valueString": "ORU-f8ec1799"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/source-data-model-version",
+          "valueString": "2.8"
+        }, {
+          "url": "http://ibm.com/fhir/cdm/StructureDefinition/process-client-id",
+          "valueString": "SYNTH"
+        } ]
+      },
+      "identifier": [ {
+        "system": "urn:id:extID",
+        "value": "CLINIC"
+      } ],
+      "name": "CLINIC"
+    }
+  } ]
+}

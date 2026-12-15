@@ -1,0 +1,43 @@
+{
+ "ref": "direct_cms165_all",
+ "test": "dry_null_s05_seed1",
+ "clusters": 22481,
+ "B": 500,
+ "seed": 20261208,
+ "ref_totals": [
+  2513,
+  245,
+  1470
+ ],
+ "test_totals": [
+  2513,
+  245,
+  1405
+ ],
+ "deltas": {
+  "DEN": {
+   "delta": 0,
+   "lo": 0,
+   "hi": 0,
+   "excludes_zero": false
+  },
+  "DENEX": {
+   "delta": 0,
+   "lo": 0,
+   "hi": 0,
+   "excludes_zero": false
+  },
+  "NUM": {
+   "delta": -65,
+   "lo": -82,
+   "hi": -50,
+   "excludes_zero": true
+  },
+  "rate_pp": {
+   "delta": -2.865961199294531,
+   "lo": -3.637938501515814,
+   "hi": -2.208201892744477,
+   "excludes_zero": true
+  }
+ }
+}

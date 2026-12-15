@@ -23,3 +23,7 @@ tools/v2fhir/target/
 tools/v2fhir/dependency-reduced-pom.xml
 tools/validator/*.jar
 tools/validator/out/
+tests/join_proofs/asm/
+tests/join_proofs/conv/
+tests/join_proofs/st0/
+scripts/*.pre_joinrule_*

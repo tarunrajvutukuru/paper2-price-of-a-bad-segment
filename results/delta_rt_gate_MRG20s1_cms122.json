@@ -1,0 +1,43 @@
+{
+ "ref": "rt_cm3_A_cms122",
+ "test": "rt_gate_MRG20s1_cms122",
+ "clusters": 22481,
+ "B": 2000,
+ "seed": 20261208,
+ "ref_totals": [
+  1433,
+  34,
+  343
+ ],
+ "test_totals": [
+  1439,
+  44,
+  307
+ ],
+ "deltas": {
+  "DEN": {
+   "delta": 6,
+   "lo": -27,
+   "hi": 37,
+   "excludes_zero": false
+  },
+  "DENEX": {
+   "delta": 10,
+   "lo": 2,
+   "hi": 18,
+   "excludes_zero": true
+  },
+  "NUM": {
+   "delta": -36,
+   "lo": -51,
+   "hi": -22,
+   "excludes_zero": true
+  },
+  "rate_pp": {
+   "delta": -2.51034405015359,
+   "lo": -3.516708697873891,
+   "hi": -1.5223770742525067,
+   "excludes_zero": true
+  }
+ }
+}

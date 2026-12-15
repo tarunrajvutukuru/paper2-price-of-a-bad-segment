@@ -1,0 +1,43 @@
+{
+ "ref": "rt_cm3_A_cms165",
+ "test": "rt_gate_SPL20s1_cms165",
+ "clusters": 22481,
+ "B": 2000,
+ "seed": 20261208,
+ "ref_totals": [
+  2513,
+  245,
+  1470
+ ],
+ "test_totals": [
+  2240,
+  230,
+  1313
+ ],
+ "deltas": {
+  "DEN": {
+   "delta": -273,
+   "lo": -305,
+   "hi": -244,
+   "excludes_zero": true
+  },
+  "DENEX": {
+   "delta": -15,
+   "lo": -23,
+   "hi": -8,
+   "excludes_zero": true
+  },
+  "NUM": {
+   "delta": -157,
+   "lo": -184,
+   "hi": -133,
+   "excludes_zero": true
+  },
+  "rate_pp": {
+   "delta": 0.5085682697622995,
+   "lo": -0.315411443931668,
+   "hi": 1.3412673361084315,
+   "excludes_zero": false
+  }
+ }
+}

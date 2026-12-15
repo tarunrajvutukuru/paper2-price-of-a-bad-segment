@@ -1,0 +1,43 @@
+{
+ "ref": "rt_mini_A_cms122",
+ "test": "rt_mini_both_MRG_cms122",
+ "clusters": 30,
+ "B": 2000,
+ "seed": 20261208,
+ "ref_totals": [
+  1,
+  0,
+  0
+ ],
+ "test_totals": [
+  2,
+  0,
+  0
+ ],
+ "deltas": {
+  "DEN": {
+   "delta": 1,
+   "lo": 0,
+   "hi": 3,
+   "excludes_zero": false
+  },
+  "DENEX": {
+   "delta": 0,
+   "lo": 0,
+   "hi": 0,
+   "excludes_zero": false
+  },
+  "NUM": {
+   "delta": 0,
+   "lo": 0,
+   "hi": 0,
+   "excludes_zero": false
+  },
+  "rate_pp": {
+   "delta": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "excludes_zero": false
+  }
+ }
+}
