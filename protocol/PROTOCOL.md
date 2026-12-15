@@ -151,10 +151,26 @@ clean round-trip gate (direct scoring reproduced on both measures, every differe
 Rows: the six core classes at 20% on seeds 2, 3, 4, scored on both measures: 18 streams, 36 registry rows (IDs with suffix -c2), scored on
 the full population (no splice gates on the second arm; full scoring at about 20 min per stream is cheaper than gating). Co-occurrence,
 TZa and the negative control are not run on the second arm. Holdout seeds are not used on the second arm.
-Reading: for each class and measure, the component-delta signs and the decile placement (historical eCQM table) on the two arms at each
-seed; converter-dependent if they differ on all three seeds. Reported as a count with the table; no pass clause.
+Reading: for each class and measure, the component-delta signs and the decile placement on the historical eCQM table (the criterion's one
+table, prespecified; the flat MIPS CQM and ACO tables reported descriptively) on the two arms at each seed; converter-dependent if sign or
+decile differs on all three seeds. Reported as a count with the table; no pass clause. Beside the criterion, a descriptive magnitude
+comparison at 20%: the ratio of c2 to c1 component deltas with a paired patient-cluster bootstrap interval, because converter dependence
+can appear as a halving of an effect with no sign change.
+Pins beyond version and commit (recorded at install, before the tag): the checksum of the template directory actually used; the
+message-type templates invoked (ADT_A01, A03, A04, A08, A40, ORU_R01, PPR_PC1, as the clean stream needs); the code-system lookup file;
+the runtime (container image digest or .NET version).
+Order of work on c2, each step before the next and logged: (1) the five behaviour probes repeated on c2 (PV1-4 system, PRB category and
+status, PR1 status, Observation category with and without SPM-4, A40 handling), results in evidence/; (2) the three structural rows as clean
+streams on c2 (arm B-c2, native chronic-diagnosis-c2, SPM-absent-c2) beside c1's, which is where the converter-versus-layer answer lives;
+(3) c2's R steps, the minimum set that passes its clean gate, designed against the clean stream and the probes only, written in
+methods-conventions.md with counts; (4) the clean round-trip gate; (5) a c2 direction table, the same predictions as c1 unless a probe gives
+a reason to differ, with the reason named; (6) the 18 defect streams. Order protection: no c1 grid result informs c2's R-step design or its
+direction table; no c2 defect row runs before the gate passes and the R steps are logged, the order c1 followed.
+The R-step difference is itself an H5 result: the diff between the two arms' R-step sets is reported as "the conventions each converter
+forces on a receiver", so that a receiver difference is a stated finding rather than a confound. Optional, one hour: the H4 validator
+sample on one c2 class, to say whether "invalid but right" is converter-specific.
 Order and cost: after the core grid and the holdout; about 15 to 25 hours of the author's attention and 20 to 30 hours of machine time
-(protocol/run-plan.md section 4); the submission date moves accordingly (decisions log 2026-12-15).
+(protocol/run-plan.md section 4); the submission date moves to about 2026-12-30 to 2027-01-02 (decisions log 2026-12-15).
 
 ## H4 validation design (stage 6, written 2026-12-14 after validator integration; to be confirmed before the tag)
 Validator pinned: HL7 FHIR validator 7.0.10 (built 2026-12-09, sha256 ffbde7e60e6a949a...), tools/validator/validator_cli.jar (not tracked;
