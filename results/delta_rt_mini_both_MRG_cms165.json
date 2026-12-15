@@ -1,8 +1,9 @@
 {
  "ref": "rt_mini_A_cms165",
  "test": "rt_mini_both_MRG_cms165",
- "clusters": 30,
- "B": 2000,
+ "clusters": 24,
+ "merge_pairs_clustered": 6,
+ "B": 200,
  "seed": 20261208,
  "ref_totals": [
   2,

@@ -67,7 +67,7 @@ for M in cms165 cms122; do
   fi
   if [ "$SCOPE" = "ipp" ]; then python3 scripts/compare_arms.py "$REF" "$LAB" --map-dir "$DIR" --subset-to-test | grep -E "^\| " | grep -v "^| class\|^| ---" | sed "s/^/  $M /"
   else python3 scripts/compare_arms.py "$REF" "$LAB" --map-dir "$DIR" | grep -E "^\| " | grep -v "^| class\|^| ---" | sed "s/^/  $M /"; fi
-  python3 scripts/bootstrap_components.py "$REF" "$LAB" 2000 20261208 | sed "s/^/  $M /"
+  python3 scripts/bootstrap_components.py "$REF" "$LAB" 2000 20261208 --manifest "$INJ/manifest.csv" | sed "s/^/  $M /"
 done
 T4=$(date +%s); echo "score+compare: $((T4-T3))s; total $((T4-T0))s"
 python3 - "$LABEL" "$CLS" "$SEV" "$SEED" "$SCOPE" "$CLEAN" "$INJ/run.json" $((T1-T0)) $((T2-T1)) $((T3-T2)) $((T4-T3)) <<'PY'
