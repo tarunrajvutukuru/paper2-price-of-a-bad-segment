@@ -141,3 +141,25 @@ Feasibility probed on 2026-12-08 (reading only: the second converter maps PR1 an
 RXNORM where the pinned converter recognises CPTM and v3-rxNorm, sends I10 to plain ICD-10); no conversion run, no scoring, no clean-arm
 comparison. H5 enters the tag as "probed by reading, unrun"; it is the first cut to survive (cut order 2026-12-08) and runs only after the core
 grid is reported.
+
+## H4 validation design (stage 6, written 2026-12-14 after validator integration; to be confirmed before the tag)
+Validator pinned: HL7 FHIR validator 7.0.10 (built 2026-12-09, sha256 ffbde7e60e6a949a...), tools/validator/validator_cli.jar (not tracked;
+scripts/run_validator.sh), terminology server off (-tx n/a: value-set membership is the measure engine's job, not the validator's here).
+Findings on the clean arm (five-bundle sample, evidence/validator_integration_2026-12-14.md): (1) every clean bundle fails validation at every
+level, for converter conventions present in all bundles (unknown ibm.com/fhir/cdm extensions, fullUrls that are not valid UUIDs, relative
+fullUrls, the side channel's conditional Location references); (2) the stage 4c QI-Core profile tags make the validator fetch QI-Core profiles
+on its own, at the newest version, so "no IG loaded" is not a base-R4 level; (3) timing about 1 s per bundle after warm-up plus 10 to 15 s of
+package loading per invocation, single-threaded.
+Design that follows:
+- Three levels made by construction, not by flags. Level 1 (base R4 4.0.1): meta.profile removed from every resource, no IG. Level 2 (US Core
+  6.1.0): meta.profile rewritten to the US Core 6.1.0 counterpart of each stage 4c tag, -ig hl7.fhir.us.core#6.1.0. Level 3 (QI-Core 6.0.0):
+  the tags as scored, with version-specific profile URLs (|6.0.0) and -ig hl7.fhir.us.qicore#6.0.0, so nothing is auto-fetched.
+- Detectability is differential: a defective bundle is "caught at level L" when it carries at least one error (severity error or fatal) at L
+  that its clean counterpart does not carry, issues compared by message text and element path with converter-minted ids masked. The
+  converter-origin errors common to both cancel. Warnings are reported but do not count as caught.
+- Per class at 20% (core seed 2), the validation set is a fixed random sample of defective bundles with their clean counterparts (size to be
+  fixed before the tag with the reviewer; the proposal's "every defective bundle" would be about 33,000 bundles x 2 x 3 levels at 1 s each,
+  about 55 h, against about 10 h for 300 per class), sampled with seed 20261208 from the touched closure. The report per class: share caught at
+  each level, first level at which it is caught, and the cross-tabulation against "moves the score by one decile or more" from the grid.
+- Positive control before the runs: one hand-made defect that must be caught at level 1 (a malformed date) and one that must be caught only
+  at level 3 (a QI-Core must-support element removed), each verified once.

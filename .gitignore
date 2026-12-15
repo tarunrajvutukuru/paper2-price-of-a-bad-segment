@@ -21,3 +21,5 @@ results/*
 # Maven build output of the converter wrapper (rebuild with mvn -q package in tools/v2fhir)
 tools/v2fhir/target/
 tools/v2fhir/dependency-reduced-pom.xml
+tools/validator/*.jar
+tools/validator/out/
