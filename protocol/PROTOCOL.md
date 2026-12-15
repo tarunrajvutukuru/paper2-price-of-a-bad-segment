@@ -172,4 +172,6 @@ Design that follows:
   scores identically to the source; assembler-origin errors (the receiver's and side channel's own forms) are changed before the tag where cheap,
   the negative control rerun, and otherwise reported separately as apparatus, never folded into the converter's count. Origin is assigned by
   test: an error kind present when the raw per-message converter output is validated is the converter's; one that appears only after assembly
-  is the receiver's (evidence/validator_error_origins_2026-12-14.md).
+  is the receiver's (evidence/validator_error_origins_2026-12-14.md; attribution closed 2026-12-15 in evidence/validator_origin_attribution_2026-12-15.md:
+  after three receiver changes the receiver's only remaining kind is the Patient fullUrl form; one kind is the validator's reference-target
+  handling in collection bundles, shown by validating the resource alone).
