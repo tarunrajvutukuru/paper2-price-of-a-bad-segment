@@ -1,0 +1,31 @@
+# Paper 2 Proposal v1.9: amendment sheet over v1.8 (draft 2026-12-15, for the author's acceptance before the freeze tag)
+
+Protocol of record at the tag: Proposal v1.8 (docs/Paper2_Proposal_v1.8_draft_2026-12-08.pdf) as amended by this sheet, together with the
+repository files it points to: protocol/PROTOCOL.md, protocol/direction-table.md, protocol/registry-block-a.md, protocol/seeds.md,
+protocol/run-plan.md, protocol/injector-spec.md, protocol/methods-conventions.md (and its prose form), protocol/coverage-matrix.md,
+protocol/references/verified.md, protocol/decisions-log.md. Where this sheet and v1.8 differ, this sheet governs. Nothing changes after the tag.
+
+| # | v1.8 section | Change | Reason | Where it lives |
+|---|---|---|---|---|
+| 1 | Measures | Second measure is CMS122FHIR v1.0.000 (inverse; test-completeness measure paired with a value-threshold measure), replacing CMS2; CMS138 dropped (Den 2 = 4 against a threshold of 500); CMS130 third measure dropped | CMS2 has no truth column on this population (its coded screening interpretation is never recorded by Synthea); density counts only, before any defect result | decisions-log 2026-12-10; evidence/second_measure_check_2026-12-10.md |
+| 2 | Pipeline stage 4d | Clean side channel for exclusion-bearing resources (option D), joined on delivered identifiers only (join rule); no status inference | the converter's Procedure carries no code, date or status | PROTOCOL.md stage 4d; methods-conventions.md section 6 |
+| 3 | Pipeline stage 0 | Identity join rule: every delivered Patient kept, groups by identifier equality and A40 links, one bundle per group; visit and Organization collapse | identity classes act on this step | PROTOCOL.md; evidence/join_rule_proofs_2026-12-12.md |
+| 4 | Pipeline stage 4b | Rule 3: encounter-diagnosis category for problem-list Conditions delivered with the visit's PV1 and a PRB-14 status (narrow, invertible, counted); rule 2 stated as restoration of the delivered PV1-4.3 | CMS122 reads encounter-diagnosis alone (CQL line 55) | PROTOCOL.md stage 4b rule 3; methods-conventions.md sections 3 and 4 |
+| 5 | Generator conventions | Full source precision on all timestamps; every encounter overlapping the year; SPM-4 on laboratory ORU; PV1 in each PPR; structure names in MSH-9.3; converter-mapped code-system names | each named a clean-arm property a defect class is defined against | methods-conventions.md section 7 |
+| 6 | H1 | Component-level pass clause (NUM, DEN, DENEX deltas with patient-cluster intervals; predicted cells per sign; "near null" cells report-only); one sign criterion at every severity (item 4.1); predicted cells refined 2026-12-15 before the tag with reasons | the rate cancels opposite component moves (shown on the rule-2-only arm) | direction-table.md; registry-block-a.md; PROTOCOL.md item 4.1 |
+| 7 | Defect classes | Merge and split separated (6 classes); timezone sub-form (b) graded (sampled messages under the wrong receiver zone); negative control on PID-5; TZa secondary | spec and probes | injector-spec.md |
+| 8 | Seeds and rows | Core seeds 2, 3, 4; seeds 1 and 99 apparatus; 108 core rows plus 6; holdout seeds 11, 12 on population 20261220 | three seeds per item 4.1; seed 1 used by apparatus rows | seeds.md; registry-block-a.md |
+| 9 | Run plan | Subset reconversion by identity-group closure (proven equal to full for all classes); IPP-subset scoring for OBX classes; MeasureReport-level splice for full-population classes with a per-class exact gate (six of six passed) | measured timings | run-plan.md; evidence/subset_equals_full_2026-12-14.md; evidence/splice_gates_2026-12-14.md |
+| 10 | H3 | ACO column: flat benchmarks under the Medicare CQM collection type for Quality IDs 001 and 236 from performance year 2026 (codified provision), beside the historical eCQM and flat MIPS CQM tables; inverse flag hand-checked | CY2027 PFS final rule, stamped | evidence/inverse_flag_hand_check_2026-12-14.md; verified.md |
+| 11 | H4 | Three levels made by construction; differential detectability; sample of 300 per class on seed 2 (prespecified reduction from "every bundle", 55 h reason); two positive and one negative control (passed on five bundles); validator errors reported as a result row by origin | every clean bundle fails validation for converter conventions; stage 4c tags trigger profile auto-fetch | PROTOCOL.md H4 design; evidence/validator_*.md |
+| 12 | H5 | Run (not cut): microsoft/FHIR-Converter pinned at install; probes, structural rows and R steps on c2 before its gate; 18 streams at 20% on seeds 2, 3, 4, full scoring; criterion as v1.6 with a magnitude ratio; R-step diff as a result; order protection | the structural findings must be shown to be properties of the layer or of one converter | PROTOCOL.md second converter arm |
+| 13 | H6 | Co-occurrence pair is code-system swap plus wrongful merge (was swap plus missing DOB); exploratory additivity prediction | a merge gives the swap a mechanism for interaction; missing DOB is rate-neutral | injector-spec.md section 5 |
+| 14 | Acceptance checklist | All ten items closed; subset-equals-full, splice gates, validator origin attribution added | | PROTOCOL.md checklist |
+| 15 | Freeze gates | Gates 1 to 4 passed for both measures; gate 5 Methods text written and reviewed | | PROTOCOL.md; methods-conventions.md |
+| 16 | Observed before the tag | Section listing every real run seen before registration | honesty visible, not asserted | PROTOCOL.md |
+| 17 | References | 23 stamped sources (13 on 2026-12-15) | | protocol/references/verified.md |
+| 18 | Repository | Single author throughout; history rewritten once before the tag; pre-freeze marker tag carried across | author decision | decisions-log 2026-12-14 |
+| 19 | Venue | JMIR Medical Informatics with an implications-for-practice section (the paper evaluates no model), JAMIA Open as the alternative; medRxiv preprint on submission day; no fast-track fee | project rule | tracker |
+
+Unchanged from v1.8: population and pins, the two round-trip arms as structural rows, item 4.1 ladder (1%, 5%, 20%), bootstrap seed and B,
+the four freeze gates' definitions, the cut order (co-occurrence first, second converter next), the retention rule, the COI wording.

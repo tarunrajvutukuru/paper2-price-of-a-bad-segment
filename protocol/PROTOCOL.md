@@ -165,7 +165,12 @@ streams on c2 (arm B-c2, native chronic-diagnosis-c2, SPM-absent-c2) beside c1's
 (3) c2's R steps, the minimum set that passes its clean gate, designed against the clean stream and the probes only, written in
 methods-conventions.md with counts; (4) the clean round-trip gate; (5) a c2 direction table, the same predictions as c1 unless a probe gives
 a reason to differ, with the reason named; (6) the 18 defect streams. Order protection: no c1 grid result informs c2's R-step design or its
-direction table; no c2 defect row runs before the gate passes and the R steps are logged, the order c1 followed.
+direction table; no c2 defect row runs before the gate passes and the R steps are logged, the order c1 followed. Visible in the record,
+not only asserted: c2's probes and structural rows are run and committed while the c1 grid runs and before any grid cell is read; the grid
+runner writes its output to disk unread, and the decisions log records that the first read of any c1 grid cell came after the c2 probe
+commit. c2's determinism check (the clean stream converted twice, output canonically identical) and its conversion timing are measured in
+the same daytime slot as its clean conversion, before any c2 gate, so that a slow or non-deterministic converter is known before the c2
+rows are scheduled. c2 rows are scored on the full population (no shortcut), so no splice gate is needed on c2.
 The R-step difference is itself an H5 result: the diff between the two arms' R-step sets is reported as "the conventions each converter
 forces on a receiver", so that a receiver difference is a stated finding rather than a confound. Optional, one hour: the H4 validator
 sample on one c2 class, to say whether "invalid but right" is converter-specific.
