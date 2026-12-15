@@ -1,0 +1,26 @@
+bundles 22481; resources 3114477; tagged 2549005
+Procedure: 1204170 resources, 1204170 tagged, 0 untagged
+Organization: 513875 resources, 0 tagged, 513875 untagged
+Condition: 437540 resources, 437540 tagged, 0 untagged
+MedicationRequest: 432221 resources, 432221 tagged, 0 untagged
+Encounter: 322955 resources, 322955 tagged, 0 untagged
+Observation: 90887 resources, 90887 tagged, 0 untagged
+DiagnosticReport: 38751 resources, 0 tagged, 38751 untagged
+ServiceRequest: 38751 resources, 38751 tagged, 0 untagged
+Patient: 22481 resources, 22481 tagged, 0 untagged
+Specimen: 12846 resources, 0 tagged, 12846 untagged
+profiles:
+  us-core-procedure: 1204170
+  qicore-procedure: 1204170
+  qicore-condition-encounter-diagnosis: 437540
+  us-core-medicationrequest: 432221
+  qicore-medicationrequest: 432221
+  qicore-condition-problems-health-concerns: 385700
+  qicore-encounter: 322955
+  qicore-simple-observation: 51810
+  qicore-servicerequest: 38751
+  us-core-blood-pressure: 25905
+  qicore-patient: 22481
+  qicore-observation-lab: 12846
+  us-core-observation-screening-assessment: 652
+  qicore-observation-screening-assessment: 326
