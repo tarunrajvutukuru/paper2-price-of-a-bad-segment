@@ -12,7 +12,7 @@ Raw MeasureReports are hashed and removed (retention rule); kept with --keep-raw
 |---|---|---|---|
 | NV, CS (OBX-field) | touched folders only (identity-group closure), spliced with the clean bundles | IPP subset of the clean arm per measure (SCOPE=ipp) | spec section 7; subset-equals-full PASS 2026-12-14; pilot 2026-12-13 |
 | DOB, MRG, SPL, NEG, TZa, TZb (full-population classes) | touched folders only, spliced | touched closure scored alone, clean arm's per-patient results reused elsewhere (SCOPE=touched) | subset-equals-full PASS; splice gate PASS per class 2026-12-14 (evidence/splice_gates_2026-12-14.md) |
-| co-occurrence (CS + MRG at 20%) | touched closure of both classes | SCOPE=touched; gate: the co-occurrence stream at seed 1 is also scored SCOPE=both once before its rows count | the union of two gated touched sets; the extra both-ways check covers the union |
+| co-occurrence (CS + MRG at 20%) | the identity-group closure of the union of the two touched sets (the MRG side pulls in merge partners), not the union of the per-class sets | scored fully (SCOPE=both: full population and spliced, one both-ways comparison) since the stream is single and exploratory | reviewer condition 2026-12-14 |
 TZb: sampled messages converted under America/Los_Angeles, the rest under America/New_York (spec amendment 2026-12-13).
 
 ## 3. Measured timings (core population, 4 workers, MacBook; evidence/subset_equals_full_2026-12-14.md, evidence/splice_gates_2026-12-14.md, evidence/pilot_run_2026-12-13.md)

@@ -61,3 +61,12 @@ Pass clause. H1 passes, per measure and at every severity (item 4.1), if at leas
 cell have bootstrap intervals excluding zero in the predicted direction on all three seeds, and no predicted cell shows the opposite sign with an
 interval excluding zero. A "no basis" cell that moves is reported, not counted, for or against. The direction table is therefore the test; it is
 in the tagged tree and is not edited after the tag.
+
+## Additions 2026-12-14 (before the tag; no cell prediction changed)
+- Timezone mechanism (both sub-forms): the converter honours an explicit offset (evidence/splice_gates_2026-12-14.md, TZa probe) and applies the
+  receiver zone to offset-less timestamps, so a shifted message changes a count only when the shift carries an event across the measurement-period
+  boundary or reorders a patient's most recent reading; at 20% severity, seed 1, both forms gave counts identical to the clean arm on both measures.
+  The near-null prediction stands; TZb stays in the core grid as the realistic negative control.
+- MRG and SPL cells: the predicted signs rest on the join-rule proofs (2026-12-12) and were first seen on real runs in the splice-gate rows
+  (apparatus, seed 1 at 20%): MRG DENEX up on both measures, CMS122 NUM down; SPL IPP and DEN down on both measures. Those rows are evidence that
+  the machinery moves the predicted cells, not results.

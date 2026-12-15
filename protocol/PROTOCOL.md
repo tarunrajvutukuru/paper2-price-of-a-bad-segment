@@ -117,3 +117,27 @@ If case 2, 3 or 4 fails, the exclusion component is dropped from H1 before the f
 
 Gate 1 reading, added 2026-12-10: under option D the DENEX match in gate 1 is partly by construction, because exclusion-bearing resources never travel the v2 leg; the evidence gate 1 carries for the v2 route is DEN 2513/2513 and NUM 1470/1470. Arm B and a rule-2-only arm remain structural-loss rows and are not retired by gate 1.
 
+
+## Observed before the tag (written 2026-12-14; frozen at the tag)
+Everything below was seen on real runs before the freeze tag. None of it is a study result; the direction table (2026-12-13) and item 4.1
+(2026-12-10) predate the injected runs, and no rule, cell prediction or analysis choice was changed after any of them.
+- Dry grids on Synthea-direct FHIR (gate 3, CMS165, 2026-12-08; CMS122, 2026-12-12): null value at 1%, 5%, 20% on seeds 1 to 3; apparatus calibration.
+- Structural arms (2026-12-13): arm B (realistic PV1-4), rule-2-only, SPM-absent ORU; prespecified rows, reported as such.
+- Pilot (2026-12-13): NV at 5%, seed 99, IPP scope; apparatus (timing and end-to-end check).
+- Subset-equals-full check (2026-12-14): every class at 20%, seed 1, bundles compared, nothing scored.
+- Splice gates (2026-12-14): DOB, NEG, SPL, MRG, TZa, TZb at 20%, seed 1, scored on both measures (the counts are in
+  evidence/splice_gates_2026-12-14.md). Seed 1 is therefore an apparatus seed, not a core seed (protocol/seeds.md, amended before the tag).
+- Checklist item 9 (2026-12-14): direct vs clean arm and clean arm vs rule-2-only arm through the delta machinery.
+Nothing was run on seeds 11, 12 or the holdout population.
+
+## Retention of scoring output (rule of 2026-12-12)
+Every scoring run writes the population counts, the per-patient population membership (results/raw/score_<label>/per_patient.json) and the
+summary tables. The raw fqm-execution MeasureReports (about 4.5 GB per full-population run) are hashed to raw.sha256 and removed, except for
+confirmatory runs (holdout seeds, holdout population; --keep-raw), whose raw reports are kept and deposited with the release. Direct-scoring raw
+reports of the core clean arm (CMS165, CMS122) are kept until the tag.
+
+## Second converter arm (H5): status at the tag
+Feasibility probed on 2026-12-08 (reading only: the second converter maps PR1 and FT1 to Procedure and PV1-4 as a full CWE, recognises C4 and
+RXNORM where the pinned converter recognises CPTM and v3-rxNorm, sends I10 to plain ICD-10); no conversion run, no scoring, no clean-arm
+comparison. H5 enters the tag as "probed by reading, unrun"; it is the first cut to survive (cut order 2026-12-08) and runs only after the core
+grid is reported.
