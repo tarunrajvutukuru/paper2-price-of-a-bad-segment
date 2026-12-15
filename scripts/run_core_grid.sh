@@ -1,0 +1,33 @@
+#!/bin/bash
+# Core grid runner (run plan section 5): one stream per class x severity x seed from protocol/registry-block-a.csv, seed by seed, resumable.
+# A stream is skipped when results/raw/run_<LABEL>.json exists. Each stream runs scripts/run_injected.sh with the registry's scope on the
+# clean arm cm5; its conversion tree is removed after scoring (bundles kept until the summary is committed). Log: results/raw/core_grid.log.
+# Usage: [DRY=1] bash scripts/run_core_grid.sh [SEEDS="2 3 4"] [TIERS="core secondary control exploratory"] [WORKERS=4]   (DRY=1 prints the queue only)
+#   The co-occurrence stream (CO) is not produced by inject.py yet: it is skipped with a note until scripts/inject_cooccurrence.py exists.
+set -uo pipefail; cd "$(dirname "$0")/.."
+SEEDS="${1:-2 3 4}"; TIERS="${2:-core secondary control exploratory}"; W="${3:-4}"; LOG=results/raw/core_grid.log; touch "$LOG"
+python3 - "$SEEDS" "$TIERS" <<'PY' > /tmp/grid_streams.txt
+import csv, sys
+seeds = [int(s) for s in sys.argv[1].split()]; tiers = sys.argv[2].split(); seen = []
+for s in seeds:
+    for r in csv.DictReader(open("protocol/registry-block-a.csv")):
+        if int(r["seed"]) != s or r["tier"] not in tiers: continue
+        key = (r["stream_label"], r["class"], r["severity_pct"], r["seed"], r["scope"])
+        if key not in seen: seen.append(key)
+for k in seen: print(" ".join(k))
+PY
+if [ "${DRY:-0}" = "1" ]; then echo "dry run: $(wc -l < /tmp/grid_streams.txt | tr -d ' ') streams in order:"; cat /tmp/grid_streams.txt; exit 0; fi
+echo "=== grid start $(date '+%F %T'); streams queued: $(wc -l < /tmp/grid_streams.txt)" | tee -a "$LOG"
+while read -r LABEL CLS SEV SEED SCOPE; do
+  [ -z "$LABEL" ] && continue
+  if [ -e "results/raw/run_${LABEL}.json" ]; then echo "skip $LABEL (done)" | tee -a "$LOG"; continue; fi
+  if [ "$CLS" = "CO" ]; then echo "skip $LABEL (co-occurrence injector not yet written)" | tee -a "$LOG"; continue; fi
+  SEVF=$(python3 -c "print(int('$SEV')/100)")
+  echo "--- $LABEL $(date '+%T')" | tee -a "$LOG"
+  if ! bash scripts/run_injected.sh "$LABEL" "$CLS" "$SEVF" "$SEED" "$SCOPE" "$W" cm5 2>&1 | tee -a "$LOG" | grep -E "inject:|convert:|assemble:|TOTAL rt_${LABEL}_cms1[0-9]+:|includes 0|EXCLUDES 0|score\+compare"; then
+    echo "FAILED $LABEL (first attempt); retrying once from scratch" | tee -a "$LOG"; rm -rf "pkgs/v2inj/$LABEL" "pkgs/v2conv/inj_$LABEL" "pkgs/v2asm/inj_$LABEL" "results/raw/run_${LABEL}.json"
+    bash scripts/run_injected.sh "$LABEL" "$CLS" "$SEVF" "$SEED" "$SCOPE" "$W" cm5 2>&1 | tee -a "$LOG" | grep -E "TOTAL|score\+compare" || echo "FAILED $LABEL twice: reported as a missing row" | tee -a "$LOG"
+  fi
+  rm -rf "pkgs/v2conv/inj_$LABEL"
+done < /tmp/grid_streams.txt
+echo "=== grid end $(date '+%F %T')" | tee -a "$LOG"

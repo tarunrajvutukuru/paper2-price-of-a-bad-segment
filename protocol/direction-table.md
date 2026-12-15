@@ -52,8 +52,16 @@ with its own patient-cluster bootstrap interval. H1 reads component deltas, not 
 Predicted cells by sign (the test set):
 | measure | predicted positive cells | predicted negative cells |
 |---|---|---|
-| CMS165 | DENEX: wrongful merge (survivor imports exclusion data) | NUM: null value, code-system swap, unmerged duplicate; DEN: missing DOB, wrongful merge |
-| CMS122 | NUM: null value, unmerged duplicate (route 1 and route 3 gains) | DEN: missing DOB, wrongful merge; DENEX: none predicted |
+| CMS165 | DENEX: wrongful merge (survivors importing exclusion data from outside the IPP) | NUM: null value, code-system swap, unmerged duplicate; DEN: missing DOB, wrongful merge, unmerged duplicate; DENEX and NUM: missing DOB (rate-neutral loss) |
+| CMS122 | NUM: null value (route 1), code-system swap (route 3, small), unmerged duplicate (route 3) | DEN: missing DOB, wrongful merge, unmerged duplicate; NUM: wrongful merge; DENEX and NUM: missing DOB (rate-neutral loss) |
+Refinement 2026-12-15 (before the tag, after the apparatus gate rows on seed 1; registry Block A carries the same cells with the run each rests
+on): unmerged duplicate predicts IPP and DEN down on both measures (the original fragment loses its in-period qualifying encounter, the new
+fragment has no diagnosis; gate rows SPL-20-165-s1 -273, SPL-20-122-s1 -100), replacing "DEN 0 or up"; wrongful merge is stated per pair type
+(DEN down only for merges with both partners in the IPP; DENEX up only for survivors importing exclusion data from outside the IPP) and CMS122
+NUM down (gate row MRG-20-122-s1 -36) replacing "mixed"; missing DOB predicts IPP, DEN, DENEX and NUM all down by about the severity with the
+rate about unchanged; code-system swap on CMS122 predicts NUM up, small, via route 3 (was "near null"), and on CMS165 NUM down at about the
+null-value magnitude; the negative control is a predicted zero on every component, not "no basis". "Near null" cells are report-only under the
+pass clause.
 So CMS122 has predicted negative cells (DEN under both identity defects) even though no class is predicted to move its rate down; "none predicted"
 in the rate column is a statement about the rate only, which H1 no longer reads.
 

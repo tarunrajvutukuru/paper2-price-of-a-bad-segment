@@ -1,0 +1,54 @@
+NV / CMS165
+  before: NUM down; DEN 0; DENEX 0
+  after:  NUM down (reading lost, prior reading promoted); DEN 0; DENEX 0 [gate 3 dry grid 2026-12-08; pilot seed 99]
+NV / CMS122
+  before: NUM up (route 1); DEN 0; DENEX 0
+  after:  NUM up via route 1 (no result on the most recent day); DEN 0; DENEX 0 [CMS122 dry grid 2026-12-12; pilot seed 99: route 1 = 60]
+CS / CMS165
+  before: NUM down; DEN 0; DENEX 0
+  after:  NUM down, about NV magnitude (a swapped BP and a nulled BP are the same event to the measure: reading absent, prior reading promoted) [reasoning from probes session 10; the grid tests the equality with NV]
+CS / CMS122
+  before: near null (NUM); DEN 0; DENEX 0
+  after:  NUM up, small, via route 3 (a swapped HbA1c is invisible: the earlier result is promoted, or where it was the only in-period result the patient falls to route 3); contrast with NV (route 1, every hit); DEN 0; DENEX 0 [reasoning only]
+TZb / CMS165
+  before: near null (DEN, DENEX, NUM 0 except at the year boundary)
+  after:  near null: predicted 0 on DEN, DENEX, NUM except at the year boundary [gate row TZb-20-165-s1; TZa offset probe]
+TZb / CMS122
+  before: near null except at the year boundary
+  after:  near null: predicted 0 on every component except at the year boundary [gate row TZb-20-122-s1]
+DOB / CMS165
+  before: DEN down; DENEX 0 on the exclusion path
+  after:  IPP, DEN, DENEX and NUM all down by about the severity; rate about unchanged (rate-neutral class) [gate row DOB-20-165-s1: IPP -20.4%]
+DOB / CMS122
+  before: DEN down; DENEX 0 on the exclusion path
+  after:  IPP, DEN, DENEX and NUM all down by about the severity; rate about unchanged (rate-neutral class) [gate row DOB-20-122-s1: IPP -19.8%]
+MRG / CMS165
+  before: DEN down (one per merge); DENEX up (survivor imports exclusion data); NUM mixed
+  after:  DEN down by the number of merges with both partners in the IPP; DENEX up by survivors importing exclusion data from outside the IPP; NUM mixed [join proof case 3; gate row MRG-20-165-s1: DENEX +47]
+MRG / CMS122
+  before: DEN down (one per merge); DENEX may rise; NUM mixed
+  after:  DEN down by the number of merges with both partners in the IPP; DENEX up by survivors importing exclusion data from outside the IPP; NUM down (a survivor without an assessment imports a partner's HbA1c and leaves the numerator; an absorbed numerator patient disappears) [gate row MRG-20-122-s1: NUM -36]
+SPL / CMS165
+  before: NUM down (fragment with the panels); DEN 0 or up
+  after:  IPP and DEN down (the original fragment loses its in-period qualifying encounter; the new fragment has no diagnosis); NUM down (panels follow the fragment) [join proof case 4; gate row SPL-20-165-s1: IPP -273]
+SPL / CMS122
+  before: NUM up (route 3: results follow the fragment without the diagnosis); DEN 0 or up
+  after:  IPP and DEN down (as CMS165); NUM up via route 3 (the results follow the fragment without the diagnosis) [join proof case 4; gate row SPL-20-122-s1: IPP -100]
+TZa / CMS165
+  before: near null (secondary row)
+  after:  near null (secondary row) [gate row TZa-20-165-s1; offset probe]
+TZa / CMS122
+  before: near null (secondary row)
+  after:  near null (secondary row) [gate row TZa-20-122-s1]
+NEG / CMS165
+  before: no basis: identical to clean (name not read)
+  after:  predicted: identical to clean on every component (the measure does not read the name) [gate row NEG-20-165-s1: identical]
+NEG / CMS122
+  before: no basis: identical to clean (name not read)
+  after:  predicted: identical to clean on every component [gate row NEG-20-122-s1: identical]
+CO / CMS165
+  before: exploratory: union of CS and MRG cells
+  after:  exploratory: union of the CS and MRG cells [reasoning only]
+CO / CMS122
+  before: exploratory: union of CS and MRG cells
+  after:  exploratory: union of the CS and MRG cells [reasoning only]
