@@ -38,8 +38,8 @@ What the standard and converter do: the converter maps each OBX to one Observati
 blood-pressure profile that the measure logic reads is a panel (LOINC 85354-9) with the two values as components.
 What the receiver does instead: when a message carries systolic and diastolic results, the receiver retains both Observations and adds a
 panel Observation whose hasMember references them, with the two values as components; the panel's id is derived from the two member ids.
-Why: without a panel the engine finds no blood-pressure reading and every hypertensive patient fails the measure (structural arm B,
-evidence/structural_arms_2026-12-13.md). Retaining the components keeps the step invertible by deletion.
+Why: without a panel the engine finds no blood-pressure reading and the patient fails the measure (verification case C15: split BP
+Observations score 0; arm B is the encounter-type arm, not this). Retaining the components keeps the step invertible by deletion.
 Count: 25,905 panels, 0 unpaired results. Panels string-equal to the source values except in the repeated fall-back hour (item 6).
 
 ## 3. Encounter type code system (rule 2)
@@ -92,8 +92,8 @@ its PV1 and is never a side-channel resource; gate 1 confirms it (exclusions ide
 Why: writing "completed" on a converter Procedure would state a fact the message does not carry; the alternative, dropping the exclusions,
 is a structural row (rule-2-only arm: 121 exclusions lost). The channel is declared so that readers can see exactly what the v2 route did not
 carry, and the identity classes still reach it through the join.
-Count: 1,636,717 resources (Procedure 1,204,170; MedicationRequest 432,221; Observation 326); 651,007 encounter references dropped;
-0 patients without a source.
+Count: 1,636,717 resources (Procedure 1,204,170; MedicationRequest 432,221; Observation 326; ServiceRequest, DeviceRequest and Coverage
+none in this population); 651,007 encounter references dropped; 0 patients without a source.
 
 ## 7. Clean-arm generation conventions (what the messages carry)
 Each is a property of the clean stream, not a receiver step, and is stated because a defect class is defined against it: every timestamp
