@@ -32,7 +32,19 @@ One run per measure at 20% severity on a field the converter maps and no measure
 Reported beside the grid as the answer to "the pipeline moves on any edit".
 
 ## 5. Co-occurrence (H6, exploratory)
-Independent draws for the two classes (code-system swap and missing DOB) at 20%; overlaps allowed and counted; not disjoint.
+Pair: code-system swap (CS) and wrongful merge (MRG) at 20%, seed 2, one stream scored on both measures (amended 2026-12-15, before the tag;
+the pair registered in Proposal v1.7 and here until 2026-12-15 was code-system swap and missing DOB, superseded for the reason below).
+Independent draws for the two classes: sampling frames are the clean stream for both classes; application order (CS first, MRG last,
+scripts/inject_cooccurrence.py) is for inversion only. Overlaps allowed and counted; not disjoint. Reason for the pair: H6 asks whether two
+defects add or interact, so the pair must carry a mechanism for interaction. With missing DOB a patient is removed whole, numerator and
+denominator together, and a swap on that patient is simply wasted: the only departure from additivity is the overlap term, which is
+arithmetic. With a wrongful merge the partner's readings move into the survivor and the measure picks the most recent reading across both
+histories, so a swap on the partner's reading can change which reading the survivor's measure sees: an identity defect alters what a content
+defect can reach, the departure is confined to merged pairs, and its size is bounded by the merge fraction. The 2026-12-10 reasoning for
+CS plus DOB (numerator and denominator losses compounding in a rate) was wrong once the gate rows showed missing DOB to be rate-neutral.
+Prediction (exploratory, outside H1): per component, the single-class sign where one class acts; where both act, the net sign is not
+predicted; the component deltas equal the sum of the two single-class cells to within the overlap for unmerged patients (about the product of
+the severities, 4% of either effect at 20% and 20%); any departure beyond that is confined to merged pairs and reported as the interaction.
 
 ## 6. Exposure (defined here, not in the analysis script)
 Patient-level exposure = denominator patients with at least one injected unit that reaches measure logic. "Reaches" per class, from the manifest

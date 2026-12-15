@@ -26,7 +26,8 @@ PRED = {
  ("TZa", "165"): "near null (secondary row) [gate row TZa-20-165-s1; offset probe]", ("TZa", "122"): "near null (secondary row) [gate row TZa-20-122-s1]",
  ("NEG", "165"): "predicted: identical to clean on every component (the measure does not read the name) [gate row NEG-20-165-s1: identical]",
  ("NEG", "122"): "predicted: identical to clean on every component [gate row NEG-20-122-s1: identical]",
- ("CO", "165"): "exploratory: union of the CS and MRG cells [reasoning only]", ("CO", "122"): "exploratory: union of the CS and MRG cells [reasoning only]"}
+ ("CO", "165"): "exploratory (H6): NUM down (CS acts alone); DEN down and DENEX up (MRG acts alone); component deltas equal the sum of the CS and MRG cells to within the overlap for unmerged patients (about 4% of either effect at 20%/20%); any larger departure is confined to merged pairs and reported as the interaction [spec section 5, amended 2026-12-15; reasoning only]",
+ ("CO", "122"): "exploratory (H6): DEN down and DENEX up (MRG acts alone); NUM: CS small up and MRG down act together, net sign not predicted; additivity within the overlap for unmerged patients, departure confined to merged pairs reported as the interaction [spec section 5, amended 2026-12-15; reasoning only]"}
 rows = []
 for cls in CORE:
     for sev in SEV:
