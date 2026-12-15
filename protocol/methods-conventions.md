@@ -2,7 +2,8 @@
 
 Scope. The clean arm carries the source record through HL7 v2 messages, the pinned converter (LinuxForHealth hl7v2-fhir-converter 1.0.19)
 and a receiver that applies the conventions below, in this order, to every patient. Every convention is deterministic, applied identically
-to the clean and defective arms, invertible (scripts/invert_normalization.py restores the converter output), and counted. None infers a
+to the clean and defective arms, counted, and (for the rules and tags) invertible: scripts/invert_normalization.py restores the stage 0
+bundle exactly. Stage 0 itself (identity grouping and the two collapses) is not inverted but counted. None infers a
 clinical fact; each represents, in the form the measure engine reads, information the message already carries. Counts are from the clean arm
 (cm5: 22,481 records, 513,875 messages, results/raw/assemble_cm5_A.jsonl) unless stated.
 
@@ -89,6 +90,6 @@ recorded it in; MSH-9.3 carries the standard structure name; code-system names a
 no timestamp carries an offset, and the receiver zone is America/New_York.
 
 ## Order of application and inversion
-Stage 0 (identity), 1 (visit collapse), 2 and 3 and 4 (rules 1 to 3), 4c (tags), 4d (side channel). Inversion removes 4d, then the tags,
-then the three rules, then restores the collapsed Encounters, and compares with the converter output in canonical form: exact for
-22,481 of 22,481 patients (acceptance checklist item 4).
+Stage 0 (identity, visit and Organization collapse), then rules 1 to 3 (sections 2 to 4), 4c (tags), 4d (side channel). Inversion removes
+4d, then the tags, then the three rules, and compares with the stage 0 bundle: exact for 22,481 of 22,481 patients (acceptance checklist
+item 4; re-proven on cm4 and cm5, 2026-12-15). Stage 0's collapses are counted (section 1) and checked (item 7), not inverted.
