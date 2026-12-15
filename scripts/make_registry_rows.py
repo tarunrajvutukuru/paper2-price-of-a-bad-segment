@@ -22,7 +22,7 @@ PRED = {
  ("TZb", "122"): "near null: predicted 0 on every component except at the year boundary [gate row TZb-20-122-s1]",
  ("DOB", "122"): "IPP, DEN, DENEX and NUM all down by about the severity; rate about unchanged (rate-neutral class) [gate row DOB-20-122-s1: IPP -19.8%]",
  ("MRG", "122"): "DEN down by the number of merges with both partners in the IPP; DENEX up by survivors importing exclusion data from outside the IPP; NUM down (a survivor without an assessment imports a partner's HbA1c and leaves the numerator; an absorbed numerator patient disappears) [gate row MRG-20-122-s1: NUM -36]",
- ("SPL", "122"): "IPP and DEN down (as CMS165); NUM up via route 3 (the results follow the fragment without the diagnosis) [join proof case 4; gate row SPL-20-122-s1: IPP -100]",
+ ("SPL", "122"): "IPP and DEN down (as CMS165); NUM up via route 3 among fragments remaining in the IPP (the results follow the fragment without the diagnosis) [join proof case 4; gate row SPL-20-122-s1: IPP -100]",
  ("TZa", "165"): "near null (secondary row) [gate row TZa-20-165-s1; offset probe]", ("TZa", "122"): "near null (secondary row) [gate row TZa-20-122-s1]",
  ("NEG", "165"): "predicted: identical to clean on every component (the measure does not read the name) [gate row NEG-20-165-s1: identical]",
  ("NEG", "122"): "predicted: identical to clean on every component [gate row NEG-20-122-s1: identical]",
