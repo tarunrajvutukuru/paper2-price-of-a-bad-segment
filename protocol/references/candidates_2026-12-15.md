@@ -30,3 +30,22 @@ found and is dropped unless a citation turns up.
 
 Stamping order suggested by weight in the paper: Johnson 2017, D'Amore 2021, Kern 2013 (the article), Schorer 2022 (with its correction),
 Dixon 2013 (PHR), Lin 2011, Weiskopf 2013, Parsons 2012, Chan 2010, then the optional rows only if cited.
+
+## Reviewer-read corrections (2026-12-15, second pass by the reviewer chat with full text where free; still NOT the author's stamp)
+| key | read | confirmed from the source | correction to the line above |
+|---|---|---|---|
+| Johnson 2017 | full text | CMS178 (urinary catheter removal); two degradation methods; 15 data elements; slopes per 1% quality loss about -1.19 to -1.21 (catheter duration), about -1.00 (birth date, admission type); no FHIR, no HL7 v2, no interoperability layer, no payment modelling | add "single EHR, no interoperability layer, no payment tier" to the comparison sentence |
+| D'Amore 2021 | full text | Kansas HIN 2018, 53 organisations, 5,295 scored, 14 ambulatory eCQMs, 12,994 calculations; 1,974 (15.2%) changed, 1,000 patients (18.9%); most changes improvements or newly eligible; HIE data mostly C-CDA plus HL7 messages | cite for "aggregating receivers compute measures from multi-source data", not for the v2 route |
+| Kern 2013 | abstract only | FQHC, 12 measures, 1,154 patients; sensitivity 46 to 98%, specificity 62 to 97%, PPV 57 to 97%, NPV 32 to 99%; 3 measures differed significantly | stamp the article (158(2):77-83), not the 2013 letter |
+| Schorer 2022 | full text; erratum 10.1200/CCI.22.00009 opened | 63 practices, 8 vendors, more than 1.63 million patients; 19 oMIPS CQMs, 63 data elements; average fill rate 23%; 14 of 63 elements with no data anywhere; 2 of 19 computable for more than 1% of patients | erratum changes author contributions only |
+| Dixon 2013 (PHR) | full text | Indiana and Wisconsin; samples of 249,528 (IN), 222,335 (WI), 16,365 (HIE-enhanced) from more than 7 million extracted; patient and test fields 97 to 100% complete; demographics, patient and provider contact 6 to 89%; HIE raised completeness 2 to 25 points | replace "7M messages" with the sample sizes |
+| Lin 2011 | full text | ARUP, Intermountain, Regenstrief; concept-type/concept-token coverage before expert mapping 0.44/0.59, 0.78/0.78, 0.79/0.88; after 0.63/0.72, 0.83/0.80, 0.88/0.90 | give both coverage types; "not all local codes should map" is the authors' conclusion |
+| Weiskopf 2013 | full text | 95 articles; five dimensions; seven methods | add "95 articles" |
+| Parsons 2012 | full text | 4,081 e-charts, 57 of 82 practices; undercount mainly numerator loss; denominators not different for 8 of 11 measures; causes include lab results without standard codes or interfaces | the lab-code cause is the code-system-swap class on a real feed |
+| Chan 2010 | abstract only | 35 studies from 2004 on; accuracy 66%, completeness 57%, comparability 23% | none |
+
+CY2027 PFS final rule (reviewer-read at govinfo.gov, section IV, "Use Flat Benchmarks To Score Medicare Shared Savings Program ACOs Reporting
+Medicare CQMs"): Quality IDs 001, 134 and 236 reported via the Medicare CQMs collection type are scored with flat benchmarks for performance
+year 2026 ("retroactively apply flat benchmarks"); all Medicare CQMs with flat benchmarks from CY2027 per the CMS and AMA fact sheets. ONE WORD
+FOR THE AUTHOR TO READ IN THE RULE: whether the general policy's first year is 2027 (fact sheets) or 2026 (the fetch tool's reading).
+Author's countersign: open each PMC link, confirm the row, say "stamped"; the row then moves to verified.md with the date.

@@ -85,10 +85,10 @@ exclusion-bearing content are not carried by the message types the clean arm sen
 What the receiver does instead: Procedure, MedicationRequest, ServiceRequest, DeviceRequest, Coverage, and the Observations the exclusion
 logic reads directly (the four direct-reference codes 45755-6, 98181-1, 71802-3 and 71007-9, and the Frailty Symptom value set) are taken
 from the source record through a declared channel, joined on the identifiers the messages delivered (section 0); references to encounters
-the messages did not deliver are dropped. No status is written that the source does not state. Dropping those references changes no
-population: the only encounter reference either measure's logic reads is on the blood-pressure Observation, which arrives through the
-message route (CMS165 line: BloodPressure.encounter); no exclusion reads Procedure.encounter, MedicationRequest.encounter or
-ServiceRequest.encounter (checked over both measures' CQL), and gate 1 confirms it (exclusions identical to the direct scoring).
+the messages did not deliver are dropped. No status is written that the source does not state. Dropping those references cannot touch a
+population, by construction: the only encounter reference either measure's logic reads is on the blood-pressure Observation
+(CMS165 CQL: BloodPressure.encounter.getEncounter().class, the one .encounter read in both measures), which travels the message route with
+its PV1 and is never a side-channel resource; gate 1 confirms it (exclusions identical to the direct scoring).
 Why: writing "completed" on a converter Procedure would state a fact the message does not carry; the alternative, dropping the exclusions,
 is a structural row (rule-2-only arm: 121 exclusions lost). The channel is declared so that readers can see exactly what the v2 route did not
 carry, and the identity classes still reach it through the join.
