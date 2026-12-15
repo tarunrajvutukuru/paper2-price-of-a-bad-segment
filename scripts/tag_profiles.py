@@ -46,8 +46,8 @@ def profiles_for(r):
         if "vital-signs" in cats and code in VITAL: return [VITAL[code]]
         if "survey" in cats: return [QI + "qicore-observation-screening-assessment"]
         if "laboratory" in cats: return [QI + "qicore-observation-lab"]
-        if "vital-signs" in cats: return [QI + "qicore-simple-observation"]
-        return [QI + "qicore-simple-observation"]
+        if cats: return [QI + "qicore-simple-observation"]
+        return []  # an Observation without a category does not meet qicore-simple-observation (category 1..*): not tagged (2026-12-15; the converter writes no category for OBX)
     return []
 def tag_bundle(b, counter):
     for e in b.get("entry", []):

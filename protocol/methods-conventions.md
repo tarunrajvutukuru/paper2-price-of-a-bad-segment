@@ -17,14 +17,16 @@ the message to the source would undo the defect it is meant to show.
 Count: 513,875 delivered Patient resources resolved to 22,481 identity groups; 0 Patients dropped, 0 retired (clean arm). Proofs: four
 written cases, evidence/join_rule_proofs_2026-12-12.md.
 
-## 1. One Encounter per visit
+## 1. One Encounter per visit, one Organization per sender
 What the converter does: every message with a PV1 yields an Encounter, so a visit sent in several messages (admit, update, result, problem)
 appears several times, each carrying the visit number (PV1-19) as Encounter.identifier.
 What the receiver does instead: the first Encounter for a visit number is kept; later Encounters with the same visit number are collapsed
 onto it, and references to them are redirected.
 Why: the measures count encounters and read their periods; a feed that re-sends a visit does not create a new visit.
+The converter likewise yields one Organization (the sending facility) per message, identical apart from its per-message meta; the receiver
+keeps the first per identifier.
 Count: 513,875 Encounters delivered, 190,920 collapsed, 322,955 kept. Kept and collapsed Encounters agree on period and type for every
-collapse (acceptance checklist item 7, 0 disagreements).
+collapse (acceptance checklist item 7, 0 disagreements). Organizations collapsed: from results/raw/assemble_cm5_A.jsonl (2026-12-15).
 
 ## 2. Blood-pressure panel (rule 1)
 What the standard and converter do: the converter maps each OBX to one Observation (systolic and diastolic as two results); the US Core
@@ -60,7 +62,9 @@ profile declared in meta.profile; the converter declares none.
 What the receiver does instead: a fixed content table assigns profiles by resource type and content (Patient, Encounter, Procedure,
 MedicationRequest, Coverage, ServiceRequest, Device, DeviceRequest by type; Condition by its categories; Observation by code and category:
 the US Core vital-sign profiles for the vital codes, the lab profile when the laboratory category is present, the screening-assessment
-profile for surveys). A resource whose content does not meet the table's condition gets no tag.
+profile for surveys; the general QI-Core observation profile only when a category is present). A resource whose content does not meet the
+table's condition gets no tag: the converter's component blood-pressure Observations carry no category and are left untagged (the measure
+reads the panel).
 Why: the engine's alternative, classifying by content with profile trust off, counted every Observation as a blood-pressure reading on
 realistic records (withdrawn 2026-12-07).
 Count: scripts/count_profile_tags.py over the clean arm (evidence/profile_tag_counts_2026-12-14.txt).

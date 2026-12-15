@@ -78,7 +78,7 @@ def main(msg_dir, conv_dir, out, stage0_out=None, src_dir=None):
         json.dump({"resourceType": "Bundle", "type": "collection", "entry": []}, open(out, "w")); print(json.dumps({**base, "groups": 0})); return
     for root, pids in groups.items():
         diag = dict(base); diag.update({"dropped_identity": 0, "patients_in_group": len(pids), "patients_retired": len([p for p in pids if p in retired]),
-                                        "encounters_in": 0, "encounters_merged": 0, "bp_panels": 0, "bp_unpaired": 0, "enc_type_repaired": 0})
+                                        "encounters_in": 0, "encounters_merged": 0, "organizations_collapsed": 0, "bp_panels": 0, "bp_unpaired": 0, "enc_type_repaired": 0})
         live = [pat_by_id[p] for p in pids if p not in retired] or [pat_by_id[p] for p in pids]
         patient = json.loads(json.dumps(live[0]))
         # identifier set of the group: primary (non-old) values first, then old; de-duplicated, order stable
@@ -103,7 +103,7 @@ def main(msg_dir, conv_dir, out, stage0_out=None, src_dir=None):
                 if e["resource"]["resourceType"] == "Patient": continue
                 entries.append(e)
         s = json.dumps(entries); s = re.sub(r'"Patient/[^"]+"', f'"Patient/{patient["id"]}"', s); entries = json.loads(s)
-        by_visit = {}; enc_map = {}; kept = []
+        by_visit = {}; enc_map = {}; kept = []; orgs_seen = set()
         for e in entries:
             r = e["resource"]
             if r["resourceType"] == "Encounter":
@@ -112,6 +112,9 @@ def main(msg_dir, conv_dir, out, stage0_out=None, src_dir=None):
                 if vis and vis in by_visit:
                     enc_map[r["id"]] = by_visit[vis]; diag["encounters_merged"] += 1; continue
                 if vis: by_visit[vis] = r["id"]
+            if r["resourceType"] == "Organization":  # one Organization per message from the converter, identical apart from its per-message meta; keep the first per id (2026-12-15)
+                if r["id"] in orgs_seen: diag["organizations_collapsed"] += 1; continue
+                orgs_seen.add(r["id"])
             kept.append(e)
         s = json.dumps(kept)
         for old, new in enc_map.items(): s = s.replace(f'"Encounter/{old}"', f'"Encounter/{new}"')
