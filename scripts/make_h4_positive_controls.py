@@ -10,6 +10,10 @@ for f in glob.glob(os.path.join(src, "*.json")):
     for e in b["entry"]:
         r = e["resource"]
         if not done and r["resourceType"] == "Observation" and "effectiveDateTime" in r: r["effectiveDateTime"] = "2026-13-45T00:00:00-05:00"; done = True; n1 += 1
+    if not done:  # no Observation with a datetime: use the first Encounter's period start so every bundle carries the control defect
+        for e in b["entry"]:
+            r = e["resource"]
+            if r["resourceType"] == "Encounter" and r.get("period", {}).get("start"): r["period"]["start"] = "2026-13-45T00:00:00-05:00"; done = True; n1 += 1; break
     json.dump(b, open(os.path.join(d1, os.path.basename(f)), "w"))
     b = json.load(open(f))
     for e in b["entry"]:

@@ -136,11 +136,25 @@ summary tables. The raw fqm-execution MeasureReports (about 4.5 GB per full-popu
 confirmatory runs (holdout seeds, holdout population; --keep-raw), whose raw reports are kept and deposited with the release. Direct-scoring raw
 reports of the core clean arm (CMS165, CMS122) are kept until the tag.
 
-## Second converter arm (H5): status at the tag
-Feasibility probed on 2026-12-08 (reading only: the second converter maps PR1 and FT1 to Procedure and PV1-4 as a full CWE, recognises C4 and
-RXNORM where the pinned converter recognises CPTM and v3-rxNorm, sends I10 to plain ICD-10); no conversion run, no scoring, no clean-arm
-comparison. H5 enters the tag as "probed by reading, unrun"; it is the first cut to survive (cut order 2026-12-08) and runs only after the core
-grid is reported.
+## Second converter arm (H5), prespecified 2026-12-15 (author decision: run, not cut)
+Hypothesis (Proposal v1.6 addition 2, unchanged): the defect price list depends on the converter. Criterion: a class whose sign (component
+delta direction) or decile differs between the two converter arms on all three seeds is converter-dependent; the count of such classes is
+the result, per measure.
+Second converter: microsoft/FHIR-Converter (Liquid templates for HL7 v2), read from source at commit 5af2dcf on 2026-12-08
+(evidence/converter_c_probe_reading_2026-12-08.md); the version run is pinned in the pins table at install, before the tag, and never
+changed after. Its wrapper lives in tools/ beside the first converter's and adds no mapping logic.
+Second arm (label c2): the same clean message stream (cm5's messages), converted by the second converter, assembled by the same receiver
+under the same conventions. Where the second converter's output needs a representation step the first did not (for example its own
+code-system names or encounter forms), the step is an R step by the same rule (representation, never a fact; deterministic; counted;
+identical in every arm), written down in methods-conventions.md with its count before any defect row runs. The second arm must pass its own
+clean round-trip gate (direct scoring reproduced on both measures, every difference named, inverse exact) before any defect row.
+Rows: the six core classes at 20% on seeds 2, 3, 4, scored on both measures: 18 streams, 36 registry rows (IDs with suffix -c2), scored on
+the full population (no splice gates on the second arm; full scoring at about 20 min per stream is cheaper than gating). Co-occurrence,
+TZa and the negative control are not run on the second arm. Holdout seeds are not used on the second arm.
+Reading: for each class and measure, the component-delta signs and the decile placement (historical eCQM table) on the two arms at each
+seed; converter-dependent if they differ on all three seeds. Reported as a count with the table; no pass clause.
+Order and cost: after the core grid and the holdout; about 15 to 25 hours of the author's attention and 20 to 30 hours of machine time
+(protocol/run-plan.md section 4); the submission date moves accordingly (decisions log 2026-12-15).
 
 ## H4 validation design (stage 6, written 2026-12-14 after validator integration; to be confirmed before the tag)
 Validator pinned: HL7 FHIR validator 7.0.10 (built 2026-12-09, sha256 ffbde7e60e6a949a...), tools/validator/validator_cli.jar (not tracked;
