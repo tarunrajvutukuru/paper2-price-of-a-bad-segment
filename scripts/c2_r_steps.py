@@ -10,19 +10,33 @@ bundle's Encounter when absent; R3 Condition referenced from Encounter.diagnosis
 encounter-diagnosis added when absent (the base specification's DG1 default, which the first converter writes); R4 Encounter.type
 coding system equal to the converter's placeholder (http://example.com/v2-to-fhir-converter/CodeSystem/...) removed so that
 receiver rule 2 restores PV1-4.3 from the delivered message exactly as for the first converter; R5 no-template messages recorded;
-R6 Encounter.status in-progress with a period end present (PV1-45 delivered) set to finished, as the first converter writes it: the shipped
-Encounter partial sets status from the message type (registration = in progress), not from the discharge time;
-R7 Observation from an ORU^R01 message with no category given category laboratory, as the first converter writes for every OBX in an
-ORU, so that stage 4c tags the laboratory profile in both arms (it tags only when a category is present)."""
+R6 Encounter.status in-progress set to finished when PV1-45 (discharge date/time) is present in the delivered message, as the first
+converter writes it; the shipped Encounter partial sets status from the message type (registration = in progress); visits without
+PV1-45 stay in-progress in both arms; R7 Observation from an ORU^R01 message with no category given category laboratory when SPM-4
+(specimen type) is present in the delivered message, as the first converter's Observation mapping does; ORUs without SPM-4 get no
+category in either arm (the SPM-absent structural row depends on this).
+Message field read per step: R1 none (plumbing); R2 PV1 (the message's visit); R3 DG1 and PV1; R4 PV1-4.3 (via rule 2); R5 MSH-9
+(message type); R6 PV1-45; R7 SPM-4. Every step is a deterministic function of the named field, mirroring the first converter."""
 import json, os, sys, glob, collections
 c2_root, msg_root, out_root = sys.argv[1:4]
 PLACEHOLDER = "http://example.com/v2-to-fhir-converter/CodeSystem/"
 n = collections.Counter()
 converted = {}
+def msg_fields(patient, msg):
+    """PV1-45 present?, SPM-4 present? from the delivered message."""
+    try: raw = open(os.path.join(msg_root, patient, msg + ".hl7"), encoding="utf-8", newline="").read()
+    except FileNotFoundError: return (False, False)
+    pv45 = spm4 = False
+    for seg in raw.replace("\r\n", "\r").replace("\n", "\r").split("\r"):
+        f = seg.split("|")
+        if f[0] == "PV1" and len(f) > 45 and f[45].strip(): pv45 = True
+        if f[0] == "SPM" and len(f) > 4 and f[4].strip(): spm4 = True
+    return (pv45, spm4)
 for f in glob.glob(os.path.join(c2_root, "*", "*.json")):
     base = os.path.basename(f)[:-5]; patient, msg = base.split("_", 1)
     j = json.load(open(f)); b = j.get("FhirResource", j); n["files"] += 1
     if j.get("Status") not in (None, "OK"): n["status_not_ok"] += 1
+    pv45, spm4 = msg_fields(patient, msg)
     entries = []
     for e in b.get("entry", []):
         r = e["resource"]
@@ -34,7 +48,8 @@ for f in glob.glob(os.path.join(c2_root, "*", "*.json")):
     for e in entries:
         r = e["resource"]; t = r["resourceType"]
         if t == "Observation" and not r.get("encounter") and enc_ref: r["encounter"] = {"reference": enc_ref}; n["r2_observation_encounter"] += 1
-        if t == "Observation" and msg.lower().endswith("oru_r01") and not r.get("category"):
+        if t == "Observation" and msg.lower().endswith("oru_r01") and not r.get("category") and not spm4: n["r7_skipped_no_spm4"] += 1
+        if t == "Observation" and msg.lower().endswith("oru_r01") and not r.get("category") and spm4:
             r["category"] = [{"coding": [{"system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory"}]}]; n["r7_observation_category"] += 1
         if t == "Condition" and ("Condition/" + r["id"]) in dg1_conds:
             if not r.get("encounter") and enc_ref: r["encounter"] = {"reference": enc_ref}; n["r3_dg1_encounter"] += 1
@@ -42,7 +57,9 @@ for f in glob.glob(os.path.join(c2_root, "*", "*.json")):
             if "encounter-diagnosis" not in cats:
                 r.setdefault("category", []).append({"coding": [{"system": "http://terminology.hl7.org/CodeSystem/condition-category", "code": "encounter-diagnosis", "display": "Encounter Diagnosis"}], "text": "Encounter Diagnosis"}); n["r3_dg1_category"] += 1
         if t == "Encounter":
-            if r.get("status") == "in-progress" and r.get("period", {}).get("end"): r["status"] = "finished"; n["r6_status_finished"] += 1
+            if r.get("status") == "in-progress":
+                if pv45: r["status"] = "finished"; n["r6_status_finished"] += 1
+                else: n["r6_kept_in_progress_no_pv45"] += 1
             for ty in r.get("type", []):
                 for c in ty.get("coding", []):
                     if str(c.get("system", "")).startswith(PLACEHOLDER): c.pop("system"); n["r4_type_system_cleared"] += 1
