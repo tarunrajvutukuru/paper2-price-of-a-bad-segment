@@ -200,6 +200,38 @@ sample on one c2 class, to say whether "invalid but right" is converter-specific
 Order and cost: after the core grid and the holdout; about 15 to 25 hours of the author's attention and 20 to 30 hours of machine time
 (protocol/run-plan.md section 4); the submission date moves to about 2026-12-30 to 2027-01-02 (decisions log 2026-12-15).
 
+### Amendment 2026-12-15 (before the tag): second converter cannot read the problem-list path as shipped
+Observed 2026-12-15: the stream is about two thirds PPR^PC1 messages carrying PRB
+segments (559 of 833 in the mini arm); microsoft/FHIR-Converter at 5af2dcf has no
+PPR_PC1 template and no PRB handling; ADT^A04 carries DG1 in about a quarter of
+messages (13 of 50) and the ADT_A04 template maps DG1; under receiver rule 3 the
+first converter's PRB Conditions supply both measures' initial populations. As
+shipped, the second converter reaches an initial population from DG1 alone.
+Author decision (after independent review):
+1. The shipped-only conversion is run once as a structural row, "c2-shipped", and
+   reported as the headline H5 finding.
+2. The H5 grid runs on arm "c2+": the shipped templates plus one author-written
+   PPR_PC1 Liquid template, written before the tag with its date and SHA-256
+   recorded in the pins and unchanged after, built from the FHIR R4 Condition v2
+   mapping and mirroring field for field what the first converter's Condition
+   mapping produces (PRB-3 code, PRB-7 onset, PRB-14 clinicalStatus, PV1-19
+   encounter, subject from PID, and the same category marking so that the
+   receiver can recognise PRB origin).
+3. Pre-tag gate: the c2+ clean arm's IPP, denominator, exclusions and numerator
+   for both measures reported beside c1's, the gap stated as a result; and
+   receiver rule 3 must fire on c2+ Conditions as it fires on c1's (it keys on
+   PRB-origin Conditions delivered with the visit's PV1 and a PRB-14 status),
+   the gate output stating "rule 3 applied to N Conditions" for both arms.
+4. No class edits a PRB field; the receiver time-zone class affects PRB-7
+   interpretation identically in both arms, and the identity classes act on PID
+   in PPR messages in both arms through the same join rule.
+5. The arm is named c2+ everywhere, never "the Microsoft converter".
+6. Considered and rejected: feeding c1's PRB Conditions into c2 bundles, which
+   mixes converters inside one arm.
+Fallback if the template cannot be made to work: H5 restated as descriptive
+(shipped converter's initial population beside c1's; the six classes run on it
+without the converter-dependence criterion), logged as a deviation.
+
 ## H4 validation design (stage 6, written 2026-12-14 after validator integration; to be confirmed before the tag)
 Validator pinned: HL7 FHIR validator 7.0.10 (built 2026-12-09, sha256 ffbde7e60e6a949a...), tools/validator/validator_cli.jar (not tracked;
 scripts/run_validator.sh), terminology server off (-tx n/a: value-set membership is the measure engine's job, not the validator's here).
