@@ -9,7 +9,9 @@ Steps: R1 unwrap, drop MessageHeader and Provenance entries and the batch 'reque
 bundle's Encounter when absent; R3 Condition referenced from Encounter.diagnosis (DG1 origin): encounter set and category
 encounter-diagnosis added when absent (the base specification's DG1 default, which the first converter writes); R4 Encounter.type
 coding system equal to the converter's placeholder (http://example.com/v2-to-fhir-converter/CodeSystem/...) removed so that
-receiver rule 2 restores PV1-4.3 from the delivered message exactly as for the first converter; R5 no-template messages recorded."""
+receiver rule 2 restores PV1-4.3 from the delivered message exactly as for the first converter; R5 no-template messages recorded;
+R6 Encounter.status in-progress with a period end present (PV1-45 delivered) set to finished, as the first converter writes it: the shipped
+Encounter partial sets status from the message type (registration = in progress), not from the discharge time."""
 import json, os, sys, glob, collections
 c2_root, msg_root, out_root = sys.argv[1:4]
 PLACEHOLDER = "http://example.com/v2-to-fhir-converter/CodeSystem/"
@@ -36,6 +38,7 @@ for f in glob.glob(os.path.join(c2_root, "*", "*.json")):
             if "encounter-diagnosis" not in cats:
                 r.setdefault("category", []).append({"coding": [{"system": "http://terminology.hl7.org/CodeSystem/condition-category", "code": "encounter-diagnosis", "display": "Encounter Diagnosis"}], "text": "Encounter Diagnosis"}); n["r3_dg1_category"] += 1
         if t == "Encounter":
+            if r.get("status") == "in-progress" and r.get("period", {}).get("end"): r["status"] = "finished"; n["r6_status_finished"] += 1
             for ty in r.get("type", []):
                 for c in ty.get("coding", []):
                     if str(c.get("system", "")).startswith(PLACEHOLDER): c.pop("system"); n["r4_type_system_cleared"] += 1
