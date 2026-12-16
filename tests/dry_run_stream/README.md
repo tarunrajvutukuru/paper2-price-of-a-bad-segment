@@ -1,0 +1,1 @@
+Synthetic stream sample for the clean-clone dry run: 11 patient folders from the Synthea-derived mini arm, chosen because the NV class finds eligible OBX units in them. Used only by scripts/dry_run_fresh_clone.sh to prove that inject.py and invert_injection.py restore the source byte for byte from a fresh clone. No real patient data.
