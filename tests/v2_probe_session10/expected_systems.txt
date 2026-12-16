@@ -1,0 +1,11 @@
+obx_99LOINC {('Observation.code', 'urn:id:99LOINC'): 12, ('Encounter.type', None): 6}
+obx_LN {('Observation.code', 'http://loinc.org'): 12, ('Encounter.type', None): 6}
+obx_LNC {('Observation.code', 'urn:id:LNC'): 12, ('Encounter.type', None): 6}
+obx_LOINC {('Observation.code', 'urn:id:LOINC'): 12, ('Encounter.type', None): 6}
+obx_v3loinc {('Observation.code', 'http://loinc.org'): 12, ('Encounter.type', None): 6}
+prb_SCT {('Condition.code', 'http://snomed.info/sct'): 3, ('Encounter.type', None): 3}
+prb_SNM {('Condition.code', 'http://terminology.hl7.org/CodeSystem/snm'): 3, ('Encounter.type', None): 3}
+prb_SNOMED {('Condition.code', 'urn:id:SNOMED'): 3, ('Encounter.type', None): 3}
+pv1_SCT {('Encounter.type', None): 3}
+pv1_SNM {('Encounter.type', None): 3}
+pv1_SNOMED {('Encounter.type', None): 3}
