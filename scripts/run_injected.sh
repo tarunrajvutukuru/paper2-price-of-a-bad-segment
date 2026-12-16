@@ -9,11 +9,15 @@
 #   results/score_rt_LABEL_<M>.*, results/compare_rt_<CLEAN>_A_<M>_vs_rt_LABEL_<M>.md, results/delta_rt_LABEL_<M>.json, results/raw/run_LABEL.json
 set -euo pipefail; cd "$(dirname "$0")/.."
 LABEL="$1"; CLS="$2"; SEV="$3"; SEED="$4"; SCOPE="${5:-full}"; W="${6:-4}"; CLEAN="${7:-cm5}"
+# CLEAN names the reference scoring (pkgs/v2asm/CLEAN/A, results/score_rt_CLEAN_A_*); MSGSRC names the message folder the clean arm was built from
+MSGSRC="${MSGSRC:-cm3}"; [ "$CLEAN" = "mini" ] && MSGSRC="${MSGSRC_MINI:-mini}"
+[ -d "pkgs/v2/$MSGSRC/A" ] || { echo "run_injected: message source pkgs/v2/$MSGSRC/A missing" >&2; exit 2; }
+[ -d "pkgs/v2asm/$CLEAN/A" ] || { echo "run_injected: clean reference pkgs/v2asm/$CLEAN/A missing" >&2; exit 2; }
 INJ="pkgs/v2inj/$LABEL"; CONV="pkgs/v2conv/inj_$LABEL"; ASM="pkgs/v2asm/inj_$LABEL"; IDX="results/raw/synthea_index.json"
 if [ "$SCOPE" = "ipp" ] && [ "$CLS" != "NV" ] && [ "$CLS" != "CS" ]; then echo "SCOPE=ipp only for NV and CS (spec section 7)"; exit 2; fi
 T0=$(date +%s); rm -rf "$INJ" "$CONV" "$ASM"; mkdir -p "$CONV" "$ASM/new" "$ASM/st0" results/raw
-if [ "$CLS" = "CO" ]; then python3 scripts/inject_cooccurrence.py --src "pkgs/v2/$CLEAN/A" --out "$INJ" --severity "$SEV" --seed "$SEED" > "results/raw/inject_$LABEL.json"
-else python3 scripts/inject.py --src "pkgs/v2/$CLEAN/A" --out "$INJ" --cls "$CLS" --severity "$SEV" --seed "$SEED" > "results/raw/inject_$LABEL.json"; fi
+if [ "$CLS" = "CO" ]; then python3 scripts/inject_cooccurrence.py --src "pkgs/v2/$MSGSRC/A" --out "$INJ" --severity "$SEV" --seed "$SEED" > "results/raw/inject_$LABEL.json"
+else python3 scripts/inject.py --src "pkgs/v2/$MSGSRC/A" --out "$INJ" --cls "$CLS" --severity "$SEV" --seed "$SEED" > "results/raw/inject_$LABEL.json"; fi
 ZONE=$(python3 -c "import json;print(json.load(open('$INJ/run.json'))['zone'])"); TOUCHED=$(python3 -c "import json;print(json.load(open('$INJ/run.json'))['touched_count'])")
 T1=$(date +%s); echo "inject: $((T1-T0))s; touched folders $TOUCHED; zone $ZONE"
 if [ "$CLS" = "TZb" ]; then  # graded receiver zone: sampled messages (zone_wrong.txt) converted under the wrong zone, the rest of the touched folders under the right one

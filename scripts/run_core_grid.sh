@@ -1,5 +1,6 @@
 #!/bin/bash
 # Core grid runner (run plan section 5): one stream per class x severity x seed from protocol/registry-block-a.csv, seed by seed, resumable.
+# preflight (2026-12-15): the message source and the clean reference must both exist before any row starts
 # A stream is skipped when results/raw/run_<LABEL>.json exists. Each stream runs scripts/run_injected.sh with the registry's scope on the
 # clean arm cm5; its conversion tree is removed after scoring (bundles kept until the summary is committed). Log: results/raw/core_grid.log.
 # Usage: [DRY=1] bash scripts/run_core_grid.sh [SEEDS="2 3 4"] [TIERS="core secondary control exploratory"] [WORKERS=4]   (DRY=1 prints the queue only)
@@ -9,6 +10,8 @@ SEEDS="${1:-2 3 4}"; TIERS="${2:-core secondary control exploratory}"; W="${3:-4
 python3 - "$SEEDS" "$TIERS" <<'PY' > /tmp/grid_streams.txt
 import csv, sys
 seeds = [int(s) for s in sys.argv[1].split()]; tiers = sys.argv[2].split(); seen = []
+export MSGSRC="${MSGSRC:-cm3}"; [ -d "pkgs/v2/$MSGSRC/A" ] && [ -d "pkgs/v2asm/cm5/A" ] && echo "preflight: sources ok (messages pkgs/v2/$MSGSRC/A, reference pkgs/v2asm/cm5/A)" || { echo "preflight FAILED: missing message source or clean reference"; exit 2; }
+
 for s in seeds:
     for r in csv.DictReader(open("protocol/registry-block-a.csv")):
         if int(r["seed"]) != s or r["tier"] not in tiers: continue
