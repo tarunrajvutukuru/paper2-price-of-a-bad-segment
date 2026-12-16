@@ -1,19 +1,19 @@
-clone at 85bd9b6 2026-12-15 19:21:03
+clone at 325a50f 2026-12-15 19:24:02
 converter wrapper built
 copied inputs: pkgs/cms165, pkgs/cms122, pkgs/cms2 (eCQI packages), pkgs/tc (CMS2 test cases)
-bundle cms165: rebuilt sha256 603af06cff88f2c6 differs from working copy c8798d864d1d2e0b (comparing value-set contents)
+bundle cms165: rebuilt sha256 35512496008fe1a2 differs from working copy c8798d864d1d2e0b (comparing value-set contents)
   value sets 33 vs 33; differing expansions: 0
-bundle cms122: rebuilt sha256 71e361e7e6dbad03 differs from working copy 56def82b15e69f5e (comparing value-set contents)
+bundle cms122: rebuilt sha256 1ef892c0f83c110c differs from working copy 56def82b15e69f5e (comparing value-set contents)
   value sets 26 vs 26; differing expansions: 0
-bundle cms2: rebuilt sha256 3d0bc61171f2bf28 differs from working copy 3659fea96ee7b7c9 (comparing value-set contents)
+bundle cms2: rebuilt sha256 5907ac7daa7d2489 differs from working copy 3659fea96ee7b7c9 (comparing value-set contents)
   value sets 15 vs 15; differing expansions: 0
 MATCH C16_NUMERFail_noBP 
 2026-12-15 dry_cms165_deck: 16 of 16 test cases MATCH (bundle pkgs/cms165_ecqm-fhir-update-2025.json; engine cmd: fqm-execution)
 MATCH CMS2FHIR-v1.0.000-NUMERPass-17yoPositiveAdolescentDepressionScreeningandMedsActive 
 2026-12-15 dry_cms2: 36 of 36 test cases MATCH (bundle pkgs/cms2_ecqm-fhir-update-2025.json; engine cmd: fqm-execution)
 converted 60 ok, 0 failed, zone America/New_York, out /tmp/dry_probe
-probes:  of  match recorded pattern: PASS
+probes: 11 of 11 match recorded pattern: PASS
 touched folders 10; manifest rows 44; unmatched edits 0; files compared 452; byte-identical 452; differing 0
 inversion: 452 files compared, 0 differing: PASS
-dry run total 143s
-Note on bundle hashes: rebuilt bundles differ from the working copy only in VSAC retrieval stamps (ValueSet.date and meta.lastUpdated on the value sets VSAC re-served; expansion.identifier and expansion.timestamp). Value-set membership is identical (differing expansions: 0 for all three bundles) and the engine reproduces the CMS165 deck 16/16 and the CMS2 cases 36/36 on the rebuilt bundles. Two earlier runs the same day: 19:01 (inversion step compared zero files; script corrected to use tests/dry_run_stream and to fail on an empty comparison) and 19:16 (probe lines printed, not asserted; script corrected to diff against the recorded pattern). This run is from a clone of the corrected script.
+dry run total 140s
+Note on bundle hashes: rebuilt bundles differ from the working copy only in VSAC retrieval stamps (ValueSet.date and meta.lastUpdated on the value sets VSAC re-served; expansion.identifier and expansion.timestamp). Value-set membership is identical (differing expansions: 0 for all three bundles) and the engine reproduces the CMS165 deck 16/16 and the CMS2 cases 36/36 on the rebuilt bundles. Earlier runs the same day: 19:01 (inversion step compared zero files; corrected to use tests/dry_run_stream and fail on an empty comparison), 19:16 (probe lines printed, not asserted; corrected to diff against the recorded pattern), 19:21 (probe count printed blank; corrected). This run is from a clone of the final script.
