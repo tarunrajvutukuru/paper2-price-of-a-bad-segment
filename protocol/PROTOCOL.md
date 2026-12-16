@@ -118,6 +118,29 @@ If case 2, 3 or 4 fails, the exclusion component is dropped from H1 before the f
 Gate 1 reading, added 2026-12-10: under option D the DENEX match in gate 1 is partly by construction, because exclusion-bearing resources never travel the v2 leg; the evidence gate 1 carries for the v2 route is DEN 2513/2513 and NUM 1470/1470. Arm B and a rule-2-only arm remain structural-loss rows and are not retired by gate 1.
 
 
+## H3 pricing design (prespecified; author decisions 2026-12-13 18:15 and 2026-12-15 18:40; consolidated here 2026-12-15 before the tag)
+H3 is descriptive: the same rate change is placed on three benchmark tables
+and reported in three output tiers; it carries no pass criterion.
+- Benchmark tables, one pricing model, one table per measure:
+  historical eCQM deciles; flat MIPS CQM cut points; and the ACO column on
+  the flat benchmark under the Medicare CQM collection type for Quality IDs
+  001 (CMS122) and 236 (CMS165) from performance year 2026, codified at
+  42 CFR 414.1380(b)(1)(ii)(F)(2) by the CY2027 PFS final rule (91 FR 70992;
+  finalization page 71355, amendatory text page 71692; references/verified.md).
+  The inverse flag for CMS122 is hand-checked
+  (evidence/inverse_flag_hand_check_2026-12-14.md). Decile placement by
+  scripts/benchmark_decile.py.
+- Output tiers, kept apart in every table: observed (population counts and
+  rates per component); modelled MIPS (decile and measure points on each
+  table); illustrative dollars (statutory adjustment and historically realized
+  adjustment from the QPP Experience Report public use files; three practice
+  sizes equal to the PUF strata, stamped in references/verified.md before the tag).
+- Methods states that the CY2027 rule applied the flat benchmark to CY2026
+  retroactively, that the paper models the rule as finalized at the time of
+  writing, and which collection type the modelled ACO reports (an ACO
+  reporting eCQMs sees the historical table).
+- The severity ladder is item 4.1 above; the tiers are not severities.
+
 ## Observed before the tag (written 2026-12-14; frozen at the tag)
 Everything below was seen on real runs before the freeze tag. None of it is a study result; the direction table (2026-12-13) and item 4.1
 (2026-12-10) predate the injected runs, and no rule, cell prediction or analysis choice was changed after any of them.
