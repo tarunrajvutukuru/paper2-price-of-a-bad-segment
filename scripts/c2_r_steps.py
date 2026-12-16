@@ -11,7 +11,9 @@ encounter-diagnosis added when absent (the base specification's DG1 default, whi
 coding system equal to the converter's placeholder (http://example.com/v2-to-fhir-converter/CodeSystem/...) removed so that
 receiver rule 2 restores PV1-4.3 from the delivered message exactly as for the first converter; R5 no-template messages recorded;
 R6 Encounter.status in-progress with a period end present (PV1-45 delivered) set to finished, as the first converter writes it: the shipped
-Encounter partial sets status from the message type (registration = in progress), not from the discharge time."""
+Encounter partial sets status from the message type (registration = in progress), not from the discharge time;
+R7 Observation from an ORU^R01 message with no category given category laboratory, as the first converter writes for every OBX in an
+ORU, so that stage 4c tags the laboratory profile in both arms (it tags only when a category is present)."""
 import json, os, sys, glob, collections
 c2_root, msg_root, out_root = sys.argv[1:4]
 PLACEHOLDER = "http://example.com/v2-to-fhir-converter/CodeSystem/"
@@ -32,6 +34,8 @@ for f in glob.glob(os.path.join(c2_root, "*", "*.json")):
     for e in entries:
         r = e["resource"]; t = r["resourceType"]
         if t == "Observation" and not r.get("encounter") and enc_ref: r["encounter"] = {"reference": enc_ref}; n["r2_observation_encounter"] += 1
+        if t == "Observation" and msg.lower().endswith("oru_r01") and not r.get("category"):
+            r["category"] = [{"coding": [{"system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory"}]}]; n["r7_observation_category"] += 1
         if t == "Condition" and ("Condition/" + r["id"]) in dg1_conds:
             if not r.get("encounter") and enc_ref: r["encounter"] = {"reference": enc_ref}; n["r3_dg1_encounter"] += 1
             cats = [c.get("code") for cat in r.get("category", []) for c in cat.get("coding", [])]
