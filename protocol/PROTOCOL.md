@@ -265,3 +265,10 @@ Design that follows:
   is the receiver's (evidence/validator_error_origins_2026-12-14.md; attribution closed 2026-12-15 in evidence/validator_origin_attribution_2026-12-15.md:
   after three receiver changes the receiver's only remaining kind is the Patient fullUrl form; one kind is the validator's reference-target
   handling in collection bundles, shown by validating the resource alone).
+
+## Pins, second converter (recorded 2026-12-15 before the tag)
+- microsoft/FHIR-Converter, commit 5af2dcf72317fe2d9bbf35602b29c631854c044a (2026-11-06), CLI version string 1.0.0+5af2dcf7; built from source with .NET SDK 8.0.428, runtime Microsoft.NETCore.App 8.0.34, target net8.0; clone under tools/fhir-converter (gitignored; rebuilt from the commit).
+- Shipped Hl7v2 template directory: 916 files, sha256 (sorted per-file sha256 list, hashed) prefix b1abbd0fb1651482; root templates invoked: ADT_A01, ADT_A04, ORU_R01 for the shipped set; PPR_PC1 absent as shipped (H5 amendment 2026-12-15).
+- Code system map: data/Templates/Hl7v2/CodeSystem (shipped, unchanged).
+- Invocation: dotnet <CLI> convert -d <template dir> -r <root template> -i <folder of messages of that type> -o <output folder>; one call per message type; mini arm 274 messages in 7 s wall (2026-12-15).
+- Author PPR_PC1 template: to be added under tools/c2_templates/ with its own date and sha256 line here before the tag (H5 amendment item 2).
