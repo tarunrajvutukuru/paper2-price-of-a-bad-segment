@@ -23,4 +23,7 @@ for m in ("cms165", "cms122"):
     for lab, name in ((ref, "c1 (" + ref + ")"), (out, "c2+")):
         print("| %s | %s | %s |" % (m.upper(), name, " | ".join(str(x) for x in pops(lab, m))))
 print("rule 3 applied: c1 %s; c2+ %s" % (r3(ref), r3(out)))
+import os
+nr = "results/raw/score_rt_%s_A_cms165/no_record.json" % out
+if os.path.exists(nr): print("patients with no record under this arm (empty bundle, in no population):", json.load(open(nr))["no_record"])
 print("R-step counts (full stream):", open(rsteps).read().strip())

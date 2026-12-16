@@ -38,6 +38,15 @@ def main():
     files = sorted(glob.glob(os.path.join(a.patients, "*.json")))
     if a.limit: files = files[:a.limit]
     rawdir = os.path.join("results", "raw", f"score_{a.label}"); os.makedirs(rawdir, exist_ok=True)
+    # patients with no record at all (an empty assembled bundle: no Patient resource, e.g. every message of the patient unconvertible
+    # in a structural arm) are not scorable; they are counted, listed, and belong to no population (2026-12-16)
+    def empty_bundle(f):
+        head = open(f).read(400); return '"entry": []' in head or '"entry":[]' in head
+    no_record = [os.path.basename(f)[:-5] for f in files if empty_bundle(f)]
+    if no_record:
+        files = [f for f in files if os.path.basename(f)[:-5] not in set(no_record)]
+        json.dump({"label": a.label, "no_record": len(no_record), "patients": no_record}, open(os.path.join(rawdir, "no_record.json"), "w"))
+        print(f"NO_RECORD {a.label}: {len(no_record)} patients with an empty bundle (no Patient resource): not scored, in no population")
     totals = {p: 0 for p in POPS}; per_patient = {}; batches = []; failures = []; t0 = time.time()
     def run_batch(i):
         chunk = files[i:i+a.batch]; mrs = []; local_fail = []
