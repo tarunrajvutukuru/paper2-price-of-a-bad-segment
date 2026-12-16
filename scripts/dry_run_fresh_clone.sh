@@ -5,7 +5,7 @@
 # the committed join-proof fixtures. Inputs the repository does not carry (eCQI packages, CMS2 test cases) are copied from this working copy
 # and listed. The population is not regenerated (that is the post-submission full reproduction).
 # Usage: bash scripts/dry_run_fresh_clone.sh [DEST=~/paper2_dryrun]
-set -uo pipefail; SRC="$(cd "$(dirname "$0")/.." && pwd)"; DEST="${1:-$HOME/paper2_dryrun}"; T0=$(date +%s); LOG="$SRC/evidence/dry_run_fresh_clone_$(date +%F).log"
+set -uo pipefail; SRC="$(cd "$(dirname "$0")/.." && pwd)"; DEST="${1:-$HOME/paper2_dryrun}"; T0=$(date +%s); LOG="$SRC/evidence/dry_run_fresh_clone_$(date +%F).txt"
 rm -rf "$DEST"; git clone -q "https://github.com/tarunrajvutukuru/paper2-price-of-a-bad-segment.git" "$DEST" || { echo "clone failed"; exit 1; }
 cd "$DEST"; echo "clone at $(git rev-parse --short HEAD) $(date '+%F %T')" | tee "$LOG"
 ( cd tools/v2fhir && mvn -q package 2>&1 | tail -2 ); [ -s tools/v2fhir/target/v2fhir.jar ] && echo "converter wrapper built" | tee -a "$LOG" || { echo "converter build FAILED" | tee -a "$LOG"; exit 1; }

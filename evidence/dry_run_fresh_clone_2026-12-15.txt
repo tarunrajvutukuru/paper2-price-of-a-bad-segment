@@ -1,0 +1,30 @@
+clone at ce72cfa 2026-12-15 19:15:15
+converter wrapper built
+copied inputs: pkgs/cms165, pkgs/cms122, pkgs/cms2 (eCQI packages), pkgs/tc (CMS2 test cases)
+bundle cms165: rebuilt sha256 d7fa85b80e14500a differs from working copy c8798d864d1d2e0b (comparing value-set contents)
+  value sets 33 vs 33; differing expansions: 0
+bundle cms122: rebuilt sha256 a520e1d907d0e4a3 differs from working copy 56def82b15e69f5e (comparing value-set contents)
+  value sets 26 vs 26; differing expansions: 0
+bundle cms2: rebuilt sha256 40bf24706303fe86 differs from working copy 3659fea96ee7b7c9 (comparing value-set contents)
+  value sets 15 vs 15; differing expansions: 0
+MATCH C16_NUMERFail_noBP 
+2026-12-15 dry_cms165_deck: 16 of 16 test cases MATCH (bundle pkgs/cms165_ecqm-fhir-update-2025.json; engine cmd: fqm-execution)
+MATCH CMS2FHIR-v1.0.000-NUMERPass-17yoPositiveAdolescentDepressionScreeningandMedsActive 
+2026-12-15 dry_cms2: 36 of 36 test cases MATCH (bundle pkgs/cms2_ecqm-fhir-update-2025.json; engine cmd: fqm-execution)
+converted 60 ok, 0 failed, zone America/New_York, out /tmp/dry_probe
+obx_99LOINC {('Observation.code', 'urn:id:99LOINC'): 12, ('Encounter.type', None): 6}
+obx_LN {('Observation.code', 'http://loinc.org'): 12, ('Encounter.type', None): 6}
+obx_LNC {('Observation.code', 'urn:id:LNC'): 12, ('Encounter.type', None): 6}
+obx_LOINC {('Observation.code', 'urn:id:LOINC'): 12, ('Encounter.type', None): 6}
+obx_v3loinc {('Observation.code', 'http://loinc.org'): 12, ('Encounter.type', None): 6}
+prb_SCT {('Condition.code', 'http://snomed.info/sct'): 3, ('Encounter.type', None): 3}
+prb_SNM {('Condition.code', 'http://terminology.hl7.org/CodeSystem/snm'): 3, ('Encounter.type', None): 3}
+prb_SNOMED {('Condition.code', 'urn:id:SNOMED'): 3, ('Encounter.type', None): 3}
+pv1_SCT {('Encounter.type', None): 3}
+pv1_SNM {('Encounter.type', None): 3}
+pv1_SNOMED {('Encounter.type', None): 3}
+pairs compared 0
+touched folders 10; manifest rows 44; unmatched edits 0; files compared 452; byte-identical 452; differing 0
+inversion: 452 files compared, 0 differing: PASS
+dry run total 143s
+Note on bundle hashes: rebuilt bundles differ from the working copy only in VSAC retrieval stamps: ValueSet.date and meta.lastUpdated on the value sets VSAC re-served, and expansion.identifier and expansion.timestamp. Value-set membership is identical (differing expansions: 0 for all three bundles), and the engine reproduces the CMS165 deck 16/16 and the CMS2 cases 36/36 on the rebuilt bundles. Earlier run the same day at 19:01 used a flat join-proof folder for the inversion step and compared zero files; the script now uses tests/dry_run_stream and fails on an empty comparison.
