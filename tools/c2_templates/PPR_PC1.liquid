@@ -2,7 +2,7 @@
 Author root template for PPR^PC1 (problem list), added to the second converter arm (c2+) because the shipped
 template set at commit 5af2dcf has no PPR_PC1 template. Patient and Encounter come from the shipped partials
 with the shipped id rules; each PRB segment becomes one Condition mirroring the first converter's PRB Condition
-field for field. Written from the FHIR R4 Condition v2 mapping. No shipped file is modified.
+field for field (PRB-9 resolution date to abatementDateTime added 2026-12-16 after the clean-arm gate trace). Written from the FHIR R4 Condition v2 mapping. No shipped file is modified.
 {% endcomment -%}
 {% assign firstSegments = hl7v2Data | get_first_segments: 'PID|PD1|PV1|PV2|MSH' -%}
 {% assign prbSegmentLists = hl7v2Data | get_segment_lists: 'PRB' -%}
@@ -55,6 +55,9 @@ field for field. Written from the FHIR R4 Condition v2 mapping. No shipped file 
                     "encounter":{"reference":"{{ fullEncounterId }}"},
                     {% endif -%}
                     "onsetDateTime":"{{ prbSegment.16.Value | format_as_date_time }}",
+                    {% if prbSegment.9 -%}
+                    "abatementDateTime":"{{ prbSegment.9.Value | format_as_date_time }}",
+                    {% endif -%}
                     "recordedDate":"{{ prbSegment.2.Value | format_as_date_time }}"
                 },
                 "request":{"method":"PUT","url":"Condition/{{ conditionId }}"}

@@ -17,5 +17,5 @@ export CONV="pkgs/v2conv_c2/$MODE/$MSGSRC/A"
 bash scripts/run_assemble_score.sh "$MSGSRC" A "$OUT" 4 pkgs/synthea/trim_all 2>&1 \
   | grep -E "assembly diagnostics|assemble:|TOTAL|score:|RESULT" | tee -a "$LOG"
 T2=$(date +%s); echo "assemble + score: $((T2-T1)) s; total $((T2-T0)) s" | tee -a "$LOG"
-python3 scripts/c2_gate_table.py "$REF" "$OUT" "$CONV/r_steps.json" | tee -a "$LOG"
+ARM="c2+"; [ "$MODE" = "shipped" ] && ARM="c2-shipped"; python3 scripts/c2_gate_table.py "$REF" "$OUT" "$CONV/r_steps.json" "$ARM" | tee -a "$LOG"
 echo "c2+ clean gate end $(date '+%F %T')" | tee -a "$LOG"

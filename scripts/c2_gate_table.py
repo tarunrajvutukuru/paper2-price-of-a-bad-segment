@@ -4,6 +4,7 @@ with rule 3 counts and the R-step counts.
 Usage: python3 scripts/c2_gate_table.py REF OUT R_STEPS_JSON"""
 import json, re, sys, glob
 ref, out, rsteps = sys.argv[1:4]
+arm = sys.argv[4] if len(sys.argv) > 4 else "c2+"
 KEYS = ("initial-population", "denominator", "denominator-exclusion", "numerator")
 def pops(lab, m):
     t = open("results/score_rt_%s_A_%s.md" % (lab, m)).read()
@@ -20,7 +21,7 @@ print("\n## c2+ clean-arm gate: four components beside the first converter's cle
 print("| measure | arm | IPP | DEN | DENEX | NUM |")
 print("|---|---|---|---|---|---|")
 for m in ("cms165", "cms122"):
-    for lab, name in ((ref, "c1 (" + ref + ")"), (out, "c2+")):
+    for lab, name in ((ref, "c1 (" + ref + ")"), (out, arm)):
         print("| %s | %s | %s |" % (m.upper(), name, " | ".join(str(x) for x in pops(lab, m))))
 print("rule 3 applied: c1 %s; c2+ %s" % (r3(ref), r3(out)))
 import os
