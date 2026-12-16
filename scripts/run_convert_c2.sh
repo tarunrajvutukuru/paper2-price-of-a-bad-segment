@@ -11,10 +11,18 @@ rm -rf "$WORK" "$OUT"; mkdir -p "$WORK/tpl" "$WORK/in" "$WORK/out" "$OUT"
 cp -R tools/fhir-converter/data/Templates/Hl7v2/. "$WORK/tpl/"
 [ "$MODE" = "plus" ] && cp tools/c2_templates/PPR_PC1.liquid "$WORK/tpl/"
 T0=$(date +%s)
-find "$PWD/$MSG" -name "*.hl7" | while read -r f; do
-  t=$(basename "$f" .hl7 | sed -E 's/^[0-9]+_//' | tr a-z A-Z); mkdir -p "$WORK/in/$t"
-  ln -s "$f" "$WORK/in/$t/$(basename "$(dirname "$f")")_$(basename "$f")"
-done
+python3 - "$PWD/$MSG" "$WORK/in" <<'PY'
+import os, sys
+src, dst = sys.argv[1:3]; n = 0
+for patient in os.listdir(src):
+    pd = os.path.join(src, patient)
+    if not os.path.isdir(pd): continue
+    for f in os.listdir(pd):
+        if not f.endswith(".hl7"): continue
+        t = f[:-4].split("_", 1)[1].upper(); d = os.path.join(dst, t); os.makedirs(d, exist_ok=True)
+        os.symlink(os.path.join(pd, f), os.path.join(d, patient + "_" + f)); n += 1
+print("staged", n, "messages")
+PY
 for d in "$WORK"/in/*/; do
   t=$(basename "$d"); [ -f "$WORK/tpl/$t.liquid" ] || { echo "no root template $t: $(ls "$d" | wc -l | tr -d ' ') messages skipped"; continue; }
   mkdir -p "$WORK/out/$t"; dotnet "$CLI" convert -d "$WORK/tpl" -r "$t" -i "$d" -o "$WORK/out/$t" > "$WORK/$t.log" 2>&1
