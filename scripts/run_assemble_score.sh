@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SRC="$1"; ARM="$2"; OUT="$3"; W="${4:-4}"; SYN="${5:-}"
-V2="pkgs/v2/$SRC/$ARM"; CONV="pkgs/v2conv/$SRC/$ARM"; ASM="pkgs/v2asm/$OUT/$ARM"; ST0="pkgs/v2st0/$OUT/$ARM"
+V2="pkgs/v2/$SRC/$ARM"; CONV="${CONV:-pkgs/v2conv/$SRC/$ARM}"; ASM="pkgs/v2asm/$OUT/$ARM"; ST0="pkgs/v2st0/$OUT/$ARM"
 mkdir -p "$ASM" "$ST0" results/raw
 T0=$(date +%s); : > "results/raw/assemble_${OUT}_${ARM}.jsonl"
 IDX=""; if [ -n "$SYN" ]; then IDX="results/raw/synthea_index.json"; [ -s "$IDX" ] || python3 scripts/build_src_index.py "$SYN" "$IDX"; fi   # index reused when present (2026-12-14)
