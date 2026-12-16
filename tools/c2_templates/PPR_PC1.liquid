@@ -1,0 +1,64 @@
+{% comment -%}
+Author root template for PPR^PC1 (problem list), added to the second converter arm (c2+) because the shipped
+template set at commit 5af2dcf has no PPR_PC1 template. Patient and Encounter come from the shipped partials
+with the shipped id rules; each PRB segment becomes one Condition mirroring the first converter's PRB Condition
+field for field. Written from the FHIR R4 Condition v2 mapping. No shipped file is modified.
+{% endcomment -%}
+{% assign firstSegments = hl7v2Data | get_first_segments: 'PID|PD1|PV1|PV2|MSH' -%}
+{% assign prbSegmentLists = hl7v2Data | get_segment_lists: 'PRB' -%}
+{% evaluate bundleID using 'ID/Bundle' Data: firstSegments.MSH.10 -%}
+{
+    "resourceType": "Bundle",
+    "type": "batch",
+    {% if firstSegments.MSH.7 -%}
+    "timestamp":"{{ firstSegments.MSH.7.Value | format_as_date_time }}",
+    {% endif -%}
+    "identifier": { "value":"{{ firstSegments.MSH.10.Value }}" },
+    "id":"{{ bundleID }}",
+    "entry": [
+        {% evaluate patientId using 'ID/Patient' PID: firstSegments.PID, type: 'First' -%}
+        {% assign fullPatientId = patientId | prepend: 'Patient/' -%}
+        {% evaluate messageHeaderId using 'ID/MessageHeader' MSH: firstSegments.MSH -%}
+        {% include 'Resource/MessageHeader' MSH: firstSegments.MSH, ID: messageHeaderId -%}
+        {% include 'Resource/Patient' PID: firstSegments.PID, PD1: firstSegments.PD1, ID: patientId -%}
+        {% if firstSegments.PV1 -%}
+            {% evaluate encounterId using 'ID/Encounter' PV1: firstSegments.PV1, baseId: patientId -%}
+            {% include 'Resource/Encounter' Root_Template: 'PPR_PC1', PV1: firstSegments.PV1, PV2: firstSegments.PV2, ID: encounterId -%}
+            {% include 'Reference/Encounter/Subject' ID: encounterId, REF: fullPatientId -%}
+            {% assign fullEncounterId = encounterId | prepend: 'Encounter/' -%}
+        {% endif -%}
+        {% for prbSegment in prbSegmentLists.PRB -%}
+            {% assign conditionSeed = prbSegment.4.1.Value | prepend: 'PRB-' -%}
+            {% assign conditionId = conditionSeed | generate_uuid -%}
+            {
+                "fullUrl":"urn:uuid:{{ conditionId }}",
+                "resource":{
+                    "resourceType":"Condition",
+                    "id":"{{ conditionId }}",
+                    "identifier":[
+                        {% if firstSegments.PV1.19 -%}
+                        {
+                            {% include 'DataType/CX' CX: firstSegments.PV1.19 -%}
+                            "type":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/v2-0203","code":"VN"}],"text":"visit number"}
+                        },
+                        {% endif -%}
+                        { "system":"urn:id:extID", "value":"{{ prbSegment.4.1.Value }}" }
+                    ],
+                    "clinicalStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-clinical","code":"{{ prbSegment.14.1.Value | downcase }}"}]},
+                    "verificationStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-ver-status","code":"{{ prbSegment.13.1.Value | downcase }}"}]},
+                    "category":[{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-category","code":"problem-list-item","display":"Problem List Item"}],"text":"Problem List Item"}],
+                    "code":{
+                        {% include 'DataType/CWECodeableConcept' CWE: prbSegment.3 -%}
+                    },
+                    "subject":{"reference":"{{ fullPatientId }}"},
+                    {% if fullEncounterId -%}
+                    "encounter":{"reference":"{{ fullEncounterId }}"},
+                    {% endif -%}
+                    "onsetDateTime":"{{ prbSegment.16.Value | format_as_date_time }}",
+                    "recordedDate":"{{ prbSegment.2.Value | format_as_date_time }}"
+                },
+                "request":{"method":"PUT","url":"Condition/{{ conditionId }}"}
+            },
+        {% endfor -%}
+    ]
+}
