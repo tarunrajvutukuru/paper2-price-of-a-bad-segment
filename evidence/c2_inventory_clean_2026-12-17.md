@@ -208,3 +208,8 @@ Patients whose order of measure-read entries differs: 22481 (compared as multise
 | Specimen.meta.extension.valueString | 12846 | 0 |
 | Specimen.resourceType | 12846 | 51597 |
 | Specimen.type.text | 12846 | 0 |
+
+## Trace of the date rows (scripts/c2_dst_pairs.py, evidence/c2_dst_pairs_2026-12-17.txt)
+Every differing date pairs with one of the same wall-clock time; unpaired 0.
+All pairs are 01:00-01:59 local on a fall-back Sunday: first converter -04:00, c2+ -05:00.
+Named convention (repeated hour); no population effect on the clean arm (gate identical, 22,481 patients).
