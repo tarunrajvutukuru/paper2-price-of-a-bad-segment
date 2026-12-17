@@ -9,3 +9,34 @@ convert seconds 1742
 r_steps seconds 462
 converted tree: pkgs/v2conv_c2/plus/cm3/A
 conversion + R steps: 2448 s
+assembly and scoring restarted 2026-12-16 22:12:50 in ~/paper2; HEAD 5e871d8
+assemble: 2313s
+assembly diagnostics over 22481 patients: {"messages": 513875, "converted": 513875, "convert_errors": 0, "dropped_identity": 0, "patients_in_group": 22481, "patients_retired": 0, "side_channel_sources": 22481, "encounters_in": 513875, "encounters_merged": 190920, "bp_panels": 25905, "bp_unpaired": 0, "enc_type_repaired": 322955, "side_channel_added": 1636717, "side_channel_encounter_refs_dropped": 651007, "side_channel_source_missing": 0}
+TOTAL rt_c2p_A_cms165: IPP 2513 DEN 2513 DENEX 245 NUM 1470 rate 0.6481481481481481 in 556s
+TOTAL rt_c2p_A_cms122: IPP 1433 DEN 1433 DENEX 34 NUM 343 rate 0.24517512508934952 in 437s
+score: 1009s
+RESULT: PASS
+assemble + score: 3369 s
+
+## c2+ clean-arm gate: four components beside the first converter's clean arm
+| measure | arm | IPP | DEN | DENEX | NUM |
+|---|---|---|---|---|---|
+| CMS165 | c1 (cm5) | 2513 | 2513 | 245 | 1470 |
+| CMS165 | c2+ | 2513 | 2513 | 245 | 1470 |
+| CMS122 | c1 (cm5) | 1433 | 1433 | 34 | 343 |
+| CMS122 | c2+ | 1433 | 1433 | 34 | 343 |
+rule 3 applied: c1 385700; c2+ 385700
+R-step counts (full stream): {
+ "files": 513875,
+ "r1_dropped_MessageHeader": 513875,
+ "r1_dropped_Provenance": 217599,
+ "r6_status_finished": 89424,
+ "r4_type_system_cleared": 513875,
+ "r3_dg1_encounter": 51840,
+ "r3_dg1_category": 51840,
+ "r2_observation_encounter": 64656,
+ "r7_skipped_no_spm4": 51810,
+ "r7_observation_category": 12846,
+ "messages": 513875
+}
+c2+ gate run 2 end 2026-12-16 23:09:00
