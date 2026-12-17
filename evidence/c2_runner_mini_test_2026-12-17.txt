@@ -1,0 +1,86 @@
+c2+ runner mini test, HEAD dbe2d03
+--- first converter
+inject: 0s; touched folders 7; zone America/New_York
+converted 282 ok, 0 failed, zone America/New_York, out pkgs/v2conv/inj_miniNV20s1
+convert: 5s
+assemble: 1s; new bundles 7
+splice: 23 clean + 7 new = 30 bundles
+TOTAL rt_miniNV20s1_cms165: IPP 2 DEN 2 DENEX 0 NUM 2 rate 1.0 in 4s
+  cms165 | population | ref | test |
+  cms165 | initial-population | 2 | 2 |
+  cms165 | denominator | 2 | 2 |
+  cms165 | denominator-exclusion | 0 | 0 |
+  cms165 | numerator | 2 | 2 |
+  cms165 | identical | 30 |
+  cms165 DEN: delta +0.00 [+0.00, +0.00] includes 0
+  cms165 DENEX: delta +0.00 [+0.00, +0.00] includes 0
+  cms165 NUM: delta +0.00 [+0.00, +0.00] includes 0
+  cms165 rate_pp: delta +0.00 [+0.00, +0.00] includes 0
+  cms165 ref DEN 2 DENEX 0 NUM 2 | test DEN 2 DENEX 0 NUM 2 | clusters 30
+TOTAL rt_miniNV20s1_cms122: IPP 1 DEN 1 DENEX 0 NUM 0 rate 0.0 in 3s
+  cms122 | population | ref | test |
+  cms122 | initial-population | 1 | 1 |
+  cms122 | denominator | 1 | 1 |
+  cms122 | denominator-exclusion | 0 | 0 |
+  cms122 | numerator | 0 | 0 |
+  cms122 | identical | 30 |
+  cms122 DEN: delta +0.00 [+0.00, +0.00] includes 0
+  cms122 DENEX: delta +0.00 [+0.00, +0.00] includes 0
+  cms122 NUM: delta +0.00 [+0.00, +0.00] includes 0
+  cms122 rate_pp: delta +0.00 [+0.00, +0.00] includes 0
+  cms122 ref DEN 1 DENEX 0 NUM 0 | test DEN 1 DENEX 0 NUM 0 | clusters 30
+score+compare: 7s; total 13s
+--- c2+
+c2+ injected run c2_miniNV20s1: NV 0.20 seed 1; messages pkgs/v2/mini/A; clean reference c2pmini; HEAD dbe2d03
+author template e6e96e6946e754e2
+inject: 0s; touched folders 7; zone America/New_York; manifest sha256 c2215b98e1f3e5ad2b11d16f0be6b3bfba95ce3ce69f6ff3575e8380c442950e
+ADT_A04: in 46 out 46
+ORU_R01: in 41 out 41
+PPR_PC1: in 195 out 195
+convert seconds 4
+convert + R steps: 5s
+assemble: 1s; new bundles 7
+splice: 23 clean + 7 new = 30 bundles
+TOTAL rt_c2_miniNV20s1_cms165: IPP 2 DEN 2 DENEX 0 NUM 2 rate 1.0 in 3s
+  cms165 | population | ref | test |
+  cms165 | initial-population | 2 | 2 |
+  cms165 | denominator | 2 | 2 |
+  cms165 | denominator-exclusion | 0 | 0 |
+  cms165 | numerator | 2 | 2 |
+  cms165 | identical | 30 |
+  cms165 DEN: delta +0.00 [+0.00, +0.00] includes 0
+  cms165 DENEX: delta +0.00 [+0.00, +0.00] includes 0
+  cms165 NUM: delta +0.00 [+0.00, +0.00] includes 0
+  cms165 rate_pp: delta +0.00 [+0.00, +0.00] includes 0
+  cms165 ref DEN 2 DENEX 0 NUM 2 | test DEN 2 DENEX 0 NUM 2 | clusters 30
+TOTAL rt_c2_miniNV20s1_cms122: IPP 1 DEN 1 DENEX 0 NUM 0 rate 0.0 in 3s
+  cms122 | population | ref | test |
+  cms122 | initial-population | 1 | 1 |
+  cms122 | denominator | 1 | 1 |
+  cms122 | denominator-exclusion | 0 | 0 |
+  cms122 | numerator | 0 | 0 |
+  cms122 | identical | 30 |
+  cms122 DEN: delta +0.00 [+0.00, +0.00] includes 0
+  cms122 DENEX: delta +0.00 [+0.00, +0.00] includes 0
+  cms122 NUM: delta +0.00 [+0.00, +0.00] includes 0
+  cms122 rate_pp: delta +0.00 [+0.00, +0.00] includes 0
+  cms122 ref DEN 1 DENEX 0 NUM 0 | test DEN 1 DENEX 0 NUM 0 | clusters 30
+score+compare: 7s; total 13s
+manifests identical: yes
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/tarunrajvutukuru/paper2//tmp/c2_clean_touched_c2_miniNV20s1'
+--- R-step counts, injected against clean for the same folders
+| R-step count | clean, same folders | injected | equal |
+|---|---|---|---|
+| files | 282 | 282 | yes |
+| messages | 282 | 282 | yes |
+| r1_dropped_MessageHeader | 282 | 282 | yes |
+| r1_dropped_Provenance | 133 | 133 | yes |
+| r2_observation_encounter | 64 | 64 | yes |
+| r3_dg1_category | 57 | 57 | yes |
+| r3_dg1_encounter | 57 | 57 | yes |
+| r4_type_system_cleared | 282 | 282 | yes |
+| r6_status_finished | 46 | 46 | yes |
+| r7_observation_category | 18 | 18 | yes |
+| r7_skipped_no_spm4 | 46 | 46 | yes |
