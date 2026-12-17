@@ -137,7 +137,8 @@ def main(msg_dir, conv_dir, out, stage0_out=None, src_dir=None):
         # status (PRB-14) in the context of a visit (Condition.encounter set by the converter from the message's PV1) also carries the
         # encounter-diagnosis category. Added, never replaced; status, verification, onset and code untouched; counted; inverse removes it.
         diag["rule3_applied"] = 0
-        for e in kept:
+        # NO_RULE3=1 (structural row "native chronic-diagnosis", 2026-12-17): rule 3 skipped, nothing else changes; unset by default
+        for e in ([] if os.environ.get("NO_RULE3") == "1" else kept):
             r = e["resource"]
             if r["resourceType"] != "Condition": continue
             cats = [c.get("code") for cat in r.get("category", []) for c in cat.get("coding", [])]
