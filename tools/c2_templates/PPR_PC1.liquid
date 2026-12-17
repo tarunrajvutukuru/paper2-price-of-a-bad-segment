@@ -2,7 +2,7 @@
 Author root template for PPR^PC1 (problem list), added to the second converter arm (c2+) because the shipped
 template set at commit 5af2dcf has no PPR_PC1 template. Patient and Encounter come from the shipped partials
 with the shipped id rules; each PRB segment becomes one Condition mirroring the first converter's PRB Condition
-field for field (PRB-9 resolution date to abatementDateTime added 2026-12-16 after the clean-arm gate trace). Written from the FHIR R4 Condition v2 mapping. No shipped file is modified.
+field for field: every PRB branch of the first converter's Condition.yml (v3, 2026-12-17: clinical and verification status through the FHIR R4 code lists, resolved when PRB-9 is present and PRB-14 is not a valid code, category from PRB-3, onset fallback to PRB-17, assertedDate from PRB-7, severity from PRB-26, visit number falling back to PID-18 then MSH-7; empty fields are left out; dates use the shipped templates' date call). Written from the FHIR R4 Condition v2 mapping. No shipped file is modified.
 {% endcomment -%}
 {% assign firstSegments = hl7v2Data | get_first_segments: 'PID|PD1|PV1|PV2|MSH' -%}
 {% assign prbSegmentLists = hl7v2Data | get_segment_lists: 'PRB' -%}
@@ -30,6 +30,16 @@ field for field (PRB-9 resolution date to abatementDateTime added 2026-12-16 aft
         {% for prbSegment in prbSegmentLists.PRB -%}
             {% assign conditionSeed = prbSegment.4.1.Value | prepend: 'PRB-' -%}
             {% assign conditionId = conditionSeed | generate_uuid -%}
+            {% assign csCode = prbSegment.14.1.Value -%}
+            {% assign csKey = '||' -%}
+            {% if prbSegment.14.1 -%}{% assign csKey = csCode | prepend: '|' | append: '|' -%}{% endif -%}
+            {% assign csValid = 'n' -%}
+            {% if '|active|recurrence|relapse|inactive|remission|resolved|' contains csKey -%}{% assign csValid = 'y' -%}{% endif -%}
+            {% assign vsCode = prbSegment.13.1.Value -%}
+            {% assign vsKey = '||' -%}
+            {% if prbSegment.13.1 -%}{% assign vsKey = vsCode | prepend: '|' | append: '|' -%}{% endif -%}
+            {% assign vsValid = 'n' -%}
+            {% if '|unconfirmed|provisional|differential|confirmed|refuted|entered-in-error|' contains vsKey -%}{% assign vsValid = 'y' -%}{% endif -%}
             {
                 "fullUrl":"urn:uuid:{{ conditionId }}",
                 "resource":{
@@ -41,24 +51,58 @@ field for field (PRB-9 resolution date to abatementDateTime added 2026-12-16 aft
                             {% include 'DataType/CX' CX: firstSegments.PV1.19 -%}
                             "type":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/v2-0203","code":"VN"}],"text":"visit number"}
                         },
+                        {% elsif firstSegments.PID.18 -%}
+                        {
+                            {% include 'DataType/CX' CX: firstSegments.PID.18 -%}
+                            "type":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/v2-0203","code":"VN"}],"text":"visit number"}
+                        },
+                        {% elsif firstSegments.MSH.7 -%}
+                        {
+                            "value":"{{ firstSegments.MSH.7.Value }}",
+                            "type":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/v2-0203","code":"VN"}],"text":"visit number"}
+                        },
                         {% endif -%}
                         { "system":"urn:id:extID", "value":"{{ prbSegment.4.1.Value }}" }
                     ],
-                    "clinicalStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-clinical","code":"{{ prbSegment.14.1.Value | downcase }}"}]},
-                    "verificationStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-ver-status","code":"{{ prbSegment.13.1.Value | downcase }}"}]},
+                    {% if csValid == 'y' -%}
+                    "clinicalStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-clinical","code":"{{ csCode }}","display":"{{ csCode | capitalize }}"}]{% if prbSegment.14.2 %},"text":"{{ prbSegment.14.2.Value }}"{% endif %}},
+                    {% elsif prbSegment.9 -%}
+                    "clinicalStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-clinical","code":"resolved","display":"Resolved"}]},
+                    {% endif -%}
+                    {% if vsValid == 'y' -%}
+                    "verificationStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-ver-status","code":"{{ vsCode }}","display":"{% if vsCode == 'entered-in-error' %}Entered in Error{% else %}{{ vsCode | capitalize }}{% endif %}"}]{% if prbSegment.13.2 %},"text":"{{ prbSegment.13.2.Value }}"{% endif %}},
+                    {% endif -%}
+                    {% if prbSegment.3 -%}
                     "category":[{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-category","code":"problem-list-item","display":"Problem List Item"}],"text":"Problem List Item"}],
                     "code":{
                         {% include 'DataType/CWECodeableConcept' CWE: prbSegment.3 -%}
                     },
+                    {% else -%}
+                    "category":[{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-category","code":"encounter-diagnosis","display":"Encounter Diagnosis"}],"text":"Encounter Diagnosis"}],
+                    {% endif -%}
+                    {% if prbSegment.26 -%}
+                    "severity":{
+                        {% include 'DataType/CWECodeableConcept' CWE: prbSegment.26 -%}
+                    },
+                    {% endif -%}
                     "subject":{"reference":"{{ fullPatientId }}"},
                     {% if fullEncounterId -%}
                     "encounter":{"reference":"{{ fullEncounterId }}"},
                     {% endif -%}
+                    {% if prbSegment.16 -%}
                     "onsetDateTime":"{{ prbSegment.16.Value | format_as_date_time }}",
+                    {% elsif prbSegment.17 -%}
+                    "onsetString":"{{ prbSegment.17.Value }}",
+                    {% endif -%}
                     {% if prbSegment.9 -%}
                     "abatementDateTime":"{{ prbSegment.9.Value | format_as_date_time }}",
                     {% endif -%}
-                    "recordedDate":"{{ prbSegment.2.Value | format_as_date_time }}"
+                    {% if prbSegment.7 -%}
+                    "extension":[{"url":"http://hl7.org/fhir/StructureDefinition/condition-assertedDate","valueDateTime":"{{ prbSegment.7.Value | format_as_date_time }}"}],
+                    {% endif -%}
+                    {% if prbSegment.2 -%}
+                    "recordedDate":"{{ prbSegment.2.Value | format_as_date_time }}",
+                    {% endif -%}
                 },
                 "request":{"method":"PUT","url":"Condition/{{ conditionId }}"}
             },

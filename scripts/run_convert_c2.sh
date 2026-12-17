@@ -9,7 +9,8 @@ CLI=tools/fhir-converter/src/Microsoft.Health.Fhir.Liquid.Converter.Tool/bin/Rel
 MSG="pkgs/v2/$SRC/$ARM"; OUT="pkgs/v2conv_c2/$MODE/$SRC/$ARM"; WORK="/tmp/c2_work_${MODE}_${SRC}_${ARM}"
 rm -rf "$WORK" "$OUT"; mkdir -p "$WORK/tpl" "$WORK/in" "$WORK/out" "$OUT"
 cp -R tools/fhir-converter/data/Templates/Hl7v2/. "$WORK/tpl/"
-[ "$MODE" = "plus" ] && cp tools/c2_templates/PPR_PC1.liquid "$WORK/tpl/"
+PPR_TPL="${PPR_TPL:-tools/c2_templates/PPR_PC1.liquid}"  # override only for template probes; the pinned file is the default
+[ "$MODE" = "plus" ] && { cp "$PPR_TPL" "$WORK/tpl/PPR_PC1.liquid"; echo "author template $PPR_TPL $(shasum -a 256 "$PPR_TPL" | cut -c1-16)"; }
 T0=$(date +%s)
 python3 - "$PWD/$MSG" "$WORK/in" <<'PY'
 import os, sys

@@ -1,0 +1,152 @@
+pinned v2 (ce2b3909) vs c1
+B00 PRB-B00   cs       exp=active             c1=active                     c2=active                      
+B00 PRB-B00   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B00 PRB-B00   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B00 PRB-B00   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B01 PRB-B01   cs       exp=resolved           c1=resolved                   c2=-                          C2!=C1 
+B01 PRB-B01   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B01 PRB-B01   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B01 PRB-B01   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B02 PRB-B02   cs       exp=-                  c1=-                          c2=active                     C2!=C1 
+B02 PRB-B02   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B02 PRB-B02   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B02 PRB-B02   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B03 PRB-B03   cs       exp=resolved           c1=resolved                   c2=bogus                      C2!=C1 
+B03 PRB-B03   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B03 PRB-B03   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B03 PRB-B03   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B04 PRB-B04   cs       exp=inactive           c1=inactive                   c2=inactive                    
+B04 PRB-B04   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B04 PRB-B04   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B04 PRB-B04   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B05 PRB-B05   cs       exp=active             c1=active                     c2=active                      
+B05 PRB-B05   vs       exp=-                  c1=-                          c2=-                           
+B05 PRB-B05   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B05 PRB-B05   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B06 PRB-B06   cs       exp=active             c1=active                     c2=active                      
+B06 PRB-B06   vs       exp=-                  c1=-                          c2=xyz                        C2!=C1 
+B06 PRB-B06   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B06 PRB-B06   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B07 PRB-B07   cs       exp=active             c1=active                     c2=active                      
+B07 PRB-B07   vs       exp=entered-in-error   c1=entered-in-error           c2=entered-in-error            
+B07 PRB-B07   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B07 PRB-B07   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B08 PRB-B08   cs       exp=active             c1=active                     c2=active                      
+B08 PRB-B08   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B08 PRB-B08   cat      exp=encounter-diagnosis c1=encounter-diagnosis        c2=problem-list-item          C2!=C1 
+B08 PRB-B08   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B09 PRB-B09   cs       exp=active             c1=active                     c2=active                      
+B09 PRB-B09   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B09 PRB-B09   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B09 PRB-B09   onset    exp=str:childhood      c1=str:childhood              c2=-                          C2!=C1 
+B10 PRB-B10   cs       exp=active             c1=active                     c2=active                      
+B10 PRB-B10   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B10 PRB-B10   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B10 PRB-B10   onset    exp=-                  c1=-                          c2=-                           
+B11 PRB-B11   cs       exp=active             c1=active                     c2=active                      
+B11 PRB-B11   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B11 PRB-B11   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B11 PRB-B11   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B11 PRB-B11   asserted exp=set                c1=2024-03-10T08:00:00-04:00  c2=-                          C2!=C1 
+B12 PRB-B12   cs       exp=active             c1=active                     c2=active                      
+B12 PRB-B12   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B12 PRB-B12   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B12 PRB-B12   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B12 PRB-B12   sev      exp=24484000           c1=24484000                   c2=-                          C2!=C1 
+B13 PRB-B13   cs       exp=active             c1=active                     c2=active                      
+B13 PRB-B13   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B13 PRB-B13   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B13 PRB-B13   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B14 PRB-B14   cs       exp=active             c1=active                     c2=active                      
+B14 PRB-B14   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B14 PRB-B14   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B14 PRB-B14   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B14 PRB-B14   vn       exp=ACCT42             c1=ACCT42                     c2=-                          C2!=C1 
+B15 PRB-B15   cs       exp=active             c1=active                     c2=active                      
+B15 PRB-B15   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B15 PRB-B15   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B15 PRB-B15   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B15 PRB-B15   vn       exp=20261014093000     c1=20261014093000             c2=-                          C2!=C1 
+B16 PRB-B16a  cs       exp=active             c1=active                     c2=active                      
+B16 PRB-B16a  vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B16 PRB-B16a  cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B16 PRB-B16a  onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B16 PRB-B16b  cs       exp=resolved           c1=resolved                   c2=-                          C2!=C1 
+B16 PRB-B16b  vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B16 PRB-B16b  cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B16 PRB-B16b  onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+conditions 18; fields compared 198; c2!=c1 11; c1!=expectation 0
+v3 draft vs c1
+B00 PRB-B00   cs       exp=active             c1=active                     c2=active                      
+B00 PRB-B00   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B00 PRB-B00   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B00 PRB-B00   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B01 PRB-B01   cs       exp=resolved           c1=resolved                   c2=resolved                    
+B01 PRB-B01   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B01 PRB-B01   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B01 PRB-B01   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B02 PRB-B02   cs       exp=-                  c1=-                          c2=-                           
+B02 PRB-B02   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B02 PRB-B02   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B02 PRB-B02   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B03 PRB-B03   cs       exp=resolved           c1=resolved                   c2=resolved                    
+B03 PRB-B03   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B03 PRB-B03   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B03 PRB-B03   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B04 PRB-B04   cs       exp=inactive           c1=inactive                   c2=inactive                    
+B04 PRB-B04   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B04 PRB-B04   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B04 PRB-B04   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B05 PRB-B05   cs       exp=active             c1=active                     c2=active                      
+B05 PRB-B05   vs       exp=-                  c1=-                          c2=-                           
+B05 PRB-B05   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B05 PRB-B05   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B06 PRB-B06   cs       exp=active             c1=active                     c2=active                      
+B06 PRB-B06   vs       exp=-                  c1=-                          c2=-                           
+B06 PRB-B06   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B06 PRB-B06   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B07 PRB-B07   cs       exp=active             c1=active                     c2=active                      
+B07 PRB-B07   vs       exp=entered-in-error   c1=entered-in-error           c2=entered-in-error            
+B07 PRB-B07   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B07 PRB-B07   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B08 PRB-B08   cs       exp=active             c1=active                     c2=active                      
+B08 PRB-B08   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B08 PRB-B08   cat      exp=encounter-diagnosis c1=encounter-diagnosis        c2=encounter-diagnosis         
+B08 PRB-B08   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B09 PRB-B09   cs       exp=active             c1=active                     c2=active                      
+B09 PRB-B09   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B09 PRB-B09   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B09 PRB-B09   onset    exp=str:childhood      c1=str:childhood              c2=str:childhood               
+B10 PRB-B10   cs       exp=active             c1=active                     c2=active                      
+B10 PRB-B10   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B10 PRB-B10   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B10 PRB-B10   onset    exp=-                  c1=-                          c2=-                           
+B11 PRB-B11   cs       exp=active             c1=active                     c2=active                      
+B11 PRB-B11   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B11 PRB-B11   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B11 PRB-B11   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B12 PRB-B12   cs       exp=active             c1=active                     c2=active                      
+B12 PRB-B12   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B12 PRB-B12   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B12 PRB-B12   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B13 PRB-B13   cs       exp=active             c1=active                     c2=active                      
+B13 PRB-B13   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B13 PRB-B13   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B13 PRB-B13   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B14 PRB-B14   cs       exp=active             c1=active                     c2=active                      
+B14 PRB-B14   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B14 PRB-B14   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B14 PRB-B14   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B15 PRB-B15   cs       exp=active             c1=active                     c2=active                      
+B15 PRB-B15   vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B15 PRB-B15   cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B15 PRB-B15   onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B16 PRB-B16a  cs       exp=active             c1=active                     c2=active                      
+B16 PRB-B16a  vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B16 PRB-B16a  cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B16 PRB-B16a  onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+B16 PRB-B16b  cs       exp=resolved           c1=resolved                   c2=resolved                    
+B16 PRB-B16b  vs       exp=confirmed          c1=confirmed                  c2=confirmed                   
+B16 PRB-B16b  cat      exp=problem-list-item  c1=problem-list-item          c2=problem-list-item           
+B16 PRB-B16b  onset    exp=set                c1=2024-03-05T10:15:00-05:00  c2=2024-03-05T10:15:00-05:00   
+conditions 18; fields compared 198; c2!=c1 0; c1!=expectation 0

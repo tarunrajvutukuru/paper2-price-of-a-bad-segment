@@ -1,0 +1,321 @@
+{
+ "B00": {
+  "note": "baseline, as the stream",
+  "conditions": {
+   "PRB-B00": {
+    "cs": "active",
+    "vs": "confirmed",
+    "cat": "problem-list-item",
+    "code": "38341003",
+    "onset": "set",
+    "abat": "-",
+    "rec": "set",
+    "asserted": "-",
+    "sev": "-",
+    "vn": "V4200",
+    "enc": "y"
+   }
+  }
+ },
+ "B01": {
+  "note": "PRB-14 empty, PRB-9 set: resolved",
+  "conditions": {
+   "PRB-B01": {
+    "cs": "resolved",
+    "vs": "confirmed",
+    "cat": "problem-list-item",
+    "code": "38341003",
+    "onset": "set",
+    "abat": "set",
+    "rec": "set",
+    "asserted": "-",
+    "sev": "-",
+    "vn": "V4200",
+    "enc": "y"
+   }
+  }
+ },
+ "B02": {
+  "note": "PRB-14 upper case, no PRB-9",
+  "conditions": {
+   "PRB-B02": {
+    "cs": "-",
+    "vs": "confirmed",
+    "cat": "problem-list-item",
+    "code": "38341003",
+    "onset": "set",
+    "abat": "-",
+    "rec": "set",
+    "asserted": "-",
+    "sev": "-",
+    "vn": "V4200",
+    "enc": "y"
+   }
+  }
+ },
+ "B03": {
+  "note": "PRB-14 not a code, PRB-9 set",
+  "conditions": {
+   "PRB-B03": {
+    "cs": "resolved",
+    "vs": "confirmed",
+    "cat": "problem-list-item",
+    "code": "38341003",
+    "onset": "set",
+    "abat": "set",
+    "rec": "set",
+    "asserted": "-",
+    "sev": "-",
+    "vn": "V4200",
+    "enc": "y"
+   }
+  }
+ },
+ "B04": {
+  "note": "PRB-14 inactive, PRB-9 set: valid code wins",
+  "conditions": {
+   "PRB-B04": {
+    "cs": "inactive",
+    "vs": "confirmed",
+    "cat": "problem-list-item",
+    "code": "38341003",
+    "onset": "set",
+    "abat": "set",
+    "rec": "set",
+    "asserted": "-",
+    "sev": "-",
+    "vn": "V4200",
+    "enc": "y"
+   }
+  }
+ },
+ "B05": {
+  "note": "PRB-13 empty",
+  "conditions": {
+   "PRB-B05": {
+    "cs": "active",
+    "vs": "-",
+    "cat": "problem-list-item",
+    "code": "38341003",
+    "onset": "set",
+    "abat": "-",
+    "rec": "set",
+    "asserted": "-",
+    "sev": "-",
+    "vn": "V4200",
+    "enc": "y"
+   }
+  }
+ },
+ "B06": {
+  "note": "PRB-13 not a code",
+  "conditions": {
+   "PRB-B06": {
+    "cs": "active",
+    "vs": "-",
+    "cat": "problem-list-item",
+    "code": "38341003",
+    "onset": "set",
+    "abat": "-",
+    "rec": "set",
+    "asserted": "-",
+    "sev": "-",
+    "vn": "V4200",
+    "enc": "y"
+   }
+  }
+ },
+ "B07": {
+  "note": "PRB-13 entered-in-error",
+  "conditions": {
+   "PRB-B07": {
+    "cs": "active",
+    "vs": "entered-in-error",
+    "cat": "problem-list-item",
+    "code": "38341003",
+    "onset": "set",
+    "abat": "-",
+    "rec": "set",
+    "asserted": "-",
+    "sev": "-",
+    "vn": "V4200",
+    "enc": "y"
+   }
+  }
+ },
+ "B08": {
+  "note": "PRB-3 empty: encounter-diagnosis, no code",
+  "conditions": {
+   "PRB-B08": {
+    "cs": "active",
+    "vs": "confirmed",
+    "cat": "encounter-diagnosis",
+    "code": "-",
+    "onset": "set",
+    "abat": "-",
+    "rec": "set",
+    "asserted": "-",
+    "sev": "-",
+    "vn": "V4200",
+    "enc": "y"
+   }
+  }
+ },
+ "B09": {
+  "note": "PRB-16 empty, PRB-17 text",
+  "conditions": {
+   "PRB-B09": {
+    "cs": "active",
+    "vs": "confirmed",
+    "cat": "problem-list-item",
+    "code": "38341003",
+    "onset": "str:childhood",
+    "abat": "-",
+    "rec": "set",
+    "asserted": "-",
+    "sev": "-",
+    "vn": "V4200",
+    "enc": "y"
+   }
+  }
+ },
+ "B10": {
+  "note": "PRB-16 and PRB-17 empty",
+  "conditions": {
+   "PRB-B10": {
+    "cs": "active",
+    "vs": "confirmed",
+    "cat": "problem-list-item",
+    "code": "38341003",
+    "onset": "-",
+    "abat": "-",
+    "rec": "set",
+    "asserted": "-",
+    "sev": "-",
+    "vn": "V4200",
+    "enc": "y"
+   }
+  }
+ },
+ "B11": {
+  "note": "PRB-7 set: assertedDate",
+  "conditions": {
+   "PRB-B11": {
+    "cs": "active",
+    "vs": "confirmed",
+    "cat": "problem-list-item",
+    "code": "38341003",
+    "onset": "set",
+    "abat": "-",
+    "rec": "set",
+    "asserted": "set",
+    "sev": "-",
+    "vn": "V4200",
+    "enc": "y"
+   }
+  }
+ },
+ "B12": {
+  "note": "PRB-26 set: severity",
+  "conditions": {
+   "PRB-B12": {
+    "cs": "active",
+    "vs": "confirmed",
+    "cat": "problem-list-item",
+    "code": "38341003",
+    "onset": "set",
+    "abat": "-",
+    "rec": "set",
+    "asserted": "-",
+    "sev": "24484000",
+    "vn": "V4200",
+    "enc": "y"
+   }
+  }
+ },
+ "B13": {
+  "note": "PRB-2 empty",
+  "conditions": {
+   "PRB-B13": {
+    "cs": "active",
+    "vs": "confirmed",
+    "cat": "problem-list-item",
+    "code": "38341003",
+    "onset": "set",
+    "abat": "-",
+    "rec": "-",
+    "asserted": "-",
+    "sev": "-",
+    "vn": "V4200",
+    "enc": "y"
+   }
+  }
+ },
+ "B14": {
+  "note": "PV1-19 empty, PID-18 set",
+  "conditions": {
+   "PRB-B14": {
+    "cs": "active",
+    "vs": "confirmed",
+    "cat": "problem-list-item",
+    "code": "38341003",
+    "onset": "set",
+    "abat": "-",
+    "rec": "set",
+    "asserted": "-",
+    "sev": "-",
+    "vn": "ACCT42",
+    "enc": "y"
+   }
+  }
+ },
+ "B15": {
+  "note": "PV1-19 and PID-18 empty: MSH-7",
+  "conditions": {
+   "PRB-B15": {
+    "cs": "active",
+    "vs": "confirmed",
+    "cat": "problem-list-item",
+    "code": "38341003",
+    "onset": "set",
+    "abat": "-",
+    "rec": "set",
+    "asserted": "-",
+    "sev": "-",
+    "vn": "20261014093000",
+    "enc": "y"
+   }
+  }
+ },
+ "B16": {
+  "note": "two PRB segments, one resolved by PRB-9",
+  "conditions": {
+   "PRB-B16a": {
+    "cs": "active",
+    "vs": "confirmed",
+    "cat": "problem-list-item",
+    "code": "38341003",
+    "onset": "set",
+    "abat": "-",
+    "rec": "set",
+    "asserted": "-",
+    "sev": "-",
+    "vn": "V4200",
+    "enc": "y"
+   },
+   "PRB-B16b": {
+    "cs": "resolved",
+    "vs": "confirmed",
+    "cat": "problem-list-item",
+    "code": "38341003",
+    "onset": "set",
+    "abat": "set",
+    "rec": "set",
+    "asserted": "-",
+    "sev": "-",
+    "vn": "V4200",
+    "enc": "y"
+   }
+  }
+ }
+}
