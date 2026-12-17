@@ -1,0 +1,8 @@
+patients 24; panels removed 39; inverse equals stage 0: 24; differing: 0
+RESULT: FAIL
+   ('00017478-ee72-309c-fef7-8825bde6a3a5', 'no stage0')
+   ('00096052-d434-b953-9ff8-ef02ca3ad03f', 'no stage0')
+   ('00252648-ba23-1add-931d-59f0c38e9981', 'no stage0')
+   ('002affc6-814f-2db8-8d9c-ba134a211c71', 'no stage0')
+   ('002c0a3a-5406-9aa1-0131-d7f312bf92ca', 'no stage0')
+   ('00341a09-2989-5292-1908-93fbea88e731', 'no stage0')

@@ -27,3 +27,5 @@ tests/join_proofs/asm/
 tests/join_proofs/conv/
 tests/join_proofs/st0/
 scripts/*.pre_joinrule_*
+# second converter clone (microsoft/FHIR-Converter, pinned by commit in PROTOCOL pins)
+tools/fhir-converter/
