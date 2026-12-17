@@ -154,6 +154,7 @@ Everything below was seen on real runs before the freeze tag. None of it is a st
 Nothing was run on seeds 11, 12 or the holdout population.
 
 Appended 2026-12-16 (second converter, before the tag): c2-shipped full-stream structural row observed (IPP 0 on both measures; 4,319 of 22,481 patients with no record; 385,700 of 513,875 messages untemplated); c2+ clean-arm gate run 1 observed (CMS122 identical to c1; CMS165 IPP and DEN identical, DENEX 213 vs 245, 32 pregnancy exclusions not carried, traced to PRB-9 unmapped in the author template, corrected); run 2 passed (both measures identical to c1, 22,481 of 22,481 patients). R-step counts on the full stream recorded. These are clean-arm observations; no injected cell was read.
+Appended 2026-12-17 (second converter, before the tag): MRG under c2+ is a structural row. The shipped ADT_A40 template writes a Linkage and no Patient, so the receiver, which joins records only on shared identifiers and Patient.link, never sees the merge (evidence/a40_probe_2026-12-17.txt). Prediction: every patient of the three MRG streams identical to the c2+ clean arm; reported in the structural-rows table. The other five classes stay H5 comparison rows.
 
 ## Retention of scoring output (rule of 2026-12-12)
 Every scoring run writes the population counts, the per-patient population membership (results/raw/score_<label>/per_patient.json) and the

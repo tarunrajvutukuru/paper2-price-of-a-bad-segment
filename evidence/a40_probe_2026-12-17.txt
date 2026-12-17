@@ -1,0 +1,17 @@
+A40 probe, HEAD 4783f4a, template v3
+--- first converter
+== 0000_adt_A04.json types: Encounter,Organization,Patient
+   Patient ids: [('S0043', None)] link: []
+== 0001_adt_A04.json types: Encounter,Organization,Patient
+   Patient ids: [('A0044', None)] link: []
+== 0002_adt_A40.json types: Patient
+   Patient ids: [('S0043', None), ('A0044', 'old')] link: [('replaces', 'Patient/1797528384969367000.64529334-158d-4dcf-85e7-7a40dc550779')]
+   Patient ids: [('A0044', 'old')] link: [('replaced-by', 'Patient/1797528384965155000.9e586cf6-a834-45e7-84b3-1633cb0660c0')]
+--- c2+
+== S0043/0000_adt_A04.json types: Encounter,Location,Organization,Patient
+   Patient ids: [('S0043', None)] link: []
+== S0043/0001_adt_A04.json types: Encounter,Location,Organization,Patient
+   Patient ids: [('A0044', None)] link: []
+== S0043/0002_adt_A40.json types: Linkage,Organization
+   Linkage: [('source', 'S0043'), ('historical', 'A0044')]
+== r_steps.json types: 
