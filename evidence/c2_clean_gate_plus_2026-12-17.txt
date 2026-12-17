@@ -1,0 +1,63 @@
+c2+ clean gate start 2026-12-17 09:47:29; messages pkgs/v2/cm3/A; reference cm5; HEAD 1f26f33
+author template tools/c2_templates/PPR_PC1.liquid e6e96e6946e754e2
+staged 513875 messages
+ADT_A01: in 1207 out 1207
+ADT_A04: in 88217 out 88217
+ORU_R01: in 38751 out 38751
+PPR_PC1: in 385700 out 385700
+convert seconds 1797
+{"files": 513875, "messages": 513875, "r1_dropped_MessageHeader": 513875, "r1_dropped_Provenance": 217599, "r2_observation_encounter": 64656, "r3_dg1_category": 51840, "r3_dg1_encounter": 51840, "r4_type_system_cleared": 513875, "r6_status_finished": 89424, "r7_observation_category": 12846, "r7_skipped_no_spm4": 51810}
+r_steps seconds 511
+converted tree: pkgs/v2conv_c2/plus/cm3/A
+conversion + R steps: 2382 s
+assemble: 2311s
+assembly diagnostics over 22481 patients: {"messages": 513875, "converted": 513875, "convert_errors": 0, "dropped_identity": 0, "patients_in_group": 22481, "patients_retired": 0, "side_channel_sources": 22481, "encounters_in": 513875, "encounters_merged": 190920, "bp_panels": 25905, "bp_unpaired": 0, "enc_type_repaired": 322955, "side_channel_added": 1636717, "side_channel_encounter_refs_dropped": 651007, "side_channel_source_missing": 0}
+TOTAL rt_c2p_A_cms165: IPP 2513 DEN 2513 DENEX 245 NUM 1470 rate 0.6481481481481481 in 547s
+TOTAL rt_c2p_A_cms122: IPP 1433 DEN 1433 DENEX 34 NUM 343 rate 0.24517512508934952 in 446s
+score: 1008s
+RESULT: PASS
+assemble + score: 3376 s; total 5758 s
+
+## c2+ clean-arm gate: four components beside the first converter's clean arm
+| measure | arm | IPP | DEN | DENEX | NUM |
+|---|---|---|---|---|---|
+| CMS165 | c1 (cm5) | 2513 | 2513 | 245 | 1470 |
+| CMS165 | c2+ | 2513 | 2513 | 245 | 1470 |
+| CMS122 | c1 (cm5) | 1433 | 1433 | 34 | 343 |
+| CMS122 | c2+ | 1433 | 1433 | 34 | 343 |
+rule 3 applied: c1 385700; c2+ 385700
+R-step counts (full stream): {
+ "files": 513875,
+ "r1_dropped_MessageHeader": 513875,
+ "r1_dropped_Provenance": 217599,
+ "r6_status_finished": 89424,
+ "r4_type_system_cleared": 513875,
+ "r3_dg1_encounter": 51840,
+ "r3_dg1_category": 51840,
+ "r2_observation_encounter": 64656,
+ "r7_skipped_no_spm4": 51810,
+ "r7_observation_category": 12846,
+ "messages": 513875
+}
+c2+ clean gate end 2026-12-17 11:23:27
+patient level (scripts/compare_arms.py):
+cms165
+| population | ref | test |
+| --- | --- | --- |
+| initial-population | 2513 | 2513 |
+| denominator | 2513 | 2513 |
+| denominator-exclusion | 245 | 245 |
+| numerator | 1470 | 1470 |
+| class | patients |
+| --- | --- |
+| identical | 22481 |
+cms122
+| population | ref | test |
+| --- | --- | --- |
+| initial-population | 1433 | 1433 |
+| denominator | 1433 | 1433 |
+| denominator-exclusion | 34 | 34 |
+| numerator | 343 | 343 |
+| class | patients |
+| --- | --- |
+| identical | 22481 |
