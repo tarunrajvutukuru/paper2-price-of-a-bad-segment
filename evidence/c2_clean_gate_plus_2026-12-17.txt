@@ -61,3 +61,4 @@ cms122
 | class | patients |
 | --- | --- |
 | identical | 22481 |
+PPR messages in the clean stream with NTE: 0; with OBX: 0
