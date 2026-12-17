@@ -1,0 +1,4 @@
+c2+ determinism, mini arm, HEAD ab178e8
+run 1 files      834
+run 2 files      834
+differing files: 0
