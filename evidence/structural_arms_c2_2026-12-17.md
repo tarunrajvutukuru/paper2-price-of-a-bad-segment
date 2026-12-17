@@ -1,7 +1,7 @@
 # Structural rows on the second converter arm c2+ beside the first converter's (PROTOCOL H5 order of work, item 2)
 
 Run 2026-12-17 17:57 to 22:06 UTC, HEAD 3dc327a, author template v3 (e6e96e69...), scripts/run_structural_arms_c2.sh; full log
-evidence/run_structural_arms_c2_2026-12-17.log. Predictions were written in the script header before the run. First converter's rows:
+evidence/run_structural_arms_c2_2026-12-17.txt. Predictions were written in the script header before the run. First converter's rows:
 evidence/structural_arms_2026-12-13.md (native row: run cm2, 2026-12-12). Same generator, receiver and engine; 513,875 messages in each
 stream, 0 conversion failures; inverse check PASS in all three c2+ rows.
 
