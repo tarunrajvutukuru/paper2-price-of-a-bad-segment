@@ -80,6 +80,7 @@ in the tagged tree and is not edited after the tag.
   the machinery moves the predicted cells, not results.
 
 ## Structural rows on the second converter arm c2+ (H5, prespecified 2026-12-15; run as clean streams on c2+ before any c2+ defect row)
+Naming: "c2" names the second converter and its probes; the arm's rows and tables are "c2+" (PROTOCOL.md, second converter arm).
 On 2026-12-15 the three rows were left unpredicted. Predictions were written on 2026-12-17 from the c2 behaviour probes
 (evidence/c2_behaviour_probes_2026-12-17.md), in the header of scripts/run_structural_arms_c2.sh, before the run; results
 evidence/structural_arms_c2_2026-12-17.md.

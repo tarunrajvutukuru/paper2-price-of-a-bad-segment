@@ -55,7 +55,7 @@ PY
 for M in cms165 cms122; do
   DIR="$ASM/run"; REF="rt_${CLEAN}_A_${M}"; LAB="rt_${LABEL}_${M}"
   if [ "$SCOPE" = "ipp" ]; then
-    DIR="$ASM/run_$M"; mkdir -p "$DIR"; IDS=$([ "$M" = cms165 ] && echo results/raw/direct_ipp_ids.txt || echo results/raw/direct_cms122_ipp_ids.txt)
+    DIR="$ASM/run_$M"; mkdir -p "$DIR"; IDS=$([ "$M" = cms165 ] && echo "${IPP_IDS_165:-results/raw/direct_ipp_ids.txt}" || echo "${IPP_IDS_122:-results/raw/direct_cms122_ipp_ids.txt}")  # holdout: its own lists
     while read -r id || [ -n "$id" ]; do [ -n "$id" ] && [ -e "$ASM/run/$id.json" ] && ln -s "$(cd "$ASM/run" && pwd)/$id.json" "$DIR/$id.json"; done < "$IDS"
   fi
   if [ "$SCOPE" = "touched" ]; then   # MeasureReport-level splice (run plan 2026-12-14): score the touched closure only, reuse the clean arm elsewhere

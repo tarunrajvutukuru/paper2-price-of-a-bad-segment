@@ -18,7 +18,7 @@ Git conventions: one commit per step; no amend; no force-push; tags are never mo
 | FHIR version | 4.0.1 (declared by both dQM packages) | Pinned, evidence/profile_versions_2026-12-06.txt |
 | QI-Core | 6.0.0 (declared by both dQM packages); QICoreCommon 4.0.000 | Pinned, same evidence |
 | US Core | 6.1.0 (the version QI-Core 6.0.0 depends on; H4 middle level) | stamped 2026-12-13 (QI-Core 6.0.0 IG dependency list) |
-| Measure packages | CMS2FHIR-v1.0.000, CMS165FHIR-v1.0.000 (ONC CQM-8399 draft) | Pinned |
+| Measure packages | CMS122FHIR-v1.0.000 and CMS165FHIR-v1.0.000 (ONC CQM-8399 draft); CMS2FHIR-v1.0.000, pinned 2026-12-06, was replaced by CMS122 on 2026-12-10 (v1.9 row 1) | Pinned |
 | VSAC value-set release | manifest ecqm-fhir-update-2025 (canonical http://cts.nlm.nih.gov/fhir/Library/ecqm-fhir-update-2025), applied to every $expand for both measures by scripts/build_bundle.py | Pinned 2026-12-07: CMS2 36/36 under it; ecqm-update-2025-05-08 and ecqm-update-2026-05-14 also 36/36 (evidence/testcases_cms2_*_2026-12-07.txt) |
 | fqm-execution | 1.8.6 (Homebrew, /opt/homebrew/bin) on Node v26.13.1, default profile trust ON; input bundles carry meta.profile set by stage 4c (scripts/tag_profiles.py, fixed content table). Measurement period evaluated by the engine in UTC (verified 2026-12-08: first half ends 2026-07-01T00:00:00+00:00) | Pinned 2026-12-07; CMS2 36/36 and CMS165 deck 16/16 with profile trust on. --trust-meta-profile false WITHDRAWN 2026-12-07: on realistic records it counts every Observation as a BP reading (evidence/synthea_pin_2026-12-07.txt) |
 | Synthea | synthetichealth/synthea commit d9d07a6eef91ee5144293b42ab64224d84d124f8 (Paper 1 build), jar sha256 in evidence/synthea_pin_2026-12-07.txt; population seed 20261207, clinician seed 20261207, reference date 2026-12-31, Virginia, FHIR only, 3-year history, scripts/gen_population.sh | Pinned 2026-12-07 |
@@ -162,6 +162,8 @@ Nothing was run on seeds 11, 12 or the holdout population.
 Appended 2026-12-16 (second converter, before the tag): c2-shipped full-stream structural row observed (IPP 0 on both measures; 4,319 of 22,481 patients with no record; 385,700 of 513,875 messages untemplated); c2+ clean-arm gate run 1 observed (CMS122 identical to c1; CMS165 IPP and DEN identical, DENEX 213 vs 245, 32 pregnancy exclusions not carried, traced to PRB-9 unmapped in the author template, corrected); run 2 passed (both measures identical to c1, 22,481 of 22,481 patients). R-step counts on the full stream recorded. These are clean-arm observations; no injected cell was read.
 Appended 2026-12-17 (second converter, before the tag): MRG under c2+ is a structural row. The shipped ADT_A40 template writes a Linkage and no Patient, so the receiver, which joins records only on shared identifiers and Patient.link, never sees the merge (evidence/a40_probe_2026-12-17.txt). Prediction: every patient of the three MRG streams identical to the c2+ clean arm; reported in the structural-rows table. The other five classes stay H5 comparison rows.
 Appended 2026-12-17 (second converter, before the tag), all clean-arm or probe observations, no injected cell read: the field-for-field table of the author template against the first converter's Condition mapping found PRB branches the clean stream never reaches unmapped in v2; template v3 pinned, 17 branch probes with 198 fields equal (evidence/c2_field_table_2026-12-17.md, evidence/prb_branch_probes_2026-12-17.txt); c2+ clean gate run 3 on v3 identical to the first converter on both measures, 22,481 of 22,481 patients, inverse exact, 96 min per stream (evidence/c2_clean_gate_plus_2026-12-17.txt); determinism, 0 bytes different (evidence/c2_determinism_2026-12-17.txt); clean-arm difference inventory with two converter conventions that move no population (evidence/c2_inventory_clean_2026-12-17.md, evidence/c2_dst_pairs_2026-12-17.txt); the c2+ injected-run runner rehearsed on the mini arm, null value, 20%, apparatus seed 1 (evidence/c2_runner_mini_test_2026-12-17.txt); the five behaviour probes (evidence/c2_behaviour_probes_2026-12-17.md); the three converter structural rows under c2+, identical to the first converter's (evidence/structural_arms_c2_2026-12-17.md); the two-zone probe (evidence/c2_zone_probe_2026-12-17.txt); the null-value and missing-birth-date probe (evidence/c2_nv_dob_probe_2026-12-17.txt). Order of work: the c2+ clean gate (item 4 of the order) ran before the behaviour probes and structural rows (items 1 and 2), because the H5 amendment of 2026-12-15 moved the gate before the tag; items 1 and 2 were committed before the tag and before any grid cell exists, which is what the order protects.
+The second converter's gate records: evidence/c2_clean_gate_shipped_2026-12-15.txt (c2-shipped), evidence/c2_clean_gate_plus_2026-12-15_run1.txt (c2+ run 1, the PRB-9 omission), evidence/c2_r_steps_mini_2026-12-15.md (R steps on the mini arm).
+Every other file under evidence/ dated before the tag is an apparatus check, probe reading or gate record named in its own section; the list above names the runs of the pipeline on injected or structural streams. evidence/INDEX.md lists every evidence file with its title (generated by scripts/prefreeze_audit.py).
 
 ## Retention of scoring output (rule of 2026-12-12)
 Every scoring run writes the population counts, the per-patient population membership (results/raw/score_<label>/per_patient.json) and the
@@ -170,6 +172,7 @@ confirmatory runs (holdout seeds, holdout population; --keep-raw), whose raw rep
 reports of the core clean arm (CMS165, CMS122) are kept until the tag.
 
 ## Second converter arm (H5), prespecified 2026-12-15 (author decision: run, not cut)
+Naming: in this section and the registry, "c2" names the second converter and its own probes, gates and R steps; the run rows, and every table and figure in the paper, use "c2+", the arm defined by the amendment of 2026-12-15 below (shipped templates plus the pinned author PPR_PC1 template).
 Hypothesis (Proposal v1.6 addition 2, unchanged): the defect price list depends on the converter. Criterion: a class whose sign (component
 delta direction) or decile differs between the two converter arms on all three seeds is converter-dependent; the count of such classes is
 the result, per measure.
@@ -187,7 +190,7 @@ TZa and the negative control are not run on the second arm. Holdout seeds are no
 Reading: for each class and measure, the component-delta signs and the decile placement on the historical eCQM table (the criterion's one
 table, prespecified; the flat MIPS CQM and ACO tables reported descriptively) on the two arms at each seed; converter-dependent if sign or
 decile differs on all three seeds. Reported as a count with the table; no pass clause. Beside the criterion, a descriptive magnitude
-comparison at 20%: the ratio of c2 to c1 component deltas with a paired patient-cluster bootstrap interval, because converter dependence
+comparison at 20%: the ratio of c2+ to c1 component deltas with a paired patient-cluster bootstrap interval, because converter dependence
 can appear as a halving of an effect with no sign change.
 Pins beyond version and commit (recorded at install, before the tag): the checksum of the template directory actually used; the
 message-type templates invoked (ADT_A01, A03, A04, A08, A40, ORU_R01, PPR_PC1, as the clean stream needs); the code-system lookup file;
@@ -196,17 +199,17 @@ Order of work on c2, each step before the next and logged: (1) the five behaviou
 status, PR1 status, Observation category with and without SPM-4, A40 handling), results in evidence/; (2) the three structural rows as clean
 streams on c2 (arm B-c2, native chronic-diagnosis-c2, SPM-absent-c2) beside c1's, which is where the converter-versus-layer answer lives;
 (3) c2's R steps, the minimum set that passes its clean gate, designed against the clean stream and the probes only, written in
-methods-conventions.md with counts; (4) the clean round-trip gate; (5) a c2 direction table, the same predictions as c1 unless a probe gives
+methods-conventions.md with counts; (4) the clean round-trip gate; (5) a c2+ direction table, the same predictions as c1 unless a probe gives
 a reason to differ, with the reason named; (6) the 18 defect streams. Order protection: no c1 grid result informs c2's R-step design or its
-direction table; no c2 defect row runs before the gate passes and the R steps are logged, the order c1 followed. Visible in the record,
+direction table; no c2+ defect row runs before the gate passes and the R steps are logged, the order c1 followed. Visible in the record,
 not only asserted: c2's probes and structural rows are run and committed while the c1 grid runs and before any grid cell is read; the grid
 runner writes its output to disk unread, and the decisions log records that the first read of any c1 grid cell came after the c2 probe
 commit. c2's determinism check (the clean stream converted twice, output canonically identical) and its conversion timing are measured in
-the same daytime slot as its clean conversion, before any c2 gate, so that a slow or non-deterministic converter is known before the c2
-rows are scheduled. c2 rows are scored on the full population (no shortcut), so no splice gate is needed on c2.
+the same daytime slot as its clean conversion, before any c2 gate, so that a slow or non-deterministic converter is known before the c2+
+rows are scheduled. c2+ rows are scored on the full population (no shortcut), so no splice gate is needed on c2+.
 The R-step difference is itself an H5 result: the diff between the two arms' R-step sets is reported as "the conventions each converter
 forces on a receiver", so that a receiver difference is a stated finding rather than a confound. Optional, one hour: the H4 validator
-sample on one c2 class, to say whether "invalid but right" is converter-specific.
+sample on one c2+ class, to say whether "invalid but right" is converter-specific.
 Order and cost: after the core grid and the holdout; about 15 to 25 hours of the author's attention and 20 to 30 hours of machine time
 (protocol/run-plan.md section 4); the submission date moves to about 2026-12-30 to 2027-01-02 (decisions log 2026-12-15).
 

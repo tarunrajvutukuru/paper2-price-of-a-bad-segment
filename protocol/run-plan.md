@@ -32,7 +32,7 @@ Secondary and controls: TZa 20% seed 1 (60 min), NEG 20% seed 1 (20 min), co-occ
 Total about 19 h of unattended machine time: two overnight batches. Holdout: 6 classes x 3 severities x
 2 seeds = 36 streams on the holdout population (about 11 h) after the holdout population is generated and its clean arm built (population
 generation about 3 h, clean conversion and assembly 1 h 15, direct and round-trip scoring 40 min, both-ways splice gate repeated once per class
-on the holdout clean arm, about 4 h). Disk: a stream leaves about 1 to 3 GB (conversion and bundles of the touched closure); the queue removes
+on the holdout clean arm, about 4 h). Holdout labels, fixed before the tag (2026-12-17): messages pkgs/v2/hold/A, clean arm pkgs/v2asm/hold/A with scoring label rt_hold_A, its own IPP id lists (results/raw/direct_ipp_ids_hold.txt, results/raw/direct_cms122_ipp_ids_hold.txt) from the direct scoring of the holdout source records; queue: MSGSRC=hold CLEAN=hold IPP_IDS_165=... IPP_IDS_122=... bash scripts/run_core_grid.sh "11 12" "holdout" (the 72 registry rows of tier holdout, 36 streams labelled h_*). Disk: a stream leaves about 1 to 3 GB (conversion and bundles of the touched closure); the queue removes
 the conversion tree after scoring and keeps the bundles until the summary is committed; 108 GB free at the start.
 
 ## 5. Order and resumability
