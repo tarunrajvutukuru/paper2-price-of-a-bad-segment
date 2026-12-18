@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or its protocol, please cite it as below."
+title: "The Price of a Bad Segment: what one realistic HL7 v2 defect costs in MIPS quality points (code, protocol and evidence)"
+type: software
+authors:
+  - family-names: Vutukuru
+    given-names: Tarun Raj
+    affiliation: Independent Researcher, Fairfax, VA
+    orcid: "https://orcid.org/0009-0002-8287-3173"
+repository-code: "https://github.com/tarunrajvutukuru/paper2-price-of-a-bad-segment"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - HL7 v2
+  - FHIR
+  - eCQM
+  - MIPS
+  - data quality

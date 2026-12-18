@@ -33,3 +33,7 @@ supports a claim has a file in evidence/.
 
 `bash scripts/dry_run_fresh_clone.sh` runs steps 1, 2, 5 and the fixture-level checks on a fresh clone and compares with the committed
 evidence; it does not regenerate the population.
+
+## License
+Code: MIT (LICENSE). Text, protocol and evidence: CC BY 4.0 (LICENSE-text.md). Third-party tools and measure content keep their own terms
+and are fetched, not redistributed (LICENSE-text.md).
