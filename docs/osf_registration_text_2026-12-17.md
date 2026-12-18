@@ -1,16 +1,29 @@
-# OSF Study Plan registration text (author's text, registered after the freeze tag freeze-2026-12-17)
+# OSF preregistration as registered (https://osf.io/bx35q)
 
-## Title
+Registered on OSF Registries, template OSF Preregistration, on 2026-12-17 at 22:02 ET, public immediately; licence CC BY 4.0. Copied from the
+registration page as OSF displays it; this file replaces the pre-submission text committed in 4a96f52, which lacked the template's additional fields.
+
+## Metadata
+### Title
 The Price of a Bad Segment: what one realistic HL7 v2 defect costs in MIPS quality points under two pinned open-source v2-to-FHIR converters and two electronic clinical quality measures
 
-## Author
-Tarun Raj Vutukuru, MS, PharmD; Independent Researcher, Fairfax, VA. Sole contributor. ORCID 0009-0002-8287-3173.
-
-## Description
+### Description
 Accountable care organizations and health systems increasingly compute electronic clinical quality measures from HL7 v2 message feeds that are converted to FHIR and aggregated across many sources. I want to know what a single, realistic message-level defect does to such a measure once it has passed through a converter and a receiver, and what that change is worth in MIPS quality points. I study two measures: CMS165 (Controlling High Blood Pressure, a value-threshold measure) and CMS122 (Diabetes: Glycemic Status Assessment Greater Than 9%, an inverse measure that on this population behaves as a test-completeness measure: on the clean arm, 341 of its 343 numerator patients reach it through "no record of a glycemic status assessment"), under two open-source converters. All data are synthetic (Synthea). No human-subjects data are used. [protocol/PROTOCOL.md; protocol/methods-conventions-prose.md]
 
-## Hypotheses
+### Contributors
+Tarun Raj Vutukuru (sole contributor)
 
+### Subjects
+Medicine and Health Sciences; Health Information Technology
+
+### Tags
+DATA QUALITY; eCQM; FHIR; HIT; HL7 v2; MIPS
+
+### License
+CC-By Attribution 4.0 International
+
+## Overview
+### Research questions or hypotheses
 H1, primary and confirmatory. Message-level defects move the measures' population components in the directions I have predicted, per measure, per component (numerator, denominator, denominator exclusion) and per severity (1%, 5% and 20%), against the direction table fixed before registration. Pass clause. H1 passes, per measure and at every severity (item 4.1), if at least one predicted-positive cell and at least one predicted-negative cell have bootstrap intervals excluding zero in the predicted direction on all three seeds, and no predicted cell shows the opposite sign with an interval excluding zero. A "no basis" cell that moves is reported, not counted, for or against. The direction table is therefore the test; it is in the tagged tree and is not edited after the tag. There is no magnitude hypothesis at any severity: the three seed values, their mean, the patient-cluster bootstrap interval and the seed spread are reported as description at every rung. Cells predicted as near null are reported and neither pass nor fail. I test at the component level rather than the rate level because opposite component moves can cancel in a rate. [protocol/direction-table.md lines 68–71; protocol/registry-block-a.md]
 
 H2, descriptive. Dose-response across the three severities, per class, with the number of FHIR resources touched per injected defect reported beside each effect. No inferential claim.
@@ -23,8 +36,26 @@ H5, secondary. The price list depends on the converter. The second converter is 
 
 H6, exploratory. Co-occurrence: code-system swap and wrongful merge together, in that order, at 20% on one stream, seed 2, both measures. I expect component deltas to equal the sum of the two single-class cells to within the overlap for patients untouched by a merge, with any larger departure confined to merged pairs and reported as interaction. [protocol/injector-spec.md, section 5]
 
-## Design
+### Foreknowledge of data or evidence
+Authors have observed the data, but have not performed the proposed analyses. At least some of the data that will be used for this analysis plan has been accessed and observed by the authors. The authors have sufficiently observed relevant evidence to influence their analysis decisions or conclusions. However, the authors have not yet performed any of the proposed analyses in this plan and will not do so until after this plan is registered.
 
+### Explanation of foreknowledge and managing unintended influences
+The analysis data are injected message streams on seeds 2, 3 and 4 (core) and on seeds 11 and 12 on a second population (holdout); none of them exists at registration, and the holdout population has not been generated. What exists and was observed: the synthetic population (Synthea, seed 20261207) and its clean arm, which reproduces direct scoring for 22,481 of 22,481 patients; apparatus runs on seeds 1 and 99, including all six defect classes at 20% on seed 1 scored on both measures (the splice gates); the structural rows; and the second converter's clean-arm gates and probes, all listed under "What was observed before registration". Some predicted cells were refined after the seed-1 gate rows (2026-12-15, before the tag); the refinement is dated and the run each cell rests on is named in the direction table and the registry. Steps taken to limit influence: seeds 1 and 99 are apparatus seeds and appear in no result; the H1 pass clause and the direction table are in the tagged tree (freeze-2026-12-17, commit 8ba260f) and are not edited after the tag; the holdout population and seeds are run only after the core grid is reported, with predicted cells identical to the core rows; every change after the tag is logged with its reason, and any analysis outside this plan is labelled exploratory.
+
+## Research Design
+### Study type
+Simulation study: Using existing or synthetic data to assess performance of a model, mimic operation of an existing or proposed system, or predict possible outcomes in a controlled context. This may include demonstration of methods, many varieties of modeling, prediction of policy impacts, simulating behavior or outcomes in a population, and other designs.
+
+### Intention for causal interpretation
+Direct inference on causal relationship(s): This study is intended to infer or estimate a causal relationship between two or more variables. It is designed specifically for the purposes of causal inference or identification.
+
+### Blinding of experimental treatments
+No blinding is involved.
+
+### Additional blinding during research or analysis
+The researcher is not blind to the injected conditions; the safeguards are procedural. The injector reads only the message stream and the seed: it never reads the measure packages, the value sets, the direct results, the assembled bundles or the Synthea source, and the acceptance checklist checks its imports and file opens against an allow-list. The receiver never consults the source records for identity. The predicted direction of every cell, the H1 pass clause and the analysis scripts are fixed in the tagged tree (freeze-2026-12-17, commit 8ba260f) before any core stream is generated. [protocol/injector-spec.md, section 3]
+
+### Study design
 Population: Synthea, pinned build, population seed 20261207, 22,481 records. Clean stream: 513,875 HL7 v2 messages (ADT, ORU, PPR) that my generator renders from the source records under stated conventions. First converter: LinuxForHealth hl7v2-fhir-converter 1.0.19 (commit 4e104e5). Receiver: an identity join rule, visit and Organization collapse, three normalization rules, profile tags, and a declared side channel for exclusion-bearing resources; every convention is deterministic, counted, invertible and identical across arms, and all were fixed before the tag; the receiver changes of 2026-12-15, made after apparatus runs on seeds 1 and 99, are logged. A patient with no converted record under an arm is counted as "no record" and belongs to no population. The clean-arm comparison with the second converter names two converter conventions (OBR ServiceRequest form; the repeated fall-back hour) that move no population. Engine: fqm-execution 1.8.6; measure packages CMS165FHIR v1.0.000 and CMS122FHIR v1.0.000; value sets expanded under the pinned VSAC manifest, retrieved under the author's UMLS licence and not redistributed. The clean arm reproduces the direct scoring of the source records exactly: 22,481 of 22,481 patients identical on both measures. [evidence/cm5_clean_arm_2026-12-15.md]
 
 Structural rows, observed before registration and reported as results in their own right: the arm with no encounter-type code system (arm B), the arm without the side channel (rule-2-only), the arm with laboratory results sent without a specimen segment (SPM-absent), the native chronic-diagnosis representation, the three converter rows among these (arm B, SPM-absent, native chronic-diagnosis) repeated under c2+, and the second converter as shipped (c2-shipped). [evidence/structural_arms_2026-12-13.md; evidence/structural_arms_c2_2026-12-17.md; evidence/c2_clean_gates_2026-12-16.md]
@@ -33,17 +64,63 @@ Defect classes: null value (OBX-5), code-system swap (OBX-3.3, OBR-4.3), receive
 
 Run rows: 222 in all, 111 streams. 108 core rows (6 classes × 3 severities × 2 measures × seeds 2, 3, 4); 6 non-core rows at 20% on seed 2, one per measure (2 secondary, 2 negative control, 2 exploratory); 36 c2+ rows (30 comparison, 6 wrongful-merge structural); 72 holdout rows (6 classes × 3 severities × 2 measures × injection seeds 11 and 12 on a second population, seed 20261220), with predicted cells identical to their core rows, written before registration; the holdout population is neither generated nor previewed until the core grid is reported. [protocol/registry-block-a.md; protocol/seeds.md; protocol/run-plan.md]
 
-## Sampling plan
+
+### Randomization
+There is no assignment of subjects to arms: every arm is the whole population. Randomness enters only in which units receive a defect. For each class, the units to edit are drawn at random from that class's eligible units with the injection seed (2, 3, 4 core; 11, 12 holdout), at a share equal to the severity; wrongful-merge pairs and unmerged-duplicate cut dates are drawn the same way. Every draw is written to the injection manifest. The H4 validation sample of 300 bundles per class is drawn with seed 20261208. [protocol/injector-spec.md; protocol/PROTOCOL.md, H4]
+
+## Sampling
+### Data collection procedures
 The core population was generated on 2026-12-07. The holdout population is generated only after the core grid is reported. Seeds 1 and 99 are apparatus seeds and appear in no result. There are no calendar deadlines; each step runs until its gate is met. [protocol/seeds.md]
 
+
+### Sample size
+Unit of analysis: the synthetic patient. Core population: 22,481 patients (Synthea, population seed 20261207). Every arm contains the whole population, so the sample is the same in every condition; every core, secondary, negative-control, exploratory and c2+ row is scored on it. On the clean arm the initial populations are 2,513 patients for CMS165 and 1,433 for CMS122. Holdout population: Synthea seed 20261220, same pin and the same size target (20,000), generated only after the core grid is reported. Rows: 222 run rows on 111 streams (Research Design); within a row, the number of edited units is set by the severity (1%, 5% or 20% of eligible units) and recorded per run. H4: 300 defective bundles per class with their clean counterparts. Bootstrap: B = 2000 resamples of patient clusters, seed 20261208. [protocol/seeds.md; evidence/cm5_clean_arm_2026-12-15.md]
+
+### Sample size rationale
+The population size was fixed before any defect run and confirmed by the power check of item 4.1 (no resize): dry null-value injection on the directly scored population gave an expected 5% effect of -3.34 percentage points on CMS165, and the 1% arm resolves sign and existence on all three seeds, with a between-seed spread of about 45% of the mean. The 1% rows therefore support sign and existence only; magnitude and pricing rest on the 5% and 20% rows. Three core seeds per condition (author decision, 2026-12-14), because H1's intervals come from the patient-cluster bootstrap, not from seed variance. The H4 sample of 300 bundles per class bounds a zero rate at under 1% and a 50% rate at about plus or minus 6 points. [protocol/PROTOCOL.md; evidence/gate3_dry_null_2026-12-08.md; protocol/decisions-log.md]
+
+### Starting and stopping rules
+Pilot and apparatus work ended at the freeze tag (freeze-2026-12-17); no core stream was generated before it. Data collection starts with the core grid after registration and runs seed by seed (all classes and severities at seed 2, then 3, then 4), so that an interrupted grid stays balanced across classes. The queue skips any stream already complete; a stream that fails is re-run once from scratch, and a second failure is reported as a missing row, never patched by hand. The core grid (108 rows) is completed and its summary committed before the holdout population is generated and the holdout rows run; the c2+ streams run after the core grid and the holdout. Collection stops when every registered row has run; H5 is reported in full once all 18 c2+ streams have run, and partial only for a technical reason logged at the time. There are no calendar deadlines. [protocol/run-plan.md, section 5; protocol/seeds.md; protocol/decisions-log.md, 2026-12-15]
+
 ## Variables
+### Manipulated variables
+Defect class: null value (OBX-5), code-system swap (OBX-3.3, OBR-4.3), receiver time zone (graded), missing date of birth (PID-7), wrongful merge (ADT A40) and unmerged duplicate (PID-3 after a cut date) are the six core classes; wrong explicit offset is a secondary class; a name placeholder in PID-5 is the negative control; code-system swap with wrongful merge is the exploratory co-occurrence condition. Severity: 1%, 5% or 20% of eligible units (non-core rows at 20% only). Injection seed: 2, 3, 4 (core); 11, 12 on the holdout population. Converter arm: the first converter (LinuxForHealth 1.0.19) for every row; arm c2+ (microsoft/FHIR-Converter with the pinned author template) for the six core classes at 20% on seeds 2, 3 and 4. Each condition is compared with the clean arm of the same converter (no defect injected). The structural rows each change one representation or receiver condition (arm B, rule-2-only, SPM-absent, native chronic-diagnosis, c2-shipped). [protocol/injector-spec.md; protocol/registry-block-a.md]
+
+
+### Measured variables
 Per run row and measure: initial population, denominator, denominator exclusions, numerator; component deltas against the arm's own clean arm with 95% patient-cluster bootstrap intervals (seed 20261208, B = 2000); rate change in percentage points; exposure (units eligible, units injected, patients changed); the CMS122 numerator route split; decile placement on each benchmark table; validator detectability; for c2+ rows, the seven R-step counts and their difference from the clean-arm counts.
 
-## Analysis plan
-As stated under H1 to H6. Bootstrap clusters are the delivered patient identifier with any split suffix removed, and a merge's two partners form one cluster, read from the injection manifest; the analysis never looks up the source record. Multiple comparisons: H1 is the single confirmatory result; H4 and H5 are prespecified secondaries with their own criteria; H2, H3 and H6 carry no inferential claim. Order protection: the second converter's behaviour probes and structural rows were committed before the tag; the core-grid output is not read before that commit; the holdout is generated only after the core grid is reported. [scripts/bootstrap_components.py]
 
-## What was observed before registration
+### Indices
+Component delta: for the denominator, denominator exclusions and numerator, the defect arm's count minus the count of its own clean arm, over the union of patient ids in both scorings (a patient absent from one side counts as zero there); the initial population is reported beside them. Performance rate: numerator / (denominator − denominator exclusions); neither measure has a denominator-exception population (none appears in the clean-arm scoring). Rate change in percentage points: 100 × (defect-arm rate − clean-arm rate). Intervals: 95% percentile intervals from B = 2000 bootstrap resamples of patient clusters (seed 20261208); a cluster is the delivered identifier with the split suffix removed, and the two partners of a wrongful merge form one cluster, read from the injection manifest. Patient-level exposure: denominator patients with at least one injected unit that reaches measure logic, defined per class in the injector specification. Decile placement: the rate placed on each benchmark table by scripts/benchmark_decile.py, honouring the table's inverse flag (for CMS122 a lower rate is better); deciles 1 and 2 are not published and are reported as "below decile 3". Points and dollars follow the H3 pricing design. [scripts/bootstrap_components.py; protocol/injector-spec.md, section 6; protocol/PROTOCOL.md, H3]
+
+
+## Analysis Plan
+### Statistical models
+No regression or omnibus model is fitted. Each run row yields, per measure, the component deltas of a defect arm against its own clean arm, with 95% patient-cluster percentile bootstrap intervals (B = 2000, seed 20261208); H4 yields shares caught per validator level; H5 yields per-class sign and decile comparisons between the two converter arms, with a paired-bootstrap magnitude ratio. Controls: the clean arm reproduces direct scoring (22,481 of 22,481 patients); the negative-control class (name placeholder in PID-5) is predicted to move nothing. Before the H4 runs, the negative control is run on 300 clean bundles validated against themselves at every level (its differential must be zero), and each positive control is verified once. As stated under H1 to H6. Bootstrap clusters are the delivered patient identifier with any split suffix removed, and a merge's two partners form one cluster, read from the injection manifest; the analysis never looks up the source record. Multiple comparisons: H1 is the single confirmatory result; H4 and H5 are prespecified secondaries with their own criteria; H2, H3 and H6 carry no inferential claim. Order protection: the second converter's behaviour probes and structural rows were committed before the tag; the core-grid output is not read before that commit; the holdout is generated only after the core grid is reported. [scripts/bootstrap_components.py]
+
+
+### Transformations
+None. Population counts and rates are used as scored by fqm-execution. The rate is numerator / (denominator − denominator exclusions); a rate change is expressed in percentage points. CMS122's inverse direction (a lower rate is better) enters only at decile placement, which honours the benchmark file's inverse flag. No centring, scaling or recoding.
+
+### Inference criteria
+No p-values. H1 (confirmatory): per measure and at every severity, H1 passes if at least one predicted-positive cell and at least one predicted-negative cell have 95% two-sided percentile bootstrap intervals excluding zero in the predicted direction on all three core seeds, and no predicted cell shows the opposite sign with an interval excluding zero; "no basis" and near-null cells are reported and count neither way. H4 passes if at least one class is undetectable at base FHIR R4 4.0.1 (no differential error at level 1) while moving the score by one decile or more on the historical eCQM benchmark table. H5: a class whose component-delta sign or historical-table decile differs between the two arms on all three seeds is converter-dependent; the count per measure is the result. The holdout rows (injection seeds 11 and 12 on the holdout population) carry the same predicted cells as their core rows and are reported beside them. Multiple comparisons: H1 is the only confirmatory test; H4 and H5 are prespecified secondaries with their own criteria; H2, H3 and H6 are descriptive or exploratory and carry no inferential claim, so no correction is applied.
+
+### Data inclusion and exclusion
+All patients of the population are included in every arm; who enters each population, denominator and exclusion is decided only by the measure's own logic in the pinned engine. No outliers are removed. A patient with no converted record under an arm is counted as "no record" and belongs to no population. Rows on apparatus seeds 1 and 99 appear in no result. A stream that fails is re-run once from scratch; a second failure is reported as a missing row, never patched by hand.
+
+### Missing data
+The data are synthetic and every record is scored, so there are no missing responses. A patient whose records do not survive conversion or assembly under an arm is not missing but counted as "no record" (a result in itself). A run row that fails twice is reported as missing, and H5 is reported partial only for a technical reason logged at the time.
+
+### Other planned analysis
+H2 (dose-response, with resources touched per injected defect), H3 (pricing on three benchmark tables, four practice sizes, two dollar framings, three output tiers never mixed) and H6 (co-occurrence) are descriptive or exploratory. The structural rows and the result row of validator errors carried by every bundle, split by origin, are reported as results in their own right. Any analysis not described in this registration is labelled exploratory or post hoc.
+
+## Other
+### Context and additional information
+Author: Tarun Raj Vutukuru, MS, PharmD; Independent Researcher, Fairfax, VA. Sole contributor. ORCID 0009-0002-8287-3173.
+
+### What was observed before registration
 Listed in protocol/PROTOCOL.md under "Observed before the tag" as of the freeze tag, with the remaining apparatus checks recorded in the decisions log and the evidence files cited here: the dry-injection grids on direct FHIR (apparatus calibration); the four first-converter structural rows; a pilot on apparatus seed 99 (null value, 5%, 2026-12-13, never a result); checklist item 2 (each class once, seed 1, 5%), checklist item 9 (the delta machinery on clean arms), the splice gates and the subset-equals-full check (seed 1, 20%); the five H4 control bundles; the fresh-clone dry runs of 2026-12-15 and 2026-12-17; the second converter's clean-arm gates on the full stream (c2-shipped: IPP 0 on both measures; c2+ run 1: an omission in the author template, PRB-9 abatement not mapped, found by the gate as 32 CMS165 exclusions not carried; the field-for-field table against the first converter's Condition mapping and template v3; c2+ runs 2 and 3 identical to the first converter on all four components of both measures, with R-step counts and wall times recorded); the five second-converter behaviour probes; the three converter structural rows under c2+, identical to the first converter's; the A40 probe (merge delivered as Linkage); the two-zone probe; the c2+ injected-run rehearsal on the mini arm; the clean-arm inventory; the pre-freeze audit. No core seed has been run. No holdout seed or population has been generated or previewed. [evidence/checklist_item2_injection_2026-12-13.md; evidence/checklist_item9_delta_controls_2026-12-14.md; evidence/splice_gates_2026-12-14.md; evidence/subset_equals_full_2026-12-14.md; evidence/dry_run_fresh_clone_2026-12-15.txt; evidence/dry_run_fresh_clone_2026-12-17.txt; evidence/c2_clean_gates_2026-12-16.md; evidence/c2_inventory_clean_2026-12-17.md; evidence/structural_arms_c2_2026-12-17.md; evidence/c2_zone_probe_2026-12-17.txt; evidence/prefreeze_audit_2026-12-17.md]
 
-## Data and code
+### Data and code
 Repository https://github.com/tarunrajvutukuru/paper2-price-of-a-bad-segment at freeze tag freeze-2026-12-17 (commit 8ba260f); Zenodo DOI 10.5281/zenodo.25365553 on tag archive-2026-12-17, which differs from the freeze tag only by CITATION.cff (licence field) and one decisions-log line; generator, injector, receiver, scoring and analysis scripts; the author PPR_PC1 template with every superseded version's checksum; protocol, direction table, registry, seeds, run plan and evidence files. Large generated trees are regenerable from the pinned tools and seeds.
