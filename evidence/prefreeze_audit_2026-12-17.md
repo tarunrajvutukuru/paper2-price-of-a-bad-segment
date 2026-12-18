@@ -1,4 +1,4 @@
-# Pre-freeze audit 2026-12-17, HEAD b0a9a69 (scripts/prefreeze_audit.py)
+# Pre-freeze audit 2026-12-17, HEAD 724d2e7 (scripts/prefreeze_audit.py)
 
 | check | status | detail |
 |---|---|---|
@@ -41,10 +41,10 @@
 | A c2-shipped in the structural-rows table and in no grid row | PASS | direction table yes; registry no |
 | I no output of a core, H5 or holdout stream; nothing of the holdout population (20261220) | PASS | none |
 | D 'Observed before the tag': every listed evidence file exists | PASS | 18 listed, all present |
-| D evidence/INDEX.md generated, every evidence file listed | PASS | 130 files |
-| D run-like evidence files named in no text (each must be named in 'Observed before the tag' or its own section) | PASS | none; 19 named in their own section, not in the list: c2_clean_gate_plus_2026-12-16.txt, c2_clean_gates_2026-12-16.md, cm4_clean_arm_2026-12-15.md, cm5_clean_arm_2026-12-15.md, cms122_v2_structural_loss_2026-12-13.md, dry_run_fresh_clone_2026-12-17.txt, dry_run_fresh_clone_2026-12-17_run1.txt, dry_run_fresh_clone_2026-12-17_run2.txt, dry_run_fresh_clone_2026-12-17_run3.txt, gate1_cms122_pass_2026-12-13.md, gate1_pass_2026-12-10.md, gate1_run1_2026-12-10.md, gate2_reimpl_cms122_2026-12-13.md, gate2_reimpl_cms165_2026-12-08.md, gate3_dry_null_2026-12-08.md, pilot_run_2026-12-13.md, run_structural_arms_c2_2026-12-17.txt, structural_arms_2026-12-13.md, subset_equals_full_2026-12-14.md |
+| D evidence/INDEX.md generated, every evidence file listed | PASS | 131 files |
+| D run-like evidence files named in no text (each must be named in 'Observed before the tag' or its own section) | PASS | none; 20 named in their own section, not in the list: c2_clean_gate_plus_2026-12-16.txt, c2_clean_gates_2026-12-16.md, cm4_clean_arm_2026-12-15.md, cm5_clean_arm_2026-12-15.md, cms122_v2_structural_loss_2026-12-13.md, dry_run_fresh_clone_2026-12-17.txt, dry_run_fresh_clone_2026-12-17_run1.txt, dry_run_fresh_clone_2026-12-17_run2.txt, dry_run_fresh_clone_2026-12-17_run3.txt, dry_run_fresh_clone_2026-12-17_run4.txt, gate1_cms122_pass_2026-12-13.md, gate1_pass_2026-12-10.md, gate1_run1_2026-12-10.md, gate2_reimpl_cms122_2026-12-13.md, gate2_reimpl_cms165_2026-12-08.md, gate3_dry_null_2026-12-08.md, pilot_run_2026-12-13.md, run_structural_arms_c2_2026-12-17.txt, structural_arms_2026-12-13.md, subset_equals_full_2026-12-14.md |
 | D registration text: 20 cited paths tracked at HEAD | PASS | all tracked |
-| G decisions-log: 73 timed entries, none later than the commit that first holds it | PASS | all in order |
+| G decisions-log: 74 timed entries, none later than the commit that first holds it | PASS | all in order |
 | G single author and committer in history (.mailmap applied) | PASS | authors 1; committers 1 |
 
 PASS 41; REVIEW 3; FAIL 0. The tag waits until FAIL is 0 and every REVIEW is read and answered.
