@@ -268,6 +268,8 @@ Design that follows:
   before any validation run. H4's criterion is categorical (a class is caught at a level or it is not); 300 bundles bound a zero at under 1%
   and a 50% rate at about plus or minus 6 points. The report per class: share caught at each level, first level at which it is caught, and
   the cross-tabulation against "moves the score by one decile or more" from the grid.
+- Pass criterion (v1.8, kept by the author 2026-12-17): H4 passes if at least one class is undetectable at base FHIR R4 4.0.1
+  (no differential error at level 1) while moving the score by one decile or more on the historical eCQM benchmark table.
 - Controls before the runs: two positive controls, one hand-made defect that must be caught at level 1 (a malformed date) and one caught only
   at level 3 (a QI-Core must-support element removed), each verified once; and one negative control, 300 clean bundles validated against
   themselves at every level, whose differential must be zero, so that the method is shown to produce nothing on nothing.
