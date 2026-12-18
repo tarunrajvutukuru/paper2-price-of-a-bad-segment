@@ -5,7 +5,8 @@
 # write the run zone's offset on an offset-less HL7 time, so that a wrong receiver zone shifts the same instants in both arms?
 # Usage: bash scripts/c2_zone_probe.sh   (writes evidence/c2_zone_probe_<date>.txt)
 set -uo pipefail; cd "$(dirname "$0")/.."
-OUT="${P2_SCRATCH:-evidence}/c2_zone_probe_$(date +%F).txt"  # P2_SCRATCH: the clean-clone dry run writes outside the tree; J=tools/v2fhir/target/v2fhir.jar
+OUT="${P2_SCRATCH:-evidence}/c2_zone_probe_$(date +%F).txt"  # P2_SCRATCH: the clean-clone dry run writes outside the tree
+J=tools/v2fhir/target/v2fhir.jar
 F=tests/v2_probe_zone; T=pkgs/v2/zoneprobe/A/Z0001; rm -rf "$F" "$T"; mkdir -p "$F" "$T"
 cp tests/v2_probe_a40/0000_adt_A04.hl7 "$T/0000_adt_A04.hl7"
 cp tests/v2_probe_spm4/with_spm4.hl7 "$T/0001_oru_R01.hl7"
@@ -15,6 +16,7 @@ echo "# Two-zone probe, $(date +%F), HEAD $(git rev-parse --short HEAD), author 
 for Z in America/New_York America/Los_Angeles; do
   zl=$(echo "$Z" | tr '/' '_'); rm -rf "/tmp/zp_c1_$zl" "/tmp/zp_c2_$zl"
   java -jar "$J" "$F" "/tmp/zp_c1_$zl" "$Z" 2>/dev/null | tail -1 > /dev/null
+  N1=$(find "/tmp/zp_c1_$zl" -name "*.json" 2>/dev/null | wc -l | tr -d " "); [ "$N1" -eq 3 ] || { echo "first converter wrote $N1 of 3 files under $Z: FAIL"; exit 1; }
   MSG_DIR="pkgs/v2/zoneprobe/A" OUT_DIR="/tmp/zp_c2_$zl" bash scripts/run_convert_c2.sh zone "$zl" plus "$Z" > /dev/null
   for arm in c1 c2; do
     python3 - "/tmp/zp_${arm}_$zl" "$arm" "$Z" >> "$OUT" <<'PY'
