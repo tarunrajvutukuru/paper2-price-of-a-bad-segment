@@ -103,6 +103,40 @@ recorded it in; MSH-9.3 carries the standard structure name; code-system names a
 no timestamp carries an offset, and the receiver zone is America/New_York (the convention the receiver-zone class is defined against:
 sampled messages are converted under a different zone).
 
+## 8. Second converter arm c2+: R steps (representation steps before stage 0)
+The second converter (microsoft/FHIR-Converter, pinned; arm c2+ = shipped templates plus the pinned author PPR_PC1 template) writes some
+delivered facts in forms the unchanged receiver does not read. Each R step re-expresses one such fact; none adds a fact the message does not
+carry. Rule (PROTOCOL.md, second converter arm): representation, never a fact; a deterministic function of a named field of the delivered
+message; counted; identical in every c2+ arm. Designed against the clean stream and the probes only (scripts/c2_r_steps.py). R steps act on
+the converter output before stage 0; the inversion check (stage 0 onwards) is exact for 22,481 of 22,481 patients on c2+ as on c1.
+
+| step | what it does | message field read | count, full clean stream (2026-12-17) |
+|---|---|---|---|
+| R1 | unwrap the CLI output; drop MessageHeader, Provenance and the batch 'request' field | none (plumbing) | 513,875 messages; 513,875 MessageHeader and 217,599 Provenance dropped |
+| R2 | Observation.encounter from the bundle's Encounter when absent | PV1 | 64,656 |
+| R3 | a Condition referenced from Encounter.diagnosis (DG1) gets encounter and category encounter-diagnosis when absent (the base specification's DG1 default, which the first converter writes) | DG1, PV1 | 51,840 |
+| R4 | Encounter.type placeholder system (http://example.com/v2-to-fhir-converter/CodeSystem/...) removed, so rule 2 restores PV1-4.3 as for the first converter | PV1-4.3 (through rule 2) | 513,875 |
+| R5 | messages with no root template recorded (.error.txt) | MSH-9 | 0 on c2+ (385,700 PPR on c2-shipped) |
+| R6 | Encounter.status in-progress set to finished when PV1-45 is present, as the first converter writes it | PV1-45 | 89,424 |
+| R7 | an ORU^R01 Observation with no category gets category laboratory when SPM-4 is present, as the first converter's Observation mapping does | SPM-4 | 12,846 given; 51,810 without SPM-4 left uncategorised in both arms |
+
+The R-step set is itself an H5 result: the conventions the second converter forces on a receiver (PROTOCOL.md, second converter arm).
+
+## 9. Scoring convention: patients with no record
+A patient whose assembled bundle is empty (no Patient resource, because none of the patient's messages produced output) is counted as
+"no record" and placed in no population (scripts/score_batches.py; decisions-log 2026-12-16). This decides what an initial population of
+0 means under c2-shipped (4,319 of 22,481 patients with no record) and applies unchanged to every arm; on c1 and c2+ the count is 0.
+
+## 10. Conventions that differ between the converters without moving a population (clean arm, 2026-12-17)
+A difference is substantive if it changes a measure-read projection of a resource (scripts/c2_nonsubstantive_diff.py, definition fixed
+before the full run); every other difference is listed by JSON path (evidence/c2_inventory_clean_2026-12-17.md). Two substantive
+conventions remain, both named and neither moving a population on the clean arm (gate identical for 22,481 patients):
+(a) ServiceRequest from OBR: status unknown, intent order and occurrenceDateTime (first converter) against status active, intent
+filler-order and no occurrence date (second); 38,751 requests per arm (one per ORU OBR; the inventory counts 77,502 differing resources across both sides), all with codes no measure selects on ServiceRequest.
+(b) The repeated fall-back hour: an offset-less local time in 01:00 to 01:59 on a daylight-saving end date is resolved to the earlier
+offset (-04:00) by the first converter and the later (-05:00) by the second; 255 value pairs in 101 patients, each one hour apart
+(evidence/c2_dst_pairs_2026-12-17.txt). Both are reported with the R-step set as converter conventions under H5.
+
 ## Order of application and inversion
 Stage 0 (identity, visit and Organization collapse), then rules 1 to 3 (sections 2 to 4), 4c (tags), 4d (side channel). Inversion removes
 4d, then the tags, then the three rules, and compares with the stage 0 bundle: exact for 22,481 of 22,481 patients (acceptance checklist
