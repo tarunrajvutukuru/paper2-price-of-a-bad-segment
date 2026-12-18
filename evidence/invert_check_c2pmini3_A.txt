@@ -1,0 +1,2 @@
+patients 30; panels removed 39; inverse equals stage 0: 30; differing: 0
+RESULT: PASS

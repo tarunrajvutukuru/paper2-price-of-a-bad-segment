@@ -1,0 +1,44 @@
+{
+ "ref": "rt_mini_A_cms165",
+ "test": "rt_pre_NV05s99_cms165",
+ "clusters": 30,
+ "merge_pairs_clustered": 0,
+ "B": 2000,
+ "seed": 20261208,
+ "ref_totals": [
+  2,
+  0,
+  2
+ ],
+ "test_totals": [
+  2,
+  0,
+  2
+ ],
+ "deltas": {
+  "DEN": {
+   "delta": 0,
+   "lo": 0,
+   "hi": 0,
+   "excludes_zero": false
+  },
+  "DENEX": {
+   "delta": 0,
+   "lo": 0,
+   "hi": 0,
+   "excludes_zero": false
+  },
+  "NUM": {
+   "delta": 0,
+   "lo": 0,
+   "hi": 0,
+   "excludes_zero": false
+  },
+  "rate_pp": {
+   "delta": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "excludes_zero": false
+  }
+ }
+}

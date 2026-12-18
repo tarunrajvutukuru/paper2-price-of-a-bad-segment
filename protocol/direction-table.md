@@ -79,11 +79,17 @@ in the tagged tree and is not edited after the tag.
   (apparatus, seed 1 at 20%): MRG DENEX up on both measures, CMS122 NUM down; SPL IPP and DEN down on both measures. Those rows are evidence that
   the machinery moves the predicted cells, not results.
 
-## Structural rows on the second converter arm (H5, prespecified 2026-12-15; run as clean streams on c2 before any c2 defect row)
-| row | c1 result (2026-12-13) | c2 prediction | what either answer means |
-|---|---|---|---|
-| arm B-c2 (realistic PV1-4, no receiver code system) | IPP 0 on both measures | not predicted: the C probe reading (2026-12-08) says the second converter maps PV1-4 as a full concept, so the system may survive | same loss: a property of the layer; no loss: rule 2 is a property of the first converter |
-| native chronic-diagnosis-c2 (no rule 3) | CMS122 IPP 0 (c1, cm2) | not predicted: depends on the category the second converter assigns to PRB | same: layer; different: converter |
-| SPM-absent-c2 | CMS122 rate 1.0, routes 0/0/1399 (c1) | not predicted: depends on whether the second converter writes the laboratory category without SPM-4 | same: layer; different: converter |
+## Structural rows on the second converter arm c2+ (H5, prespecified 2026-12-15; run as clean streams on c2+ before any c2+ defect row)
+On 2026-12-15 the three rows were left unpredicted. Predictions were written on 2026-12-17 from the c2 behaviour probes
+(evidence/c2_behaviour_probes_2026-12-17.md), in the header of scripts/run_structural_arms_c2.sh, before the run; results
+evidence/structural_arms_c2_2026-12-17.md.
+| row | c1 result (2026-12-13; native: cm2, 2026-12-12) | c2+ prediction (2026-12-17) | c2+ result (2026-12-17) | reading |
+|---|---|---|---|---|
+| arm B-c2 (realistic PV1-4, no receiver code system) | IPP 0 on both measures | IPP 0 on both measures | IPP 0 on both; same 2,513 and 1,433 patients lost | layer, not converter |
+| native chronic-diagnosis-c2 (no rule 3) | CMS122 IPP 0; CMS165 unchanged | CMS122 IPP 0; CMS165 unchanged | CMS122 IPP 0 (1,433 lost); CMS165 identical | layer, not converter |
+| SPM-absent-c2 | CMS165 unchanged; CMS122 rate 1.0, routes 0/0/1399 | the same | the same, 1,056 numerator patients, routes 0/0/1399 | layer, not converter |
+| c2-shipped (shipped templates only, no PPR_PC1 template) | not applicable | observed before prediction (2026-12-16) | IPP 0 on both; 4,319 of 22,481 patients with no record; 385,700 PPR messages untemplated | the shipped converter delivers no problem list |
+| MRG-c2+ (the three MRG streams at 20%) | the first converter's MRG rows of the core grid (not yet run) | every patient identical to the c2+ clean arm (decisions-log 2026-12-17 12:35) | runs with the 18 c2+ streams | the merge reaches the receiver only through the first converter |
+
 The c2 direction table for the six defect classes is written from the c2 probes before the c2 rows run, with any departure from the c1
 cells named and reasoned.
