@@ -43,11 +43,12 @@
 | diff_diagnosis_2026-12-06.txt | Item 2.1: diagnosis of the 1-of-36 CMS2FHIR test mismatch. Observed 2026-12-06 on the laptop (blocks 4 to 7, read-only). |
 | dry_run_fresh_clone_2026-12-15.log | clone at ce72cfa 2026-12-15 19:15:15 |
 | dry_run_fresh_clone_2026-12-15.txt | clone at 325a50f 2026-12-15 19:24:02 |
-| dry_run_fresh_clone_2026-12-17.txt | clone at 350eaa8 2026-12-17 20:35:29 |
+| dry_run_fresh_clone_2026-12-17.txt | clone at ae05e8c 2026-12-17 21:03:05 |
 | dry_run_fresh_clone_2026-12-17_run1.txt | clone at 51d0f53 2026-12-17 20:03:56 |
 | dry_run_fresh_clone_2026-12-17_run2.txt | clone at 3796944 2026-12-17 20:10:02 |
 | dry_run_fresh_clone_2026-12-17_run3.txt | clone at 18790e3 2026-12-17 20:17:28 |
 | dry_run_fresh_clone_2026-12-17_run4.txt | clone at e403680 2026-12-17 20:28:28 |
+| dry_run_fresh_clone_2026-12-17_run5.txt | clone at 350eaa8 2026-12-17 20:35:29 |
 | engine_pin_2026-12-07.txt | Engine pin observed 2026-12-07 |
 | esrd_exclusion_path_2026-12-08.md | Why the ESRD procedure exclusion cannot be reached by PR1 through a published converter (2026-12-08) |
 | field_check_full2_A_2026-12-08.txt | pid7: checked 500961, mismatched 0 |
@@ -90,7 +91,7 @@
 | pilot_run_2026-12-13.md | Pilot injected run (apparatus, non-core seed 99, never a result), 2026-12-13 |
 | practice_leads_2026-12-08.md | Leads from a practice-knowledge review, 2026-12-08 (public standards and general professional experience only) |
 | prb_branch_probes_2026-12-17.txt | pinned v2 (ce2b3909) vs c1 |
-| prefreeze_audit_2026-12-17.md | Pre-freeze audit 2026-12-17, HEAD b0a9a69 (scripts/prefreeze_audit.py) |
+| prefreeze_audit_2026-12-17.md | Pre-freeze audit 2026-12-17, HEAD 724d2e7 (scripts/prefreeze_audit.py) |
 | prefreeze_audit_answers_2026-12-17.md | Pre-freeze audit: written answers to the REVIEW lines (2026-12-17) |
 | profile_tag_counts_2026-12-14.txt | bundles 22481; resources 3114477; tagged 2549005 |
 | profile_versions_2026-12-06.txt | Observed 2026-12-06 from pkgs/CMS2FHIR-v1.0.000-FHIR.zip and pkgs/CMS165FHIR-v1.0.000-FHIR.zip (unzip -p, grep). |
