@@ -91,5 +91,15 @@ evidence/structural_arms_c2_2026-12-17.md.
 | c2-shipped (shipped templates only, no PPR_PC1 template) | not applicable | observed before prediction (2026-12-16) | IPP 0 on both; 4,319 of 22,481 patients with no record; 385,700 PPR messages untemplated | the shipped converter delivers no problem list |
 | MRG-c2+ (the three MRG streams at 20%) | the first converter's MRG rows of the core grid (not yet run) | every patient identical to the c2+ clean arm (decisions-log 2026-12-17 12:35) | runs with the 18 c2+ streams | the merge reaches the receiver only through the first converter |
 
-The c2 direction table for the six defect classes is written from the c2 probes before the c2 rows run, with any departure from the c1
-cells named and reasoned.
+## Direction table for arm c2+ (H5; the six classes at 20%; written 2026-12-17 before any c2+ defect row, from the c2 probes)
+Rule (PROTOCOL.md, second converter arm): the same predicted cells as the first converter's rows at 20% (registry tiers core, 20%) unless a
+probe gives a reason to differ, with the reason named. No probe gives one, except for wrongful merge.
+| class | c2+ prediction, both measures | basis on the second converter (probe) |
+|---|---|---|
+| null value (OBX-5) | as the first converter: CMS165 NUM down, prior reading promoted; CMS122 NUM up via route 1; DEN 0, DENEX 0 | NV probe (evidence/c2_nv_dob_probe_2026-12-17.txt): the second converter keeps the Observation and writes no value element (the first writes a unit-only valueQuantity). CMS122: an HbA1c assessment without a result, route 1, as the first. CMS165: receiver rule 1 pairs only readings with a valueQuantity, so no panel is formed and the reading is absent; under the first converter the value-less reading is not read as a reading either (pilot, apparatus seed 99, evidence/pilot_run_2026-12-13.md); in both the prior reading is promoted. Receiver diagnostic bp_unpaired rises under c2+ (a count, not a population) |
+| code-system swap (OBX-3.3, OBR-4.3) | as the first converter | session-10 probes (evidence/c2_behaviour_probes_2026-12-17.md): the unknown name LNC becomes urn:id:LNC (first) and http://example.com/v2-to-fhir-converter/CodeSystem/LNC (second); neither is LOINC, so the reading is lost in both; no R step touches Observation.code |
+| receiver time zone (graded) | as the first converter: near null except at the year boundary | two-zone probe (evidence/c2_zone_probe_2026-12-17.txt): both converters write the run zone's offset on offset-less times; exception the repeated fall-back hour (methods-conventions section 10) |
+| missing date of birth (PID-7) | as the first converter | NV and DOB probe: Patient.birthDate absent in both |
+| unmerged duplicate (PID-3) | as the first converter | behaviour probes: both converters write PID-3 as the Patient identifier; the receiver's join rule is the same in both arms |
+| wrongful merge (ADT A40) | structural: every patient identical to the c2+ clean arm | A40 probe (evidence/a40_probe_2026-12-17.txt): the merge arrives as a Linkage, which the receiver does not join on (decisions-log 2026-12-17 12:35) |
+

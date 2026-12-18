@@ -1,0 +1,13 @@
+# NV and DOB probe, 2026-12-17, HEAD a482068, author template e6e96e6946e754e2
+c1 0000_oru_R01.jso Observation code=4548-4 status=final value={'valueQuantity': {'unit': '%', 'system': 'http://unitsofmeasure.org', 'code': '%'}} components=-
+c1 0000_oru_R01.jso Patient birthDate=1987-06-05
+c1 0001_oru_R01.jso Observation code=8480-6 status=final value={'valueQuantity': {'unit': 'mm[Hg]', 'system': 'http://unitsofmeasure.org', 'code': 'mm[Hg]'}} components=-
+c1 0001_oru_R01.jso Observation code=8462-4 status=final value={'valueQuantity': {'unit': 'mm[Hg]', 'system': 'http://unitsofmeasure.org', 'code': 'mm[Hg]'}} components=-
+c1 0001_oru_R01.jso Patient birthDate=1980-01-27
+c1 0002_adt_A04.jso Patient birthDate=ABSENT
+c2 0000_oru_R01.jso Observation code=4548-4 status=final value=NO VALUE components=-
+c2 0000_oru_R01.jso Patient birthDate=1987-06-05
+c2 0001_oru_R01.jso Observation code=8480-6 status=final value=NO VALUE components=-
+c2 0001_oru_R01.jso Observation code=8462-4 status=final value=NO VALUE components=-
+c2 0001_oru_R01.jso Patient birthDate=1980-01-27
+c2 0002_adt_A04.jso Patient birthDate=ABSENT
