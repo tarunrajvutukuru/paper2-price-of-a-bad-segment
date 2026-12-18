@@ -204,7 +204,7 @@ Order and cost: after the core grid and the holdout; about 15 to 25 hours of the
 (protocol/run-plan.md section 4); the submission date moves to about 2026-12-30 to 2027-01-02 (decisions log 2026-12-15).
 
 ### Amendment 2026-12-15 (before the tag): second converter cannot read the problem-list path as shipped
-Observed 2026-12-15: the stream is about two thirds PPR^PC1 messages carrying PRB
+Observed 2026-12-15: the stream is about three quarters PPR^PC1 messages (385,700 of 513,875; corrected 2026-12-17 from "two thirds") carrying PRB
 segments (559 of 833 in the mini arm); microsoft/FHIR-Converter at 5af2dcf has no
 PPR_PC1 template and no PRB handling; ADT^A04 carries DG1 in about a quarter of
 messages (13 of 50) and the ADT_A04 template maps DG1; under receiver rule 3 the
