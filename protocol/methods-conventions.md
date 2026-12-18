@@ -122,6 +122,8 @@ the converter output before stage 0; the inversion check (stage 0 onwards) is ex
 
 The R-step set is itself an H5 result: the conventions the second converter forces on a receiver (PROTOCOL.md, second converter arm).
 
+Apparatus observation for Methods (not a result, not priced; reviewer instruction 2026-12-17): an omission in the author-written template, found by the clean-arm gate and corrected before the tag. In c2+ run 1 the template did not map PRB-9 (resolution date) to abatementDateTime; CMS165 initial population and denominator were untouched, while denominator exclusions fell from 245 to 213 (32 pregnancy exclusions not carried) and the numerator rose by 12 (the 12 of those 32 patients whose blood pressure was controlled). Exclusions are the fragile component: the rule-2-only structural row loses 121 exclusions the same way (evidence/structural_arms_2026-12-13.md). Evidence: evidence/c2_clean_gates_2026-12-16.md; template history in the pins (v1 superseded, v2 superseded, v3 pinned).
+
 ## 9. Scoring convention: patients with no record
 A patient whose assembled bundle is empty (no Patient resource, because none of the patient's messages produced output) is counted as
 "no record" and placed in no population (scripts/score_batches.py; decisions-log 2026-12-16). This decides what an initial population of

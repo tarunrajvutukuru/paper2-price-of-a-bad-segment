@@ -133,8 +133,14 @@ and reported in three output tiers; it carries no pass criterion.
 - Output tiers, kept apart in every table: observed (population counts and
   rates per component); modelled MIPS (decile and measure points on each
   table); illustrative dollars (statutory adjustment and historically realized
-  adjustment from the QPP Experience Report public use files; three practice
-  sizes equal to the PUF strata, stamped in references/verified.md before the tag).
+  adjustment from the QPP Experience Report public use files; four practice
+  sizes, amended 2026-12-17 from "three practice sizes equal to the PUF strata":
+  the bands of the 2023 QPP Experience Report (solo, 2 to 15, 16 to 99, 100 or
+  more clinicians; Table 3a) reconstructed on the 2024 public use file's
+  clinician-count field, because the 2024 At-a-Glance release reports only two
+  bands (solo, and 15 or fewer); the 2023 report's mean adjustments per band
+  (Table 30a) are context only and enter no computation; sources stamped in
+  references/verified.md before the tag).
 - Methods states that the CY2027 rule applied the flat benchmark to CY2026
   retroactively, that the paper models the rule as finalized at the time of
   writing, and which collection type the modelled ACO reports (an ACO
@@ -155,6 +161,7 @@ Nothing was run on seeds 11, 12 or the holdout population.
 
 Appended 2026-12-16 (second converter, before the tag): c2-shipped full-stream structural row observed (IPP 0 on both measures; 4,319 of 22,481 patients with no record; 385,700 of 513,875 messages untemplated); c2+ clean-arm gate run 1 observed (CMS122 identical to c1; CMS165 IPP and DEN identical, DENEX 213 vs 245, 32 pregnancy exclusions not carried, traced to PRB-9 unmapped in the author template, corrected); run 2 passed (both measures identical to c1, 22,481 of 22,481 patients). R-step counts on the full stream recorded. These are clean-arm observations; no injected cell was read.
 Appended 2026-12-17 (second converter, before the tag): MRG under c2+ is a structural row. The shipped ADT_A40 template writes a Linkage and no Patient, so the receiver, which joins records only on shared identifiers and Patient.link, never sees the merge (evidence/a40_probe_2026-12-17.txt). Prediction: every patient of the three MRG streams identical to the c2+ clean arm; reported in the structural-rows table. The other five classes stay H5 comparison rows.
+Appended 2026-12-17 (second converter, before the tag), all clean-arm or probe observations, no injected cell read: the field-for-field table of the author template against the first converter's Condition mapping found PRB branches the clean stream never reaches unmapped in v2; template v3 pinned, 17 branch probes with 198 fields equal (evidence/c2_field_table_2026-12-17.md, evidence/prb_branch_probes_2026-12-17.txt); c2+ clean gate run 3 on v3 identical to the first converter on both measures, 22,481 of 22,481 patients, inverse exact, 96 min per stream (evidence/c2_clean_gate_plus_2026-12-17.txt); determinism, 0 bytes different (evidence/c2_determinism_2026-12-17.txt); clean-arm difference inventory with two converter conventions that move no population (evidence/c2_inventory_clean_2026-12-17.md, evidence/c2_dst_pairs_2026-12-17.txt); the c2+ injected-run runner rehearsed on the mini arm, null value, 20%, apparatus seed 1 (evidence/c2_runner_mini_test_2026-12-17.txt); the five behaviour probes (evidence/c2_behaviour_probes_2026-12-17.md); the three converter structural rows under c2+, identical to the first converter's (evidence/structural_arms_c2_2026-12-17.md); the two-zone probe (evidence/c2_zone_probe_2026-12-17.txt); the null-value and missing-birth-date probe (evidence/c2_nv_dob_probe_2026-12-17.txt). Order of work: the c2+ clean gate (item 4 of the order) ran before the behaviour probes and structural rows (items 1 and 2), because the H5 amendment of 2026-12-15 moved the gate before the tag; items 1 and 2 were committed before the tag and before any grid cell exists, which is what the order protects.
 
 ## Retention of scoring output (rule of 2026-12-12)
 Every scoring run writes the population counts, the per-patient population membership (results/raw/score_<label>/per_patient.json) and the
