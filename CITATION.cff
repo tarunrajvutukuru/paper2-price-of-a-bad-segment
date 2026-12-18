@@ -8,9 +8,7 @@ authors:
     affiliation: Independent Researcher, Fairfax, VA
     orcid: "https://orcid.org/0009-0002-8287-3173"
 repository-code: "https://github.com/tarunrajvutukuru/paper2-price-of-a-bad-segment"
-license:
-  - MIT
-  - CC-BY-4.0
+license: MIT
 keywords:
   - HL7 v2
   - FHIR
