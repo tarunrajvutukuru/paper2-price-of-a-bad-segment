@@ -13,3 +13,7 @@ Both FAIL lines were one defect in the audit: it checked that evidence/INDEX.md 
 5. Run-like evidence files not in the "Observed before the tag" list. Answer: all 16 were checked against the texts. Fifteen are named in their own section (PROTOCOL, decisions-log, methods-conventions, direction table, or the evidence file that reports them). One, evidence/dry_run_fresh_clone_2026-12-15.txt, was named nowhere; it is now named in "Observed before the tag". The audit now reports REVIEW only for a run-like file named in no text, and lists the others.
 
 Round 2 and later rounds are recorded in evidence/prefreeze_audit_<date>.md, regenerated on each run.
+
+## Dry run of record and the final round
+The clean-clone dry run of record is evidence/dry_run_fresh_clone_2026-12-17.txt: a fresh clone of 18790e3 from GitHub, every check PASS, the clone's tree clean at the end, exit 0, 162 s. Runs 1 and 2 of the same day (evidence/dry_run_fresh_clone_2026-12-17_run1.txt, evidence/dry_run_fresh_clone_2026-12-17_run2.txt) stopped on defects of the dry-run script, logged with their causes in the decisions log; neither concerned a protocol rule, a pin or a result. Every commit after 18790e3 and before the tag changes files under evidence/ only (this file, the dry-run log, the audit report and the evidence index); the release notes give the command that shows it.
+After the push, the "local equals GitHub" line reads 0 and 0; answer 4 above is then closed by the check itself.
