@@ -1,0 +1,21 @@
+# Two-zone probe, 2026-12-17, HEAD d33849d, author template e6e96e6946e754e2
+c1 America/New_York     0000_adt_A04.json      Encounter   period 2026-03-10T09:00:00-04:00 to None
+c1 America/New_York     0001_oru_R01.json      Observation effective 2026-09-18T11:33:17-04:00
+c1 America/New_York     0001_oru_R01.json      Encounter   period 2026-09-18T11:33:17-04:00 to 2026-09-18T12:29:19-04:00
+c1 America/New_York     0002_ppr_PC1.json      Condition   onset 2024-03-05T10:15:00-05:00 recorded 2026-10-14T09:30:00-04:00
+c1 America/New_York     0002_ppr_PC1.json      Encounter   period 2026-10-14T09:30:00-04:00 to 2026-10-14T10:00:00-04:00
+c2 America/New_York     0000_adt_A04.json      Encounter   period 2026-03-10T09:00:00-04:00 to None
+c2 America/New_York     0001_oru_R01.json      Observation effective 2026-09-18T11:33:17-04:00
+c2 America/New_York     0001_oru_R01.json      Encounter   period 2026-09-18T11:33:17-04:00 to 2026-09-18T12:29:19-04:00
+c2 America/New_York     0002_ppr_PC1.json      Encounter   period 2026-10-14T09:30:00-04:00 to 2026-10-14T10:00:00-04:00
+c2 America/New_York     0002_ppr_PC1.json      Condition   onset 2024-03-05T10:15:00-05:00 recorded 2026-10-14T09:30:00-04:00
+c1 America/Los_Angeles  0000_adt_A04.json      Encounter   period 2026-03-10T09:00:00-07:00 to None
+c1 America/Los_Angeles  0001_oru_R01.json      Observation effective 2026-09-18T11:33:17-07:00
+c1 America/Los_Angeles  0001_oru_R01.json      Encounter   period 2026-09-18T11:33:17-07:00 to 2026-09-18T12:29:19-07:00
+c1 America/Los_Angeles  0002_ppr_PC1.json      Condition   onset 2024-03-05T10:15:00-08:00 recorded 2026-10-14T09:30:00-07:00
+c1 America/Los_Angeles  0002_ppr_PC1.json      Encounter   period 2026-10-14T09:30:00-07:00 to 2026-10-14T10:00:00-07:00
+c2 America/Los_Angeles  0000_adt_A04.json      Encounter   period 2026-03-10T09:00:00-07:00 to None
+c2 America/Los_Angeles  0001_oru_R01.json      Observation effective 2026-09-18T11:33:17-07:00
+c2 America/Los_Angeles  0001_oru_R01.json      Encounter   period 2026-09-18T11:33:17-07:00 to 2026-09-18T12:29:19-07:00
+c2 America/Los_Angeles  0002_ppr_PC1.json      Encounter   period 2026-10-14T09:30:00-07:00 to 2026-10-14T10:00:00-07:00
+c2 America/Los_Angeles  0002_ppr_PC1.json      Condition   onset 2024-03-05T10:15:00-08:00 recorded 2026-10-14T09:30:00-07:00
