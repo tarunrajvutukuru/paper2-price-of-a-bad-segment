@@ -169,12 +169,12 @@ the result, per measure.
 Second converter: microsoft/FHIR-Converter (Liquid templates for HL7 v2), read from source at commit 5af2dcf on 2026-12-08
 (evidence/converter_c_probe_reading_2026-12-08.md); the version run is pinned in the pins table at install, before the tag, and never
 changed after. Its wrapper lives in tools/ beside the first converter's and adds no mapping logic.
-Second arm (label c2): the same clean message stream (cm5's messages), converted by the second converter, assembled by the same receiver
+Second arm (label c2+, as amended 2026-12-15 below: the shipped templates plus the pinned author PPR_PC1 template): the same clean message stream (cm5's messages), converted by the second converter, assembled by the same receiver
 under the same conventions. Where the second converter's output needs a representation step the first did not (for example its own
 code-system names or encounter forms), the step is an R step by the same rule (representation, never a fact; deterministic; counted;
 identical in every arm), written down in methods-conventions.md with its count before any defect row runs. The second arm must pass its own
 clean round-trip gate (direct scoring reproduced on both measures, every difference named, inverse exact) before any defect row.
-Rows: the six core classes at 20% on seeds 2, 3, 4, scored on both measures: 18 streams, 36 registry rows (IDs with suffix -c2), scored on
+Rows: the six core classes at 20% on seeds 2, 3, 4, scored on both measures: 18 streams, 36 registry rows (IDs with suffix -c2, which denotes arm c2+: 30 H5 comparison rows and 6 MRG rows prespecified as structural, decisions-log 2026-12-17 12:35), scored on
 the full population (no splice gates on the second arm; full scoring at about 20 min per stream is cheaper than gating). Co-occurrence,
 TZa and the negative control are not run on the second arm. Holdout seeds are not used on the second arm.
 Reading: for each class and measure, the component-delta signs and the decile placement on the historical eCQM table (the criterion's one
