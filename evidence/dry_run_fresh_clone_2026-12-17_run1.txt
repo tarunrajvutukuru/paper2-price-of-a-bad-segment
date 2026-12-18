@@ -1,0 +1,37 @@
+clone at 51d0f53 2026-12-17 20:03:56
+converter wrapper built
+copied inputs: pkgs/cms165, pkgs/cms122, pkgs/cms2 (eCQI packages), pkgs/tc (CMS2 test cases)
+bundle cms165: rebuilt sha256 97fcdfba04fe1408 differs from working copy c8798d864d1d2e0b (comparing value-set contents)
+  value sets 33 vs 33; differing expansions: 0
+bundle cms122: rebuilt sha256 8f4968bfe7abbef4 differs from working copy 56def82b15e69f5e (comparing value-set contents)
+  value sets 26 vs 26; differing expansions: 0
+bundle cms2: rebuilt sha256 861bce820919a184 differs from working copy 3659fea96ee7b7c9 (comparing value-set contents)
+  value sets 15 vs 15; differing expansions: 0
+MATCH C16_NUMERFail_noBP 
+2026-12-17 dry_cms165_deck: 16 of 16 test cases MATCH (bundle pkgs/cms165_ecqm-fhir-update-2025.json; engine cmd: fqm-execution)
+MATCH CMS2FHIR-v1.0.000-NUMERPass-17yoPositiveAdolescentDepressionScreeningandMedsActive 
+2026-12-17 dry_cms2: 36 of 36 test cases MATCH (bundle pkgs/cms2_ecqm-fhir-update-2025.json; engine cmd: fqm-execution)
+converted 60 ok, 0 failed, zone America/New_York, out /tmp/dry_probe
+probes: 11 of 11 match recorded pattern: PASS
+touched folders 10; manifest rows 44; unmatched edits 0; files compared 452; byte-identical 452; differing 0
+inversion: 452 files compared, 0 differing: PASS
+second converter fetched at 5af2dcf (pinned 5af2dcf)
+second converter CLI built (.NET SDK 8.0.428)
+shipped templates: 916 files, dir hash b1abbd0fb1651482: PASS
+author template: e6e96e6946e754e2: PASS
+PRB probes differ from committed:  M tests/cms165_deck/C01_NUMERPass_controlled/C01_NUMERPass_controlled.json
+ M tests/cms165_deck/C02_NUMERFail_bothHigh/C02_NUMERFail_bothHigh.json
+ M tests/cms165_deck/C03_NUMERFail_systolicOnly/C03_NUMERFail_systolicOnly.json
+ M tests/cms165_deck/C04_IPPFail_age17/C04_IPPFail_age17.json
+ M tests/cms165_deck/C05_IPPFail_age86/C05_IPPFail_age86.json
+ M tests/cms165_deck/C06_IPPFail_htnOnsetSecondHalf/C06_IPPFail_htnOnsetSecondHalf.json
+ M tests/cms165_deck/C07_IPPFail_noQualifyingEncounter/C07_IPPFail_noQualifyingEncounter.json
+ M tests/cms165_deck/C08_NUMERPass_mostRecentDayWins/C08_NUMERPass_mostRecentDayWins.json
+ M tests/cms165_deck/C09_NUMERPass_lowestSameDay/C09_NUMERPass_lowestSameDay.json
+ M tests/cms165_deck/C10_NUMERFail_inpatientDayBPIgnored/C10_NUMERFail_inpatientDayBPIgnored.json
+ M tests/cms165_deck/C11_DENEXPass_pregnancy/C11_DENEXPass_pregnancy.json
+ M tests/cms165_deck/C12_DENEXPass_dialysis/C12_DENEXPass_dialysis.json
+ M tests/cms165_deck/C13_DENEXPass_hospiceEncounter/C13_DENEXPass_hospiceEncounter.json
+ M tests/cms165_deck/C14_DENEXPass_palliativeEncounter/C14_DENEXPass_palliativeEncounter.json
+ M tests/cms165_deck/C15_NUMERFail_splitObservations/C15_NUMERFail_splitObservations.json
+ M tests/cms165_deck/C16_NUMERFail_noBP/C16_NUMERFail_noBP.json

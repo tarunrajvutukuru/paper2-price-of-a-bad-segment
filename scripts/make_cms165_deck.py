@@ -23,7 +23,7 @@ QI = "http://hl7.org/fhir/us/qicore/StructureDefinition/"
 USC = "http://hl7.org/fhir/us/core/StructureDefinition/"
 SCT = "http://snomed.info/sct"
 LOINC = "http://loinc.org"
-OUT = "tests/cms165_deck"
+OUT = os.environ.get("DECK_OUT", "tests/cms165_deck")  # DECK_OUT: the clean-clone dry run regenerates into /tmp and compares
 
 # codes verified in pinned expansions / CQL on 2026-12-07
 HTN = (SCT, "1201005", "Benign essential hypertension (disorder)")            # Essential Hypertension 1011

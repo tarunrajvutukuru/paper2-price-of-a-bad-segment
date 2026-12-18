@@ -5,7 +5,7 @@ other proprietary terms) read from a file OUTSIDE the repository (~/.paper2_priv
 committed, never printed: counts only); D every path cited in protocol/, docs/ and README.md exists (regenerable pkgs/ data listed apart);
 E pins recomputed (author template, shipped templates, validator jar, Synthea jar, benchmark file, converter commit, runtimes);
 F runner dry runs (core grid 57 streams, H5 18 streams); G git hygiene (clean, pushed, no large blobs, pkgs ignored); H references
-(every verified.md row stamped); I nothing post-tag exists; registry counts and c2-shipped placement; evidence listed both ways and the registration text's paths; single author. The clean-clone dry run (scripts/dry_run_fresh_clone.sh) is run separately.
+(every verified.md row stamped); G decisions-log times not later than their commits; I nothing post-tag exists; registry counts and c2-shipped placement; evidence listed both ways and the registration text's paths; single author. The clean-clone dry run (scripts/dry_run_fresh_clone.sh) is run separately.
 Usage: python3 scripts/prefreeze_audit.py   (writes evidence/prefreeze_audit_<date>.md; exit 1 if any FAIL)"""
 import os, re, subprocess, hashlib, glob, datetime, sys
 R = []; sh = lambda c: subprocess.run(c, shell=True, capture_output=True, text=True)
@@ -144,6 +144,20 @@ osf = ["evidence/cm5_clean_arm_2026-12-15.md", "evidence/structural_arms_2026-12
        "protocol/seeds.md", "protocol/run-plan.md", "scripts/bootstrap_components.py"]
 mo = [x for x in osf if sh(f"git ls-files --error-unmatch '{x}'").returncode != 0]
 rec(f"D registration text: {len(osf)} cited paths tracked at HEAD", "PASS" if not mo else "FAIL", "; ".join(mo) or "all tracked")
+# G3 decisions-log times: no entry may carry a time later than the commit that first holds it (rule of 2026-12-17; entries are stamped from the shell clock)
+F = "protocol/decisions-log.md"; RX = re.compile(r"^- (\d{4}-\d\d-\d\d \d\d:\d\d) ET"); first = {}
+for c in sh(f"git log --reverse --format='%H %ad' --date=format:'%Y-%m-%d %H:%M' -- {F}").stdout.splitlines():
+    h, t = c.split(" ", 1)
+    for l in sh(f"git show {h}:{F}").stdout.splitlines():
+        if RX.match(l): first.setdefault(l[23:83], t)
+late, unc, tot = [], 0, 0
+for i, l in enumerate(open(F, errors="ignore").read().split("\n"), 1):
+    m = RX.match(l)
+    if not m: continue
+    tot += 1
+    if l[23:83] not in first: unc += 1
+    elif m.group(1) > first[l[23:83]]: late.append(f"line {i}: {m.group(1)} > commit {first[l[23:83]]}")
+rec(f"G decisions-log: {tot} timed entries, none later than the commit that first holds it", "PASS" if not late and not unc else "FAIL", "; ".join(late[:8]) or (f"{unc} entries not yet committed" if unc else "all in order"))
 # G2 single author
 au = sorted(set(sh("git log --all --use-mailmap --format='%aN <%aE>'").stdout.strip().splitlines()))
 co = sorted(set(sh("git log --all --use-mailmap --format='%cN <%cE>'").stdout.strip().splitlines()))

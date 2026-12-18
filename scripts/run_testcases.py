@@ -76,8 +76,8 @@ def main():
     today = datetime.date.today().isoformat()
     summary = f"{today} {a.label}: {ok} of {n} test cases MATCH (bundle {a.bundle}; engine cmd: {a.cmd.split()[0]})"
     md = [f"# Test cases: {a.label}", "", summary, "", "| case | result | detail |", "| --- | --- | --- |"] + [f"| {c} | {s} | {d} |" for c, s, d in rows]
-    open(f"results/testcases_{a.label}.md", "w").write("\n".join(md) + "\n")
-    open(f"evidence/testcases_{a.label}_{today}.txt", "w").write(summary + "\n" + ("diffs: " + ", ".join(diffs) if diffs else "no diffs") + "\n")
+    open(os.path.join(os.environ.get("P2_SCRATCH", "results"), f"testcases_{a.label}.md"), "w").write("\n".join(md) + "\n")
+    open(os.path.join(os.environ.get("P2_SCRATCH", "evidence"), f"testcases_{a.label}_{today}.txt"), "w").write(summary + "\n" + ("diffs: " + ", ".join(diffs) if diffs else "no diffs") + "\n")
     print(summary)
 
 if __name__ == "__main__":

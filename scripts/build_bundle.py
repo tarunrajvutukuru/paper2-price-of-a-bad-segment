@@ -79,7 +79,7 @@ def main():
     apikey = key()
     today = datetime.date.today().isoformat()
     out = a.out or os.path.join("pkgs", f"{name}_{a.manifest}.json")
-    ev = os.path.join("evidence", f"valuesets_{name}_{a.manifest}_{today}.txt")
+    ev = os.path.join(os.environ.get("P2_SCRATCH", "evidence"), f"valuesets_{name}_{a.manifest}_{today}.txt")
 
     entries = [e for e in bundle.get("entry", []) if e.get("resource", {}).get("resourceType") != "ValueSet"]
     lines = [f"Value sets for {name} expanded under VSAC manifest {a.manifest} on {today} by scripts/build_bundle.py",
