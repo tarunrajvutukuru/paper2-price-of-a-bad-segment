@@ -8,10 +8,10 @@
 #   The co-occurrence stream (CO) is produced by scripts/inject_cooccurrence.py (CS then MRG) and scored SCOPE=both per the registry.
 set -uo pipefail; cd "$(dirname "$0")/.."
 SEEDS="${1:-2 3 4}"; TIERS="${2:-core secondary control exploratory}"; W="${3:-4}"; LOG=results/raw/core_grid.log; touch "$LOG"
+export MSGSRC="${MSGSRC:-cm3}"; [ -d "pkgs/v2/$MSGSRC/A" ] && [ -d "pkgs/v2asm/cm5/A" ] && echo "preflight: sources ok (messages pkgs/v2/$MSGSRC/A, reference pkgs/v2asm/cm5/A)" || { echo "preflight FAILED: missing message source or clean reference"; exit 2; }
 python3 - "$SEEDS" "$TIERS" <<'PY' > /tmp/grid_streams.txt
 import csv, sys
 seeds = [int(s) for s in sys.argv[1].split()]; tiers = sys.argv[2].split(); seen = []
-export MSGSRC="${MSGSRC:-cm3}"; [ -d "pkgs/v2/$MSGSRC/A" ] && [ -d "pkgs/v2asm/cm5/A" ] && echo "preflight: sources ok (messages pkgs/v2/$MSGSRC/A, reference pkgs/v2asm/cm5/A)" || { echo "preflight FAILED: missing message source or clean reference"; exit 2; }
 
 for s in seeds:
     for r in csv.DictReader(open("protocol/registry-block-a.csv")):
